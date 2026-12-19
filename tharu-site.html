@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b63ce">
+  <meta name="description" content="Welcome to THARU SITE — a personal website.">
+  <title>THARU SITE | Personal Website</title>
+  <style>
+    :root{--blue:#0b63ce;--deep:#073b82;--pale:#eaf3ff;--ink:#14243a;--muted:#63748a;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7faff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #e4edf8}
+    nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:900;letter-spacing:1px;color:var(--deep);font-size:1.18rem}
+    .links{display:flex;gap:24px;align-items:center}
+    .links a{font-size:.94rem;font-weight:700;color:#42536a}
+    .links a:hover{color:var(--blue)}
+    .menu{display:none;border:0;background:var(--pale);color:var(--deep);border-radius:10px;padding:9px 12px;font-size:1.2rem}
+    .hero{padding:86px 0 76px;background:linear-gradient(135deg,#eaf3ff 0%,#fff 55%,#dcecff 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+    .eyebrow{display:inline-block;background:#d8eaff;color:var(--deep);font-weight:800;border-radius:99px;padding:7px 13px;font-size:.8rem;letter-spacing:.5px}
+    h1{font-size:clamp(2.5rem,7vw,4.7rem);line-height:1.05;margin:18px 0;color:#102e57;letter-spacing:-2px}
+    h1 span{color:var(--blue)}
+    .lead{font-size:1.12rem;color:var(--muted);max-width:590px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-block;padding:12px 19px;border-radius:12px;font-weight:800;background:var(--blue);color:white;box-shadow:0 8px 22px #0b63ce30}
+    .btn.secondary{background:white;color:var(--deep);border:1px solid #cfe0f5;box-shadow:none}
+    .avatar{width:min(300px,75vw);aspect-ratio:1;border-radius:32% 68% 58% 42% / 42% 38% 62% 58%;margin:auto;background:linear-gradient(145deg,#0b63ce,#82baff);display:grid;place-items:center;box-shadow:0 25px 60px #0b63ce30}
+    .avatar span{font-size:5.5rem;color:white;font-weight:900}
+    section{padding:70px 0}
+    .section-title{text-align:center;margin:0 0 10px;font-size:2rem;color:#102e57}
+    .section-sub{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:620px}
+    .about-card,.contact-card{background:white;border:1px solid #e4edf8;border-radius:22px;padding:28px;box-shadow:0 12px 35px #163e6b0b}
+    .about-card p{margin:0;color:#53657c}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid #e4edf8;border-radius:20px;padding:23px;box-shadow:0 12px 35px #163e6b0b}
+    .icon{width:45px;height:45px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:1.3rem}
+    .card h3{margin:13px 0 6px;color:#12345f}
+    .card p{margin:0;color:var(--muted);font-size:.95rem}
+    .contact-card{text-align:center;max-width:700px;margin:auto}
+    .contact-card p{color:var(--muted)}
+    footer{padding:25px 0;background:#092f66;color:#dceaff;text-align:center;font-size:.9rem}
+    footer span{color:white;font-weight:800}
+    @media(max-width:720px){
+      .menu{display:block}
+      .links{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:18px 4%;border-bottom:1px solid #e4edf8;flex-direction:column;align-items:flex-start;gap:16px}
+      .links.open{display:flex}
+      .hero{padding:58px 0}
+      .hero-grid{grid-template-columns:1fr;text-align:center;gap:35px}
+      .lead{margin-inline:auto}
+      .actions{justify-content:center}
+      .avatar{width:210px}
+      .avatar span{font-size:4rem}
+      section{padding:55px 0}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">THARU SITE</a>
+      <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">WELCOME TO MY WEBSITE</span>
+          <h1>Hello, I'm <span>Tharu</span>.</h1>
+          <p class="lead">Welcome to THARU SITE — my little corner of the internet. Discover a little about me, what I enjoy, and the things I'm working on.</p>
+          <div class="actions">
+            <a class="btn" href="#about">Discover More</a>
+            <a class="btn secondary" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="avatar" aria-label="Decorative profile placeholder"><span>T</span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-sub">A short introduction</p>
+        <div class="about-card">
+          <p>Hi! I'm Tharu. This is my personal website. I enjoy learning new things, exploring technology, and working on creative ideas. This section can be updated with your own introduction, hobbies, and goals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <h2 class="section-title">My Interests</h2>
+        <p class="section-sub">A few things I like and want to explore.</p>
+        <div class="cards">
+          <article class="card"><div class="icon">💻</div><h3>Technology</h3><p>Learning about apps, websites, and useful digital tools.</p></article>
+          <article class="card"><div class="icon">🎨</div><h3>Creativity</h3><p>Trying fresh ideas and creating things with my own style.</p></article>
+          <article class="card"><div class="icon">🚀</div><h3>New Projects</h3><p>Building skills step by step and turning ideas into projects.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">Want to connect? Add a public contact method here when you're ready.</p>
+        <div class="contact-card">
+          <div class="icon" style="margin:auto">✉️</div>
+          <h3>Let's Connect</h3>
+          <p>You can add a public email address or a social profile link here. Avoid publishing private information such as your home address or personal phone number.</p>
+          <a class="btn" href="mailto:hello@example.com">Email Me</a>
+          <p style="font-size:.78rem;margin-bottom:0">Replace hello@example.com with an email address you choose to publish.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> <span>THARU SITE</span>. Made with care.</div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{
+      const open=navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',String(open));
+      menuBtn.textContent=open?'✕':'☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent='☰';
+    }));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
