@@ -4,210 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THARU SITE</title>
+<title>THARU HUB</title>
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
 :root {
-  --bg:#080d18;
-  --card:#111c30;
-  --text:#ffffff;
-  --muted:#aab7cc;
-  --accent:#00d9ff;
-  --border:#263650;
+  --bg:#07111f;
+  --card:#101f33;
+  --text:#f4f7ff;
+  --muted:#a8b5c8;
+  --accent:#38bdf8;
+  --border:#263b55;
 }
+
 body.light {
-  --bg:#f1f5fb;
+  --bg:#eef5ff;
   --card:#ffffff;
-  --text:#172033;
-  --muted:#58657a;
-  --accent:#0077cc;
-  --border:#d7dfeb;
+  --text:#142238;
+  --muted:#52647c;
+  --accent:#087fc1;
+  --border:#d5e1ef;
 }
+
 * {
   box-sizing:border-box;
   margin:0;
   padding:0;
+  scroll-behavior:smooth;
 }
-html { scroll-behavior:smooth; }
+
 body {
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  line-height:1.6;
   transition:.3s;
 }
+
 header {
   background:var(--card);
   border-bottom:1px solid var(--border);
   padding:16px;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:100;
 }
+
 .header-inner {
   max-width:1100px;
   margin:auto;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  gap:10px;
 }
+
 .logo {
+  font-size:22px;
+  font-weight:bold;
   color:var(--accent);
-  font-size:25px;
-  font-weight:bold;
 }
-button,.btn {
-  border:none;
-  background:var(--accent);
-  color:#00111c;
-  padding:11px 16px;
-  border-radius:9px;
+
+.logo i {
+  font-size:19px;
+}
+
+.theme-btn {
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:20px;
   cursor:pointer;
-  font-weight:bold;
-  text-decoration:none;
 }
-button:disabled { opacity:.6; }
+
 nav {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:17px;
-  padding:15px;
+  gap:18px;
+  margin-top:15px;
 }
+
 nav a {
   color:var(--text);
   text-decoration:none;
-  font-weight:bold;
+  font-size:13px;
 }
-nav a:hover { color:var(--accent); }
-.container {
-  width:92%;
-  max-width:1050px;
-  margin:auto;
-}
-section { padding:40px 0; }
-h2 {
-  color:var(--accent);
-  margin-bottom:20px;
-}
-h2,.card h3 {
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-h2 i,.card h3 i {
-  font-size:1em;
+
+nav a:hover {
   color:var(--accent);
 }
-.card h3 { margin-bottom:8px; }
+
+section {
+  max-width:1000px;
+  margin:35px auto;
+  padding:25px 18px;
+  scroll-margin-top:130px;
+}
+
 .hero {
   text-align:center;
-  padding:55px 15px;
+  padding-top:55px;
 }
+
+.site-brand {
+  margin-bottom:25px;
+}
+
+.site-brand i {
+  color:var(--accent);
+  font-size:35px;
+}
+
+.site-brand h1 {
+  font-size:34px;
+  margin:10px 0 5px;
+}
+
+.site-brand p {
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.welcome-title {
+  color:var(--accent);
+  font-size:25px;
+  margin-bottom:22px;
+}
+
 .avatar {
   width:145px;
   height:145px;
-  margin:0 auto 20px;
   border-radius:50%;
-  overflow:hidden;
   border:4px solid var(--accent);
+  overflow:hidden;
+  margin:auto;
 }
+
 .avatar img {
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
 }
-.hero h1 {
-  font-size:35px;
-  margin-bottom:10px;
+
+.hero > p {
+  color:var(--muted);
+  margin-top:18px;
 }
-.hero p,.muted { color:var(--muted); }
+
 #clock {
   color:var(--accent);
   margin-top:15px;
   font-weight:bold;
 }
+
 .card {
   background:var(--card);
   border:1px solid var(--border);
+  border-radius:16px;
   padding:22px;
-  border-radius:14px;
+  margin-top:15px;
+}
+
+h2 {
+  color:var(--accent);
   margin-bottom:15px;
 }
+
+p {
+  line-height:1.7;
+}
+
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:15px;
 }
+
+.item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+
+.item i {
+  color:var(--accent);
+  font-size:25px;
+  margin-bottom:12px;
+}
+
+.item h3 {
+  margin-bottom:8px;
+}
+
+.item p {
+  color:var(--muted);
+  font-size:14px;
+}
+
 .social-links {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
 }
-.social-links i {
-  margin-right:6px;
-}
-.chat-box {
+
+.social-links a {
   background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px;
-}
-#chatMessages {
-  height:280px;
-  overflow-y:auto;
-  padding:12px;
-  background:var(--bg);
-  border-radius:10px;
-  margin-bottom:12px;
-}
-#chatMessages p {
-  padding:10px;
-  margin-bottom:9px;
-  border-radius:8px;
-  background:var(--card);
-  overflow-wrap:anywhere;
-}
-.chat-input {
-  display:flex;
-  gap:8px;
-}
-.chat-input input {
-  flex:1;
-  min-width:0;
-}
-input {
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:var(--bg);
   color:var(--text);
-  outline:none;
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  text-decoration:none;
 }
-#visitorCount {
-  font-size:28px;
+
+.social-links a:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.counter {
+  font-size:32px;
   color:var(--accent);
   font-weight:bold;
 }
+
+/* CHATBOT */
+
+.chat-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.chat-header {
+  background:#102b47;
+  color:white;
+  padding:17px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.bot-icon {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#38bdf8;
+  color:#061323;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+.chat-header h3 {
+  font-size:17px;
+}
+
+.chat-header small {
+  color:#b8d8ee;
+}
+
+.chat-messages {
+  height:340px;
+  overflow-y:auto;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.message {
+  max-width:85%;
+  padding:12px 14px;
+  border-radius:14px;
+  font-size:14px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.bot-message {
+  background:var(--bg);
+  border:1px solid var(--border);
+  align-self:flex-start;
+}
+
+.user-message {
+  background:#087fc1;
+  color:white;
+  align-self:flex-end;
+}
+
+.chat-input-area {
+  display:flex;
+  gap:8px;
+  padding:13px;
+  border-top:1px solid var(--border);
+}
+
+.chat-input-area input {
+  flex:1;
+  min-width:0;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:12px;
+  outline:none;
+}
+
+.chat-input-area button {
+  background:var(--accent);
+  color:#061323;
+  border:none;
+  border-radius:12px;
+  padding:0 17px;
+  cursor:pointer;
+  font-size:17px;
+}
+
+.chat-input-area button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.chat-note {
+  color:var(--muted);
+  font-size:11px;
+  padding:0 13px 12px;
+}
+
 footer {
   text-align:center;
   padding:25px;
-  background:var(--card);
-  border-top:1px solid var(--border);
   color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:40px;
 }
+
 @media(max-width:600px) {
-  .hero h1 { font-size:27px; }
-  nav { gap:12px; }
-  .chat-input { flex-direction:column; }
-  .chat-input button { width:100%; }
+  .site-brand h1 {font-size:29px;}
+  nav {gap:12px;}
+  nav a {font-size:12px;}
+  .chat-messages {height:300px;}
 }
 </style>
 </head>
@@ -216,223 +361,363 @@ footer {
 
 <header>
   <div class="header-inner">
-    <div class="logo"><i class="fa-solid fa-star"></i> THARU SITE</div>
-    <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <div class="logo">
+      <i class="fa-solid fa-star"></i> THARU HUB
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+      🌙 Dark Mode
+    </button>
   </div>
 
   <nav>
+    <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#interests">Interests</a>
+    <a href="#ai">AI Chat</a>
     <a href="#social">Social</a>
-    <a href="#chat">AI Chat</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<div class="container">
+<!-- HOME -->
 
-<section class="hero">
-  <div class="avatar">
-    <img src="pic_20261214090329_0.jpg" alt="Profile Photo">
+<section class="hero" id="home">
+
+  <div class="site-brand">
+    <i class="fa-solid fa-star"></i>
+    <h1>THARU HUB</h1>
+    <p>MY DIGITAL WORLD</p>
   </div>
-  <h1>Welcome to THARU SITE</h1>
+
+  <h2 class="welcome-title">WELCOME!</h2>
+
+  <div class="avatar">
+    <img src="pic_20261214090329_0.jpg"
+    alt="Profile Photo">
+  </div>
+
   <p>Welcome to my personal website!</p>
+
   <div id="clock">Loading...</div>
+
 </section>
+
+<!-- ABOUT -->
 
 <section id="about">
   <h2><i class="fa-solid fa-user"></i> About Me</h2>
+
   <div class="card">
-    <h3><i class="fa-solid fa-hand"></i> Hello!</h3>
-    <p>Welcome to THARU SITE. This is my personal website where I share my projects, interests and technology work.</p>
+    <p>
+      Hello! Welcome to THARU HUB.
+      This is my personal digital space.
+      I love technology, coding, app development
+      and creating new things.
+    </p>
   </div>
 </section>
 
+<!-- PROJECTS -->
+
 <section id="projects">
-  <h2><i class="fa-solid fa-folder-open"></i> My Projects</h2>
+  <h2><i class="fa-solid fa-code"></i> My Projects</h2>
+
   <div class="grid">
-    <div class="card">
-      <h3><i class="fa-solid fa-keyboard"></i> THARU BOARD</h3>
-      <p>My Android keyboard application project.</p>
+
+    <div class="item">
+      <i class="fa-solid fa-keyboard"></i>
+      <h3>THARU BOARD</h3>
+      <p>My personal keyboard application project.</p>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-globe"></i> THARU SITE</h3>
+
+    <div class="item">
+      <i class="fa-solid fa-globe"></i>
+      <h3>THARU HUB</h3>
       <p>My personal website project.</p>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-robot"></i> THARU BOT</h3>
-      <p>My chatbot project.</p>
+
+    <div class="item">
+      <i class="fa-solid fa-robot"></i>
+      <h3>THARU BOT</h3>
+      <p>My AI chatbot project.</p>
     </div>
+
   </div>
 </section>
+
+<!-- INTERESTS -->
 
 <section id="interests">
   <h2><i class="fa-solid fa-heart"></i> My Interests</h2>
+
   <div class="grid">
-    <div class="card">
-      <h3><i class="fa-solid fa-microchip"></i> Technology</h3>
+
+    <div class="item">
+      <i class="fa-solid fa-microchip"></i>
+      <h3>Technology</h3>
       <p>Exploring new technology.</p>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-mobile-screen-button"></i> App Development</h3>
-      <p>Creating Android applications.</p>
+
+    <div class="item">
+      <i class="fa-solid fa-mobile-screen"></i>
+      <h3>App Development</h3>
+      <p>Creating useful applications.</p>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-code"></i> Web Development</h3>
-      <p>Building websites and web projects.</p>
+
+    <div class="item">
+      <i class="fa-solid fa-laptop-code"></i>
+      <h3>Web Development</h3>
+      <p>Building websites and web apps.</p>
     </div>
-    <div class="card">
-      <h3><i class="fa-solid fa-gamepad"></i> Gaming</h3>
-      <p>Gaming and entertainment.</p>
+
+    <div class="item">
+      <i class="fa-solid fa-gamepad"></i>
+      <h3>Gaming</h3>
+      <p>Enjoying games and digital entertainment.</p>
     </div>
+
   </div>
 </section>
+
+<!-- AI CHATBOT -->
+
+<section id="ai">
+  <h2><i class="fa-solid fa-robot"></i> THARU AI</h2>
+
+  <div class="chat-card">
+
+    <div class="chat-header">
+      <div class="bot-icon">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+
+      <div>
+        <h3>THARU AI Assistant</h3>
+        <small>AI Chat Assistant</small>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">
+        Hello! 👋 Welcome to THARU HUB.
+        I'm THARU AI. How can I help you today?
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Message THARU AI..."
+        autocomplete="off"
+      >
+
+      <button id="sendBtn" onclick="sendMessage()"
+      aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+
+    <div class="chat-note">
+      THARU AI responses are generated using the connected AI service.
+    </div>
+
+  </div>
+</section>
+
+<!-- VISITOR COUNTER -->
+
+<section id="visitors">
+  <h2><i class="fa-solid fa-users"></i> Visitor Counter</h2>
+
+  <div class="card">
+    <div class="counter" id="visitorCount">0</div>
+    <p>Visits on this browser</p>
+  </div>
+</section>
+
+<!-- SOCIAL -->
 
 <section id="social">
   <h2><i class="fa-solid fa-share-nodes"></i> Social Media</h2>
-  <div class="card">
-    <div class="social-links">
-      <a class="btn" href="https://wa.me/94761188424" target="_blank" rel="noopener">
-        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-      </a>
-      <a class="btn" href="https://www.facebook.com/share/151PPxuMedR/" target="_blank" rel="noopener">
-        <i class="fa-brands fa-facebook"></i> Facebook
-      </a>
-      <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">
-        <i class="fa-brands fa-youtube"></i> YouTube
-      </a>
-    </div>
+
+  <div class="social-links">
+
+    <a href="https://wa.me/94761188424" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+
+    <a href="https://www.facebook.com/share/151PPxuMedR/"
+    target="_blank" rel="noopener">
+      <i class="fa-brands fa-facebook"></i> Facebook
+    </a>
+
+    <a href="https://www.youtube.com/"
+    target="_blank" rel="noopener">
+      <i class="fa-brands fa-youtube"></i> YouTube
+    </a>
+
   </div>
 </section>
 
-<section id="chat">
-  <h2><i class="fa-solid fa-robot"></i> THARU AI Chatbot</h2>
-  <p class="muted">Chat with THARU AI powered by Gemini.</p>
-
-  <div class="chat-box">
-    <div id="chatMessages" aria-live="polite">
-      <p><strong>THARU AI:</strong> Hello! Welcome to THARU SITE. How can I help you?</p>
-    </div>
-    <div class="chat-input">
-      <input type="text" id="chatInput"
-        placeholder="Type your message..." maxlength="4000">
-      <button id="sendBtn">Send</button>
-    </div>
-  </div>
-</section>
-
-<section id="visitor">
-  <h2><i class="fa-solid fa-chart-column"></i> Visitor Counter</h2>
-  <div class="card">
-    <p>Total visits on this browser:</p>
-    <div id="visitorCount">0</div>
-    <p class="muted">This counter is stored on this device.</p>
-  </div>
-</section>
+<!-- CONTACT -->
 
 <section id="contact">
   <h2><i class="fa-solid fa-envelope"></i> Contact Me</h2>
+
   <div class="card">
     <p>Contact me through WhatsApp.</p>
     <br>
-    <a class="btn" href="https://wa.me/94761188424" target="_blank" rel="noopener">
-      <i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp
+
+    <a class="social-links"
+    href="https://wa.me/94761188424"
+    target="_blank"
+    rel="noopener"
+    style="display:inline-flex;text-decoration:none;">
+      <span style="color:var(--text)">
+        <i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp
+      </span>
     </a>
   </div>
 </section>
 
-</div>
-
 <footer>
-  <p><i class="fa-solid fa-copyright"></i> 2026 THARU SITE. All Rights Reserved.</p>
-  <p>Made with <i class="fa-solid fa-heart"></i></p>
+  <p>© 2026 THARU HUB. All Rights Reserved.</p>
+  <p>MY DIGITAL WORLD ⭐</p>
 </footer>
 
 <script>
-// DARK MODE
+
+/* DARK / LIGHT MODE */
+
 function toggleTheme() {
   document.body.classList.toggle("light");
+
   const isLight = document.body.classList.contains("light");
-  localStorage.setItem("tharu-theme",isLight ? "light":"dark");
+
+  localStorage.setItem("tharu-theme", isLight ? "light" : "dark");
+
   document.getElementById("themeBtn").textContent =
-    isLight ? "☀️ Light Mode":"🌙 Dark Mode";
+    isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
 }
 
-if(localStorage.getItem("tharu-theme")==="light") {
+const savedTheme = localStorage.getItem("tharu-theme");
+
+if (savedTheme === "light") {
   document.body.classList.add("light");
-  document.getElementById("themeBtn").textContent="☀️ Light Mode";
+  document.getElementById("themeBtn").textContent = "☀️ Light Mode";
 }
 
-// LIVE CLOCK
+/* LIVE CLOCK */
+
 function updateClock() {
-  const now=new Date();
+  const now = new Date();
+
+  const date = now.toLocaleDateString();
+  const time = now.toLocaleTimeString();
+
   document.getElementById("clock").textContent =
-    now.toLocaleDateString()+" | "+now.toLocaleTimeString();
+    date + " | " + time;
 }
+
 updateClock();
-setInterval(updateClock,1000);
+setInterval(updateClock, 1000);
 
-// VISITOR COUNTER - THIS BROWSER
-let visits=Number(localStorage.getItem("tharu-visits")||0);
+/* VISITOR COUNTER
+   Counts visits on this browser only. */
+
+let visits = Number(localStorage.getItem("tharu-visits") || 0);
+
 visits++;
-localStorage.setItem("tharu-visits",visits);
-document.getElementById("visitorCount").textContent=visits;
 
-// AI CHATBOT
-const chatInput=document.getElementById("chatInput");
-const chatMessages=document.getElementById("chatMessages");
-const sendBtn=document.getElementById("sendBtn");
+localStorage.setItem("tharu-visits", visits);
 
-const API_URL="https://tharu-ai-backend.tharushadeshan839.workers.dev/chat";
+document.getElementById("visitorCount").textContent = visits;
 
-sendBtn.addEventListener("click",sendMessage);
+/* THARU AI CHATBOT */
 
-chatInput.addEventListener("keydown",function(event) {
-  if(event.key==="Enter") sendMessage();
-});
+const API_URL =
+"https://tharu-ai-backend.tharushadeshan839.workers.dev/chat";
+
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+const sendBtn = document.getElementById("sendBtn");
+
+function addMessage(text, sender) {
+  const message = document.createElement("div");
+
+  message.className =
+    "message " +
+    (sender === "user" ? "user-message" : "bot-message");
+
+  // Display text safely without interpreting HTML.
+  message.textContent = text;
+
+  chatMessages.appendChild(message);
+
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  return message;
+}
 
 async function sendMessage() {
-  const message=chatInput.value.trim();
-  if(!message || sendBtn.disabled) return;
+  const message = chatInput.value.trim();
 
-  const userLine=document.createElement("p");
-  userLine.textContent="You: "+message;
-  chatMessages.appendChild(userLine);
+  if (!message || sendBtn.disabled) return;
 
-  chatInput.value="";
+  addMessage(message, "user");
 
-  const botLine=document.createElement("p");
-  botLine.textContent="THARU AI: Thinking...";
-  chatMessages.appendChild(botLine);
+  chatInput.value = "";
+  sendBtn.disabled = true;
 
-  chatMessages.scrollTop=chatMessages.scrollHeight;
-  sendBtn.disabled=true;
+  const loadingMessage = addMessage("THARU AI is thinking...", "bot");
 
   try {
-    const response=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:message})
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message
+      })
     });
 
-    const data=await response.json();
-
-    if(!response.ok) {
-      throw new Error(data.error||"AI request failed");
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
     }
 
-    botLine.textContent="THARU AI: "+(data.reply||"No response received.");
+    const data = await response.json();
 
-  } catch(error) {
-    console.error("Chatbot error:",error);
-    botLine.textContent="THARU AI: Connection failed. Please try again.";
+    if (!data.reply) {
+      throw new Error("No reply received.");
+    }
+
+    loadingMessage.textContent = data.reply;
+
+  } catch (error) {
+    loadingMessage.textContent =
+      "Sorry! THARU AI is not available right now. Please try again later.";
+
+    console.error("THARU AI Error:", error);
+
   } finally {
-    sendBtn.disabled=false;
-    chatMessages.scrollTop=chatMessages.scrollHeight;
+    sendBtn.disabled = false;
     chatInput.focus();
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 }
+
+/* ENTER KEY TO SEND */
+
+chatInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
 </script>
 
 </body>
