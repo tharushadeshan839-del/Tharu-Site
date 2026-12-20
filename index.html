@@ -4,253 +4,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b63ce">
 <title>THARU SITE</title>
 
 <style>
 :root {
-  --blue:#0b63ce;
-  --bg:#f7faff;
-  --text:#14243a;
-  --card:#ffffff;
+  --bg: #f4f8ff;
+  --card: #ffffff;
+  --text: #17233d;
+  --primary: #1769ff;
+  --muted: #64748b;
 }
-
-* { box-sizing:border-box; }
-
+body.dark {
+  --bg: #101827;
+  --card: #1d293b;
+  --text: #f1f5f9;
+  --primary: #65a0ff;
+  --muted: #bdc9da;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-  transition:0.3s;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
 }
-
-body.dark-mode {
-  --bg:#121212;
-  --text:#ffffff;
-  --card:#222222;
-}
-
-.wrap {
-  width:92%;
-  max-width:1080px;
-  margin:auto;
-}
-
 header {
-  background:var(--card);
-  padding:18px 0;
-  position:sticky;
-  top:0;
-  z-index:10;
+  padding: 18px;
+  background: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
+header h2 { margin: 0; color: var(--primary); }
+button, .btn {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
 nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  justify-content: center;
+  background: var(--card);
 }
-
-.brand {
-  font-size:22px;
-  font-weight:bold;
-  color:var(--blue);
+nav a {
+  color: var(--text);
+  text-decoration: none;
 }
-
-button {
-  cursor:pointer;
-  padding:10px 15px;
-  border:0;
-  border-radius:10px;
-}
-
-.hero {
-  text-align:center;
-  padding:65px 15px;
-  background:linear-gradient(135deg,#dcecff,#ffffff);
-}
-
-body.dark-mode .hero {
-  background:linear-gradient(135deg,#172b45,#121212);
-}
-
+section { padding: 35px 18px; }
+.wrap { max-width: 950px; margin: auto; }
+.hero { text-align: center; padding: 55px 18px; }
 .avatar {
-  width:180px;
-  height:180px;
-  border-radius:50%;
-  object-fit:cover;
-  border:5px solid var(--blue);
-  margin:20px auto;
-  display:block;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: auto;
+  border: 4px solid var(--primary);
 }
-
-h1 { font-size:38px; }
-
-h1 span { color:var(--blue); }
-
-section {
-  padding:55px 0;
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-
-.section-title {
-  text-align:center;
-  font-size:28px;
+h1 { font-size: 34px; }
+.section-title { color: var(--primary); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
 }
-
 .card {
-  background:var(--card);
-  padding:25px;
-  border-radius:18px;
-  margin:15px 0;
-  box-shadow:0 5px 20px #00000010;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #00000012;
 }
-
-.buttons {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
+.card p { color: var(--muted); }
+.muted { color: var(--muted); }
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
-.btn {
-  display:inline-block;
-  padding:12px 20px;
-  background:var(--blue);
-  color:white;
-  border-radius:12px;
-  text-decoration:none;
-  font-weight:bold;
+#liveDateTime {
+  font-weight: bold;
+  color: var(--primary);
 }
-
-.btn.secondary {
-  background:#555;
+.chat-box {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 12px;
 }
-
+#chatMessages {
+  min-height: 70px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+.chat-row { display: flex; gap: 8px; }
+.chat-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #999;
+}
 footer {
-  background:#092f66;
-  color:white;
-  text-align:center;
-  padding:25px;
+  text-align: center;
+  padding: 25px;
+  background: var(--card);
+  color: var(--muted);
 }
-
-#themeToggle {
-  background:var(--blue);
-  color:white;
+@media(max-width:500px) {
+  h1 { font-size: 27px; }
+  header { justify-content: center; }
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-  <nav class="wrap">
-    <div class="brand">THARU SITE</div>
-    <button id="themeToggle">🌙 Dark Mode</button>
-  </nav>
+  <h2>THARU SITE</h2>
+  <button id="themeToggle">🌙 Dark Mode</button>
 </header>
 
-<main>
+<nav>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#interests">Interests</a>
+  <a href="#social">Social</a>
+  <a href="#chatbot">AI Chat</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <section class="hero">
-  <div class="wrap">
-
-    <h1>Hello, I'm <span>Tharu</span>!</h1>
-
-    <p>Welcome to my personal website.</p>
-
-    <img
-      class="avatar"
-      src="pic_20261214090329_0.jpg"
-      alt="Tharu Profile">
-
-    <div class="buttons">
-      <a class="btn" href="#about">About Me</a>
-      <a class="btn secondary" href="#contact">Contact</a>
-    </div>
-
+  <div class="avatar">
+    <img src="pic_20261214090329_0.jpg" alt="My Profile Photo">
   </div>
+  <h1>Welcome to THARU SITE</h1>
+  <p class="muted">Welcome to my personal website!</p>
+  <div id="liveDateTime"></div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <h2 class="section-title">About Me</h2>
-
+    <h2 class="section-title">👤 About Me</h2>
     <div class="card">
-      <p>
-        Hi! I'm Tharu. Welcome to my personal website.
-        I enjoy technology, creativity and learning new things.
-      </p>
+      <p>Hello! Welcome to my website. Explore my projects and connect with me.</p>
     </div>
+  </div>
+</section>
 
-    <div class="buttons">
-      <a class="btn" href="https://wa.me/94761188424" target="_blank">WhatsApp</a>
-
-      <a class="btn secondary" href="https://www.facebook.com/share/151PPxuMedR/" target="_blank">Facebook</a>
-
-      <a class="btn secondary" href="https://youtube.com/" target="_blank">YouTube</a>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">🚀 My Projects</h2>
+    <p class="muted">Explore my latest projects and creations.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>⌨️ THARU BOARD</h3>
+        <p>My keyboard app project.</p>
+        <span class="btn">Coming Soon</span>
+      </div>
+      <div class="card">
+        <h3>🌐 THARU SITE</h3>
+        <p>My personal website project.</p>
+        <span class="btn">My Website</span>
+      </div>
+      <div class="card">
+        <h3>🤖 THARU BOT</h3>
+        <p>My WhatsApp bot project.</p>
+        <span class="btn">Coming Soon</span>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="interests">
   <div class="wrap">
-    <h2 class="section-title">My Interests</h2>
-
-    <div class="card">
-      <h3>💻 Technology</h3>
-      <p>Learning about apps and websites.</p>
+    <h2 class="section-title">⭐ My Interests</h2>
+    <div class="cards">
+      <div class="card">💻 Technology</div>
+      <div class="card">📱 App Development</div>
+      <div class="card">🌐 Web Development</div>
+      <div class="card">🎮 Gaming</div>
     </div>
+  </div>
+</section>
 
-    <div class="card">
-      <h3>🎨 Creativity</h3>
-      <p>Creating new ideas and projects.</p>
+<section id="social">
+  <div class="wrap">
+    <h2 class="section-title">📱 Social Media</h2>
+    <div class="socials">
+      <a class="btn" href="https://wa.me/94761188424" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.facebook.com/share/151PPxuMedR/" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
     </div>
+  </div>
+</section>
 
+<section id="chatbot">
+  <div class="wrap">
+    <h2 class="section-title">🤖 THARU AI Chat</h2>
+    <div class="chat-box">
+      <p class="muted">This is a simple demo chat, not connected to an AI service yet.</p>
+      <div id="chatMessages">THARU BOT: Hello! Welcome to THARU SITE.</div>
+      <div class="chat-row">
+        <input id="chatInput" type="text" placeholder="Type a message...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visitors">
+  <div class="wrap">
+    <h2 class="section-title">👁️ Visitor Counter</h2>
     <div class="card">
-      <h3>🚀 New Projects</h3>
-      <p>Building new things step by step.</p>
+      <p>Visitor counter will appear here after connecting a counter service.</p>
+      <p class="muted">Not connected yet.</p>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <h2 class="section-title">Contact Me</h2>
-
-    <div class="card" style="text-align:center">
-      <p>Let's connect!</p>
-      <a class="btn" href="https://wa.me/94761188424" target="_blank">
-        WhatsApp Me
-      </a>
+    <h2 class="section-title">📩 Contact Me</h2>
+    <div class="card">
+      <p>Contact me through WhatsApp.</p>
+      <a class="btn" href="https://wa.me/94761188424" target="_blank" rel="noopener">Contact on WhatsApp</a>
     </div>
   </div>
 </section>
 
-</main>
-
 <footer>
-  © <span id="year"></span> THARU SITE
+  © 2026 THARU SITE. All Rights Reserved.
 </footer>
 
 <script>
-const btn = document.getElementById("themeToggle");
+const themeToggle = document.getElementById("themeToggle");
 
-btn.addEventListener("click", function() {
-  document.body.classList.toggle("dark-mode");
+if (localStorage.getItem("tharu-theme") === "dark") {
+  document.body.classList.add("dark");
+}
 
-  btn.textContent =
-    document.body.classList.contains("dark-mode")
+function updateThemeButton() {
+  themeToggle.textContent = document.body.classList.contains("dark")
     ? "☀️ Light Mode"
     : "🌙 Dark Mode";
+}
+updateThemeButton();
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "tharu-theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+  updateThemeButton();
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+function updateClock() {
+  const now = new Date();
+  document.getElementById("liveDateTime").textContent =
+    now.toLocaleDateString() + " | " + now.toLocaleTimeString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
+document.getElementById("sendBtn").addEventListener("click", sendMessage);
+
+chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendMessage();
+});
+
+function sendMessage() {
+  const message = chatInput.value.trim();
+  if (!message) return;
+
+  const userLine = document.createElement("p");
+  userLine.textContent = "You: " + message;
+  chatMessages.appendChild(userLine);
+
+  const botLine = document.createElement("p");
+  botLine.textContent =
+    "THARU BOT: Thanks for your message! This demo is not connected to AI yet.";
+  chatMessages.appendChild(botLine);
+
+  chatInput.value = "";
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
 </script>
 
 </body>
