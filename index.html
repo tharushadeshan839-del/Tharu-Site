@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THARU HUB</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
 :root {
@@ -17,6 +16,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   --muted:#a8b5c8;
   --accent:#38bdf8;
   --border:#263b55;
+  --header:#102b47;
 }
 
 body.light {
@@ -26,6 +26,7 @@ body.light {
   --muted:#52647c;
   --accent:#087fc1;
   --border:#d5e1ef;
+  --header:#dceeff;
 }
 
 * {
@@ -39,7 +40,7 @@ body {
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  transition:.3s;
+  transition:background .3s,color .3s;
 }
 
 header {
@@ -61,9 +62,9 @@ header {
 }
 
 .logo {
-  font-size:22px;
-  font-weight:bold;
   color:var(--accent);
+  font-size:23px;
+  font-weight:bold;
 }
 
 .logo i {
@@ -83,7 +84,7 @@ nav {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:18px;
+  gap:17px;
   margin-top:15px;
 }
 
@@ -106,7 +107,7 @@ section {
 
 .hero {
   text-align:center;
-  padding-top:55px;
+  padding-top:50px;
 }
 
 .site-brand {
@@ -115,7 +116,7 @@ section {
 
 .site-brand i {
   color:var(--accent);
-  font-size:35px;
+  font-size:36px;
 }
 
 .site-brand h1 {
@@ -162,14 +163,6 @@ section {
   font-weight:bold;
 }
 
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  margin-top:15px;
-}
-
 h2 {
   color:var(--accent);
   margin-bottom:15px;
@@ -177,6 +170,14 @@ h2 {
 
 p {
   line-height:1.7;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-top:15px;
 }
 
 .grid {
@@ -190,6 +191,12 @@ p {
   border:1px solid var(--border);
   border-radius:14px;
   padding:20px;
+  transition:transform .2s,border-color .2s;
+}
+
+.item:hover {
+  transform:translateY(-4px);
+  border-color:var(--accent);
 }
 
 .item i {
@@ -243,8 +250,8 @@ p {
 }
 
 .chat-header {
-  background:#102b47;
-  color:white;
+  background:var(--header);
+  color:var(--text);
   padding:17px;
   display:flex;
   align-items:center;
@@ -252,8 +259,8 @@ p {
 }
 
 .bot-icon {
-  width:42px;
-  height:42px;
+  width:43px;
+  height:43px;
   border-radius:50%;
   background:#38bdf8;
   color:#061323;
@@ -267,11 +274,94 @@ p {
 }
 
 .chat-header small {
-  color:#b8d8ee;
+  color:var(--muted);
+}
+
+.chat-toolbar {
+  display:flex;
+  gap:9px;
+  padding:12px;
+  flex-wrap:wrap;
+}
+
+.chat-toolbar button {
+  flex:1;
+  min-width:110px;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.chat-toolbar button:first-child {
+  background:var(--accent);
+  color:#061323;
+}
+
+.history-panel {
+  display:none;
+  padding:12px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.history-panel.show {
+  display:block;
+}
+
+.history-title {
+  color:var(--accent);
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.history-list {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  max-height:180px;
+  overflow-y:auto;
+}
+
+.history-item {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.history-item button {
+  flex:1;
+  min-width:0;
+  text-align:left;
+  padding:10px;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  cursor:pointer;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.history-item button.active {
+  border-color:var(--accent);
+}
+
+.delete-history {
+  padding:10px;
+  border:0;
+  border-radius:8px;
+  background:#9d3030;
+  color:white;
+  cursor:pointer;
 }
 
 .chat-messages {
-  height:340px;
+  height:350px;
   overflow-y:auto;
   padding:16px;
   display:flex;
@@ -301,6 +391,11 @@ p {
   align-self:flex-end;
 }
 
+.typing {
+  color:var(--muted);
+  font-style:italic;
+}
+
 .chat-input-area {
   display:flex;
   gap:8px;
@@ -317,6 +412,10 @@ p {
   padding:13px;
   border-radius:12px;
   outline:none;
+}
+
+.chat-input-area input:focus {
+  border-color:var(--accent);
 }
 
 .chat-input-area button {
@@ -349,15 +448,28 @@ footer {
 }
 
 @media(max-width:600px) {
-  .site-brand h1 {font-size:29px;}
-  nav {gap:12px;}
-  nav a {font-size:12px;}
-  .chat-messages {height:300px;}
+  .site-brand h1 {
+    font-size:29px;
+  }
+
+  nav {
+    gap:12px;
+  }
+
+  nav a {
+    font-size:12px;
+  }
+
+  .chat-messages {
+    height:300px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
   <div class="header-inner">
@@ -365,19 +477,18 @@ footer {
       <i class="fa-solid fa-star"></i> THARU HUB
     </div>
 
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
-      🌙 Dark Mode
-    </button>
+    <button class="theme-btn" id="themeBtn"
+    onclick="toggleTheme()">🌙 Dark Mode</button>
   </div>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#interests">Interests</a>
-    <a href="#ai">AI Chat</a>
-    <a href="#social">Social</a>
-    <a href="#contact">Contact</a>
+    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+    <a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
+    <a href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
+    <a href="#ai"><i class="fa-solid fa-robot"></i> AI Chat</a>
+    <a href="#social"><i class="fa-solid fa-share-nodes"></i> Social</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
   </nav>
 </header>
 
@@ -401,7 +512,6 @@ footer {
   <p>Welcome to my personal website!</p>
 
   <div id="clock">Loading...</div>
-
 </section>
 
 <!-- ABOUT -->
@@ -481,7 +591,7 @@ footer {
   </div>
 </section>
 
-<!-- AI CHATBOT -->
+<!-- THARU AI -->
 
 <section id="ai">
   <h2><i class="fa-solid fa-robot"></i> THARU AI</h2>
@@ -499,12 +609,26 @@ footer {
       </div>
     </div>
 
-    <div class="chat-messages" id="chatMessages">
-      <div class="message bot-message">
-        Hello! 👋 Welcome to THARU HUB.
-        I'm THARU AI. How can I help you today?
-      </div>
+    <div class="chat-toolbar">
+      <button onclick="newChat()">
+        <i class="fa-solid fa-plus"></i> New Chat
+      </button>
+
+      <button onclick="toggleHistory()">
+        <i class="fa-solid fa-clock-rotate-left"></i> Chat History
+      </button>
+
+      <button onclick="clearAllChats()">
+        <i class="fa-solid fa-trash"></i> Clear All
+      </button>
     </div>
+
+    <div class="history-panel" id="historyPanel">
+      <div class="history-title">Previous Chats</div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
 
     <div class="chat-input-area">
       <input
@@ -521,7 +645,7 @@ footer {
     </div>
 
     <div class="chat-note">
-      THARU AI responses are generated using the connected AI service.
+      Powered by THARU AI
     </div>
 
   </div>
@@ -538,14 +662,15 @@ footer {
   </div>
 </section>
 
-<!-- SOCIAL -->
+<!-- SOCIAL MEDIA -->
 
 <section id="social">
   <h2><i class="fa-solid fa-share-nodes"></i> Social Media</h2>
 
   <div class="social-links">
 
-    <a href="https://wa.me/94761188424" target="_blank" rel="noopener">
+    <a href="https://wa.me/94761188424"
+    target="_blank" rel="noopener">
       <i class="fa-brands fa-whatsapp"></i> WhatsApp
     </a>
 
@@ -571,17 +696,17 @@ footer {
     <p>Contact me through WhatsApp.</p>
     <br>
 
-    <a class="social-links"
-    href="https://wa.me/94761188424"
-    target="_blank"
-    rel="noopener"
-    style="display:inline-flex;text-decoration:none;">
-      <span style="color:var(--text)">
-        <i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp
-      </span>
-    </a>
+    <div class="social-links">
+      <a href="https://wa.me/94761188424"
+      target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        Contact on WhatsApp
+      </a>
+    </div>
   </div>
 </section>
+
+<!-- FOOTER -->
 
 <footer>
   <p>© 2026 THARU HUB. All Rights Reserved.</p>
@@ -595,22 +720,32 @@ footer {
 function toggleTheme() {
   document.body.classList.toggle("light");
 
-  const isLight = document.body.classList.contains("light");
+  const light =
+    document.body.classList.contains("light");
 
-  localStorage.setItem("tharu-theme", isLight ? "light" : "dark");
+  localStorage.setItem(
+    "tharu-theme",
+    light ? "light" : "dark"
+  );
+
+  updateThemeButton();
+}
+
+function updateThemeButton() {
+  const light =
+    document.body.classList.contains("light");
 
   document.getElementById("themeBtn").textContent =
-    isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
+    light ? "☀️ Light Mode" : "🌙 Dark Mode";
 }
 
-const savedTheme = localStorage.getItem("tharu-theme");
-
-if (savedTheme === "light") {
+if (localStorage.getItem("tharu-theme") === "light") {
   document.body.classList.add("light");
-  document.getElementById("themeBtn").textContent = "☀️ Light Mode";
 }
 
-/* LIVE CLOCK */
+updateThemeButton();
+
+/* LIVE CLOCK AND DATE */
 
 function updateClock() {
   const now = new Date();
@@ -626,53 +761,262 @@ updateClock();
 setInterval(updateClock, 1000);
 
 /* VISITOR COUNTER
-   Counts visits on this browser only. */
+   Browser-local count, not a global visitor count. */
 
-let visits = Number(localStorage.getItem("tharu-visits") || 0);
+let visits = Number(
+  localStorage.getItem("tharu-visits") || 0
+);
 
 visits++;
 
 localStorage.setItem("tharu-visits", visits);
 
-document.getElementById("visitorCount").textContent = visits;
+document.getElementById("visitorCount").textContent =
+  visits;
 
-/* THARU AI CHATBOT */
+/* THARU AI CHAT SYSTEM */
 
 const API_URL =
 "https://tharu-ai-backend.tharushadeshan839.workers.dev/chat";
 
-const chatMessages = document.getElementById("chatMessages");
-const chatInput = document.getElementById("chatInput");
-const sendBtn = document.getElementById("sendBtn");
+const chatMessages =
+document.getElementById("chatMessages");
 
-function addMessage(text, sender) {
-  const message = document.createElement("div");
+const chatInput =
+document.getElementById("chatInput");
 
-  message.className =
+const sendBtn =
+document.getElementById("sendBtn");
+
+const historyPanel =
+document.getElementById("historyPanel");
+
+const historyList =
+document.getElementById("historyList");
+
+let chats = JSON.parse(
+  localStorage.getItem("tharu-all-chats") || "[]"
+);
+
+let activeChatId = null;
+
+/* SAVE ALL CHATS */
+
+function saveChats() {
+  localStorage.setItem(
+    "tharu-all-chats",
+    JSON.stringify(chats)
+  );
+}
+
+/* CREATE CHAT */
+
+function createChat() {
+  const chat = {
+    id: Date.now().toString(),
+    title: "New Chat",
+    messages: []
+  };
+
+  chats.unshift(chat);
+  activeChatId = chat.id;
+
+  saveChats();
+  renderChat();
+  renderHistory();
+}
+
+/* GET ACTIVE CHAT */
+
+function getActiveChat() {
+  return chats.find(chat => chat.id === activeChatId);
+}
+
+/* NEW CHAT BUTTON */
+
+function newChat() {
+  createChat();
+  chatInput.focus();
+}
+
+/* SHOW OR HIDE HISTORY */
+
+function toggleHistory() {
+  historyPanel.classList.toggle("show");
+  renderHistory();
+}
+
+/* RENDER CHAT MESSAGES */
+
+function renderChat() {
+  chatMessages.innerHTML = "";
+
+  const chat = getActiveChat();
+
+  if (!chat || chat.messages.length === 0) {
+    addMessage(
+      "Hello! 👋 Welcome to THARU HUB. I'm THARU AI. How can I help you?",
+      "bot",
+      false
+    );
+    return;
+  }
+
+  chat.messages.forEach(item => {
+    addMessage(item.text, item.sender, false);
+  });
+
+  chatMessages.scrollTop =
+    chatMessages.scrollHeight;
+}
+
+/* ADD MESSAGE */
+
+function addMessage(text, sender, save = true) {
+  const div = document.createElement("div");
+
+  div.className =
     "message " +
     (sender === "user" ? "user-message" : "bot-message");
 
-  // Display text safely without interpreting HTML.
-  message.textContent = text;
+  div.textContent = text;
 
-  chatMessages.appendChild(message);
+  chatMessages.appendChild(div);
 
-  chatMessages.scrollTop = chatMessages.scrollHeight;
+  chatMessages.scrollTop =
+    chatMessages.scrollHeight;
 
-  return message;
+  if (save) {
+    const chat = getActiveChat();
+
+    if (chat) {
+      chat.messages.push({
+        text: text,
+        sender: sender
+      });
+
+      saveChats();
+    }
+  }
+
+  return div;
 }
+
+/* RENDER HISTORY LIST */
+
+function renderHistory() {
+  historyList.innerHTML = "";
+
+  if (chats.length === 0) {
+    const empty = document.createElement("p");
+    empty.textContent = "No previous chats yet.";
+    empty.style.color = "var(--muted)";
+    historyList.appendChild(empty);
+    return;
+  }
+
+  chats.forEach(chat => {
+    const row = document.createElement("div");
+    row.className = "history-item";
+
+    const openBtn = document.createElement("button");
+    openBtn.textContent = chat.title;
+
+    if (chat.id === activeChatId) {
+      openBtn.classList.add("active");
+    }
+
+    openBtn.onclick = () => {
+      activeChatId = chat.id;
+      renderChat();
+      renderHistory();
+      historyPanel.classList.remove("show");
+    };
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-history";
+    deleteBtn.innerHTML =
+      '<i class="fa-solid fa-trash"></i>';
+
+    deleteBtn.title = "Delete this chat";
+
+    deleteBtn.onclick = () => {
+      deleteChat(chat.id);
+    };
+
+    row.appendChild(openBtn);
+    row.appendChild(deleteBtn);
+
+    historyList.appendChild(row);
+  });
+}
+
+/* DELETE ONE CHAT */
+
+function deleteChat(id) {
+  if (!confirm("Delete this conversation?")) return;
+
+  chats = chats.filter(chat => chat.id !== id);
+
+  if (activeChatId === id) {
+    activeChatId = chats.length ? chats[0].id : null;
+  }
+
+  if (!activeChatId) {
+    createChat();
+  } else {
+    saveChats();
+    renderChat();
+    renderHistory();
+  }
+}
+
+/* CLEAR ALL CHAT HISTORY */
+
+function clearAllChats() {
+  if (!confirm("Delete all saved conversations?")) return;
+
+  chats = [];
+  activeChatId = null;
+
+  createChat();
+  renderHistory();
+}
+
+/* SEND MESSAGE */
 
 async function sendMessage() {
   const message = chatInput.value.trim();
 
   if (!message || sendBtn.disabled) return;
 
+  if (!activeChatId || !getActiveChat()) {
+    createChat();
+  }
+
+  const chat = getActiveChat();
+
   addMessage(message, "user");
+
+  if (chat.messages.length === 1) {
+    chat.title = message.length > 28
+      ? message.slice(0, 28) + "..."
+      : message;
+
+    saveChats();
+    renderHistory();
+  }
 
   chatInput.value = "";
   sendBtn.disabled = true;
 
-  const loadingMessage = addMessage("THARU AI is thinking...", "bot");
+  const loading = addMessage(
+    "THARU AI is thinking...",
+    "bot",
+    false
+  );
+
+  loading.classList.add("typing");
 
   try {
     const response = await fetch(API_URL, {
@@ -685,38 +1029,62 @@ async function sendMessage() {
       })
     });
 
-    if (!response.ok) {
-      throw new Error("Server error: " + response.status);
-    }
-
     const data = await response.json();
 
-    if (!data.reply) {
-      throw new Error("No reply received.");
+    if (!response.ok || !data.reply) {
+      throw new Error(
+        data.error || "AI service error"
+      );
     }
 
-    loadingMessage.textContent = data.reply;
+    loading.textContent = data.reply;
+    loading.classList.remove("typing");
+
+    const currentChat = getActiveChat();
+
+    if (currentChat) {
+      currentChat.messages.push({
+        text: data.reply,
+        sender: "bot"
+      });
+
+      saveChats();
+    }
 
   } catch (error) {
-    loadingMessage.textContent =
-      "Sorry! THARU AI is not available right now. Please try again later.";
+    loading.textContent =
+      "Sorry! THARU AI is unavailable right now. Please try again.";
+
+    loading.classList.remove("typing");
 
     console.error("THARU AI Error:", error);
 
   } finally {
     sendBtn.disabled = false;
     chatInput.focus();
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    chatMessages.scrollTop =
+      chatMessages.scrollHeight;
   }
 }
 
-/* ENTER KEY TO SEND */
+/* ENTER TO SEND */
 
 chatInput.addEventListener("keydown", function(event) {
   if (event.key === "Enter") {
     sendMessage();
   }
 });
+
+/* INITIALIZE CHAT */
+
+if (chats.length > 0) {
+  activeChatId = chats[0].id;
+  renderChat();
+  renderHistory();
+} else {
+  createChat();
+}
 
 </script>
 
