@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,14 +11,14 @@
 body.light{--bg:#eef5ff;--card:#fff;--text:#142238;--muted:#52647c;--accent:#087fc1;--border:#d5e1ef}
 *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.3s;overflow-x:hidden;background-image:radial-gradient(circle at 15% 20%,rgba(56,189,248,.09),transparent 30%),radial-gradient(circle at 85% 75%,rgba(14,165,233,.08),transparent 30%);background-attachment:fixed}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 header,section,footer{position:relative;z-index:1}
 header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 16px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
 .header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:21px;font-weight:bold;letter-spacing:1px;text-shadow:0 0 12px rgba(56,189,248,.7)}
 .brand-mark{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;filter:drop-shadow(0 0 7px #38bdf8);animation:logoGlow 2.5s ease-in-out infinite alternate}
 .brand-mark svg{width:100%;height:100%}
-@keyframes logoGlow{from{filter:drop-shadow(0 0 5px #38bdf8)}to{filter:drop-shadow(0 0 12px #0ea5e9)}}
+@keyframes logoGlow{to{filter:drop-shadow(0 0 12px #0ea5e9)}}
 .header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .theme-btn,.notification-btn{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:9px 13px;border-radius:20px;cursor:pointer}
 .notification-btn{position:relative;width:42px;height:40px;padding:8px;font-size:17px;color:var(--accent);border-radius:12px}
@@ -34,9 +33,9 @@ section{max-width:1000px;margin:35px auto;padding:25px 18px;scroll-margin-top:13
 .site-brand{margin-bottom:25px}
 .hero-logo{width:85px;height:85px;margin:auto;display:block;filter:drop-shadow(0 0 15px #38bdf8);animation:pulse 2s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08);filter:drop-shadow(0 0 25px #0284c7)}}
-.site-brand h1{font-size:34px;margin:10px 0 5px;text-shadow:0 0 15px rgba(56,189,248,.3)}
+.site-brand h1{font-size:34px;margin:10px 0 5px}
 .site-brand p{color:var(--muted);letter-spacing:3px;font-size:12px}
-.welcome-title{color:var(--accent);font-size:25px;margin-bottom:22px;animation:pulse 2s infinite alternate}
+.welcome-title{color:var(--accent);font-size:25px;margin-bottom:22px}
 .avatar{width:145px;height:145px;border-radius:50%;border:4px solid var(--accent);overflow:hidden;margin:auto;animation:avatarGlow 3s infinite alternate}
 @keyframes avatarGlow{to{box-shadow:0 0 25px #38bdf8,0 0 40px #0284c7}}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -51,36 +50,33 @@ p{line-height:1.7}
 .item h3{margin-bottom:8px}
 .item p,.dash-box p{color:var(--muted);font-size:14px}
 .social-links{display:flex;flex-wrap:wrap;gap:12px}
-.social-links a{background:var(--card);color:var(--text);border:1px solid var(--border);padding:12px 18px;border-radius:10px;text-decoration:none;transition:.3s}
-.social-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-4px)}
+.social-links a{background:var(--card);color:var(--text);border:1px solid var(--border);padding:12px 18px;border-radius:10px;text-decoration:none}
 .dashboard-welcome{background:linear-gradient(135deg,#102b47,#075985);padding:25px;border-radius:17px;margin-bottom:18px;color:white}
 .dashboard-welcome h3{font-size:23px;margin-bottom:8px}
 .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .dash-box h3{font-size:23px;color:var(--accent);margin-bottom:5px}
 .quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}
-.quick-links a{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 8px;text-align:center;color:var(--text);text-decoration:none;font-size:13px;transition:.3s}
-.quick-links a:hover{border-color:var(--accent);transform:translateY(-4px)}
+.quick-links a{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 8px;text-align:center;color:var(--text);text-decoration:none;font-size:13px}
 .quick-links a i{display:block;color:var(--accent);font-size:22px;margin-bottom:8px}
 .tool-card h3{color:var(--accent);margin-bottom:12px}
 .tool-card h3 i{margin-right:8px}
 .tool-input{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none}
-.tool-input:focus{border-color:var(--accent);box-shadow:0 0 10px rgba(56,189,248,.15)}
+.tool-input:focus{border-color:var(--accent)}
 .tool-btn{background:var(--accent);color:#061323;border:0;border-radius:9px;padding:11px 16px;margin:5px 3px 5px 0;font-weight:bold;cursor:pointer;transition:.2s}
-.tool-btn:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(56,189,248,.3)}
+.tool-btn:hover{transform:translateY(-3px)}
 .tool-output,#wordResult,#unicodeResult{color:var(--accent);margin-top:12px;overflow-wrap:anywhere}
 #unicodeResult{white-space:pre-wrap}
 #qrImage{display:block;max-width:200px;width:100%;margin:15px auto;border-radius:10px;background:white}
 .calc-display{width:100%;padding:16px;background:var(--bg);color:var(--accent);border:1px solid var(--border);border-radius:10px;font-size:24px;text-align:right;margin-bottom:12px}
 .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .calc-grid button{padding:15px 5px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:18px;cursor:pointer}
-.calc-grid button:hover{border-color:var(--accent);transform:scale(1.04)}
 .calc-grid button.operator{color:var(--accent)}
 .calc-grid button.equal{background:var(--accent);color:#061323}
 .counter{font-size:32px;color:var(--accent);font-weight:bold}
 .reveal{opacity:0;transform:translateY(25px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border);margin-top:40px}
-.footer-logo{width:45px;height:45px;margin:0 auto 10px;display:block;filter:drop-shadow(0 0 10px #38bdf8)}
+.footer-logo{width:45px;height:45px;margin:0 auto 10px;display:block}
 #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .particle{position:absolute;bottom:-15px;background:#38bdf8;border-radius:50%;opacity:.5;box-shadow:0 0 12px #38bdf8;animation:floatParticle linear infinite}
 @keyframes floatParticle{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.6}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
@@ -94,24 +90,22 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .loader-ring.three{width:148px;height:148px;border-top-color:#38bdf8;border-bottom-color:transparent;animation:spin 7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes reverseSpin{to{transform:rotate(-360deg)}}
-.loader-logo{color:#38bdf8;font-size:32px;font-weight:bold;letter-spacing:3px;text-shadow:0 0 15px #38bdf8}
+.loader-logo{color:#38bdf8;font-size:32px;font-weight:bold;letter-spacing:3px}
 .loader-bar{width:190px;height:5px;background:#19334d;border-radius:10px;margin-top:25px;overflow:hidden}
 .loader-progress{height:100%;width:0;background:linear-gradient(90deg,#0284c7,#7dd3fc,#38bdf8);animation:load 2s ease forwards}
 @keyframes load{to{width:100%}}
 #loader p{color:#a8b5c8;margin-top:15px;font-size:12px;letter-spacing:3px}
-.loading-text{animation:blink 1s infinite alternate}
-@keyframes blink{to{opacity:.4}}
-.menu-open-btn{position:fixed;left:15px;top:85px;z-index:5000;width:45px;height:45px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--accent);font-size:21px;cursor:pointer;box-shadow:0 0 15px rgba(56,189,248,.2)}
+.menu-open-btn{position:fixed;left:15px;top:85px;z-index:5000;width:45px;height:45px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--accent);font-size:21px;cursor:pointer}
 .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:5001;opacity:0;visibility:hidden;transition:.35s}
 .menu-overlay.active{opacity:1;visibility:visible}
-.side-menu{position:fixed;top:0;left:0;width:280px;max-width:85%;height:100vh;height:100dvh;background:var(--card);border-right:1px solid var(--accent);z-index:5002;padding:25px 18px;transform:translateX(-105%);transition:.4s;overflow-y:auto;box-shadow:5px 0 30px rgba(0,0,0,.3)}
+.side-menu{position:fixed;top:0;left:0;width:280px;max-width:85%;height:100vh;height:100dvh;background:var(--card);border-right:1px solid var(--accent);z-index:5002;padding:25px 18px;transform:translateX(-105%);transition:.4s;overflow-y:auto}
 .side-menu.active{transform:translateX(0)}
 .menu-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:18px;border-bottom:1px solid var(--border);color:var(--accent);font-size:21px;font-weight:bold}
 .menu-close{background:none;border:0;color:var(--text);font-size:25px;cursor:pointer}
 .menu-caption{color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:12px}
-.menu-link{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin:7px 0;color:var(--text);text-decoration:none;border:1px solid transparent;border-radius:10px;transition:.25s;cursor:pointer;font-size:14px}
+.menu-link{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin:7px 0;color:var(--text);text-decoration:none;border:1px solid transparent;border-radius:10px;cursor:pointer;font-size:14px}
 .menu-link i{width:22px;color:var(--accent);font-size:17px;text-align:center}
-.menu-link:hover,.menu-link.active{background:var(--bg);border-color:var(--accent);transform:translateX(5px)}
+.menu-link:hover,.menu-link.active{background:var(--bg);border-color:var(--accent)}
 .menu-footer{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;color:var(--muted);text-align:center;font-size:12px}
 .notification-panel{position:fixed;top:75px;right:15px;width:340px;max-width:calc(100vw - 30px);max-height:75vh;overflow-y:auto;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:17px;z-index:6000;box-shadow:0 12px 40px #0006;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.25s}
 .notification-panel.active{opacity:1;visibility:visible;transform:translateY(0)}
@@ -121,15 +115,13 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .notification-actions button{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer}
 .notification-list{display:flex;flex-direction:column;gap:10px;margin-top:13px}
 .notification-item{display:flex;gap:12px;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg);cursor:pointer}
-.notification-item.unread{border-left:3px solid var(--accent);background:rgba(56,189,248,.07)}
+.notification-item.unread{border-left:3px solid var(--accent)}
 .notice-icon{color:var(--accent);font-size:19px;padding-top:3px}
 .notice-content{flex:1;min-width:0}
 .notice-content h4{font-size:13px;margin-bottom:5px}
 .notice-content p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .notice-time{display:block;margin-top:6px;font-size:10px;color:var(--muted)}
-.empty-notifications{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
-.empty-notifications i{font-size:28px;color:var(--accent);display:block;margin-bottom:10px}
-
+.empty-notifications{text-align:center;padding:25px 10px;color:var(--muted)}
 /* LOGIN */
 #authScreen{position:fixed;inset:0;z-index:20000;background:radial-gradient(circle at 20% 20%,#123c5b,#07111f 65%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
 .auth-card{width:100%;max-width:430px;background:#101f33;border:1px solid #28618a;border-radius:22px;padding:25px;box-shadow:0 0 35px #0284c755;text-align:center}
@@ -140,7 +132,6 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .auth-tabs button{flex:1;padding:11px;border:1px solid #29445f;background:#07111f;color:#dbeafe;border-radius:9px;cursor:pointer}
 .auth-tabs button.active{background:#38bdf8;color:#061323;font-weight:bold}
 .auth-input{width:100%;padding:13px;margin:7px 0;background:#07111f;border:1px solid #29445f;border-radius:9px;color:white;outline:none}
-.auth-input:focus{border-color:#38bdf8}
 .auth-main-btn{width:100%;padding:13px;margin-top:10px;background:#38bdf8;border:0;border-radius:9px;color:#061323;font-weight:bold;cursor:pointer}
 .google-btn{width:100%;padding:12px;margin-top:10px;background:white;border:0;border-radius:9px;color:#222;font-weight:bold;cursor:pointer}
 .google-btn i{margin-right:8px;color:#4285f4}
@@ -152,6 +143,25 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .profile-bar img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--accent)}
 .logout-btn{background:#7f1d1d;color:white;border:0;padding:8px 11px;border-radius:8px;cursor:pointer}
 #recaptcha-container{margin:8px auto;display:flex;justify-content:center}
+
+/* FREE FIRE GENERATOR */
+.ff-card{background:linear-gradient(145deg,#10243b,#071827);border:1px solid #1d668d;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 0 20px #0284c722}
+.ff-heading{text-align:center;margin-bottom:20px}
+.ff-heading i{font-size:38px;color:#38bdf8;margin-bottom:10px}
+.ff-heading h2{font-size:22px}
+.ff-heading p{color:#a8b5c8;font-size:13px}
+.ff-label{display:block;color:#7dd3fc;font-weight:bold;font-size:13px;margin:13px 0 5px}
+.ff-input{width:100%;padding:13px;background:#07111f;color:white;border:1px solid #28516d;border-radius:9px;outline:none}
+.ff-input:focus{border-color:#38bdf8}
+.ff-btn{width:100%;padding:13px;margin-top:12px;border:0;border-radius:9px;background:#38bdf8;color:#061323;font-weight:bold;cursor:pointer}
+.ff-btn.pro{background:linear-gradient(90deg,#f59e0b,#facc15);color:#211300}
+.ff-result{display:none;margin-top:18px;padding:15px;background:#061323;border:1px solid #28516d;border-radius:12px}
+.ff-result h3{color:#38bdf8;margin-bottom:12px}
+.ff-row{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid #1e3a50;color:#dbeafe}
+.ff-row strong{color:#7dd3fc}
+.ff-note{font-size:12px;color:#a8b5c8;margin-top:12px}
+.ff-status{color:#7dd3fc;font-size:13px;margin-top:12px;min-height:20px}
+.pro-info{border:1px solid #8b6b20;background:#33280d55;padding:14px;border-radius:10px;margin-top:14px;color:#facc15;font-size:13px}
 @media(max-width:600px){
 .site-brand h1{font-size:29px}nav{gap:12px}nav a{font-size:12px}
 .logo{font-size:17px}.theme-btn{font-size:12px;padding:8px 10px}
@@ -159,10 +169,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .side-menu{width:270px}.notification-panel{top:68px;right:10px}
 .loader-logo{font-size:27px}.auth-card{padding:20px}
 }
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-.reveal{opacity:1;transform:none}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 
@@ -170,35 +177,29 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 
 <!-- LOGIN SCREEN -->
 <div id="authScreen">
- <div class="auth-card">
-  <svg class="auth-logo"><use href="#tharu-logo"/></svg>
-  <h1>THARU HUB</h1>
-  <p>MY DIGITAL WORLD · SECURE LOGIN</p>
-
-  <div class="auth-tabs">
-   <button id="loginTab" class="active" onclick="showAuthMode('login')">Login</button>
-   <button id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
-  </div>
-
-  <input class="auth-input" id="authName" placeholder="Your name" autocomplete="name" style="display:none">
-  <input class="auth-input" id="authEmail" type="email" placeholder="Email address" autocomplete="email">
-  <input class="auth-input" id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
-
-  <button class="auth-main-btn" id="emailAuthBtn" onclick="emailAuth()">Login</button>
-  <button class="auth-small" onclick="forgotPassword()">Forgot Password?</button>
-
-  <div class="auth-divider">OR CONTINUE WITH</div>
-  <button class="google-btn" onclick="googleLogin()"><i class="fa-brands fa-google"></i> Continue with Google</button>
-
-  <div class="auth-divider">PHONE NUMBER LOGIN</div>
-  <input class="auth-input" id="phoneNumber" type="tel" placeholder="+947XXXXXXXX">
-  <div id="recaptcha-container"></div>
-  <button class="auth-main-btn" onclick="sendPhoneOTP()">Send OTP</button>
-  <input class="auth-input" id="phoneOTP" inputmode="numeric" placeholder="Enter OTP code">
-  <button class="auth-main-btn" onclick="verifyPhoneOTP()">Verify OTP</button>
-
-  <div class="auth-message" id="authMessage"></div>
- </div>
+<div class="auth-card">
+<svg class="auth-logo"><use href="#tharu-logo"/></svg>
+<h1>THARU HUB</h1>
+<p>MY DIGITAL WORLD · SECURE LOGIN</p>
+<div class="auth-tabs">
+<button id="loginTab" class="active" onclick="showAuthMode('login')">Login</button>
+<button id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
+</div>
+<input class="auth-input" id="authName" placeholder="Your name" autocomplete="name" style="display:none">
+<input class="auth-input" id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+<input class="auth-input" id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+<button class="auth-main-btn" id="emailAuthBtn" onclick="emailAuth()">Login</button>
+<button class="auth-small" onclick="forgotPassword()">Forgot Password?</button>
+<div class="auth-divider">OR CONTINUE WITH</div>
+<button class="google-btn" onclick="googleLogin()"><i class="fa-brands fa-google"></i> Continue with Google</button>
+<div class="auth-divider">PHONE NUMBER LOGIN</div>
+<input class="auth-input" id="phoneNumber" type="tel" placeholder="+947XXXXXXXX">
+<div id="recaptcha-container"></div>
+<button class="auth-main-btn" onclick="sendPhoneOTP()">Send OTP</button>
+<input class="auth-input" id="phoneOTP" inputmode="numeric" placeholder="Enter OTP code">
+<button class="auth-main-btn" onclick="verifyPhoneOTP()">Verify OTP</button>
+<div class="auth-message" id="authMessage"></div>
+</div>
 </div>
 
 <!-- SVG LOGO -->
@@ -211,9 +212,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 </symbol>
 </svg>
 
-<!-- WEBSITE CONTENT -->
 <div id="siteApp">
-
 <button class="menu-open-btn" onclick="openSideMenu()" aria-label="Open Menu"><i class="fa-solid fa-bars"></i></button>
 <div class="menu-overlay" id="menuOverlay" onclick="closeSideMenu()"></div>
 
@@ -226,6 +225,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <a class="menu-link" href="#about"><i class="fa-solid fa-user"></i> About Me</a>
 <a class="menu-link" href="#projects"><i class="fa-solid fa-code"></i> My Projects</a>
 <a class="menu-link" href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
+<a class="menu-link" href="#ff-generator"><i class="fa-solid fa-gamepad"></i> Free Fire Sensitivity</a>
 <a class="menu-link" href="#visitors"><i class="fa-solid fa-users"></i> Visitors</a>
 <a class="menu-link" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
 <a class="menu-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
@@ -236,7 +236,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="loader-emblem"><div class="loader-ring one"></div><div class="loader-ring two"></div><div class="loader-ring three"></div><svg class="brand-mark"><use href="#tharu-logo"/></svg></div>
 <div class="loader-logo">THARU HUB</div><p>MY DIGITAL WORLD</p>
 <div class="loader-bar"><div class="loader-progress"></div></div>
-<p class="loading-text">LOADING...</p>
+<p>LOADING...</p>
 </div>
 
 <div id="particles"></div>
@@ -252,14 +252,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 </div>
 </div>
 <nav>
-<a href="#home"><i class="fa-solid fa-house"></i> Home</a>
-<a href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-<a href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
-<a href="#about"><i class="fa-solid fa-user"></i> About</a>
-<a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
-<a href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
-<a href="#social"><i class="fa-solid fa-share-nodes"></i> Social</a>
-<a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+<a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#ff-generator">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
 </nav>
 </header>
 
@@ -282,10 +275,10 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="dash-box"><i class="fa-solid fa-clock"></i><h3 id="dashTime">--:--</h3><p>Current Time</p></div>
 <div class="dash-box"><i class="fa-solid fa-calendar-days"></i><h3 id="dashDay">---</h3><p>Today</p></div>
 <div class="dash-box"><i class="fa-solid fa-eye"></i><h3 id="dashVisits">0</h3><p>Visits on this browser</p></div>
-<div class="dash-box"><i class="fa-solid fa-layer-group"></i><h3>6+</h3><p>Online Tools & Sections</p></div>
+<div class="dash-box"><i class="fa-solid fa-layer-group"></i><h3>7+</h3><p>Online Tools & Sections</p></div>
 </div>
 <div class="card"><h3><i class="fa-solid fa-link"></i> Quick Links</h3><div class="quick-links">
-<a href="#home"><i class="fa-solid fa-house"></i>Home</a><a href="#projects"><i class="fa-solid fa-code"></i>Projects</a><a href="#tools"><i class="fa-solid fa-wrench"></i>Online Tools</a><a href="#social"><i class="fa-solid fa-share-nodes"></i>Social</a><a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+<a href="#home">Home</a><a href="#projects">Projects</a><a href="#tools">Online Tools</a><a href="#ff-generator">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
 </div></div>
 </section>
 
@@ -332,6 +325,56 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="item"><i class="fa-solid fa-laptop-code"></i><h3>Web Development</h3><p>Building websites and web apps.</p></div>
 <div class="item"><i class="fa-solid fa-gamepad"></i><h3>Gaming</h3><p>Enjoying games and digital entertainment.</p></div>
 </div></section>
+
+<!-- FREE FIRE SENSITIVITY GENERATOR -->
+<section id="ff-generator">
+<div class="ff-card">
+<div class="ff-heading">
+<i class="fa-solid fa-crosshairs"></i>
+<h2>THARU FREE FIRE SENSITIVITY PRO</h2>
+<p>Find a sensitivity starting setup for your phone and finger layout.</p>
+</div>
+
+<label class="ff-label" for="ffBrand">Select Phone Brand</label>
+<select class="ff-input" id="ffBrand" onchange="updatePhoneModels()">
+<option value="">-- Select Brand --</option>
+<option>Samsung</option><option>Apple</option><option>Xiaomi</option><option>Redmi</option>
+<option>POCO</option><option>OnePlus</option><option>OPPO</option><option>vivo</option>
+<option>realme</option><option>Huawei</option><option>Honor</option><option>Google Pixel</option>
+<option>Motorola</option><option>Nokia</option><option>Sony</option><option>ASUS ROG</option>
+<option>Lenovo</option><option>Tecno</option><option>Infinix</option><option>itel</option>
+<option>ZTE</option><option>Nothing</option><option>TCL</option><option>Meizu</option>
+<option>LG</option><option>HTC</option><option>Black Shark</option><option>RedMagic</option>
+</select>
+
+<label class="ff-label" for="ffModel">Phone Model</label>
+<input class="ff-input" id="ffModel" list="ffModelList" placeholder="Select or type your phone model">
+<datalist id="ffModelList"></datalist>
+
+<label class="ff-label" for="ffFingers">Finger Setup</label>
+<select class="ff-input" id="ffFingers">
+<option value="2">2 Fingers</option>
+<option value="3">3 Fingers</option>
+<option value="4">4 Fingers</option>
+</select>
+
+<button class="ff-btn" onclick="generateSensitivity()"><i class="fa-solid fa-wand-magic-sparkles"></i> GENERATE FREE SENSITIVITY</button>
+
+<div class="ff-result" id="ffResult">
+<h3><i class="fa-solid fa-sliders"></i> Your Sensitivity Setup</h3>
+<div id="ffValues"></div>
+<p class="ff-note">These are suggested starting values, not guaranteed perfect settings. Try them in-game and adjust gradually to your preference.</p>
+<button class="ff-btn" onclick="copySensitivity()"><i class="fa-solid fa-copy"></i> COPY SENSITIVITY</button>
+</div>
+
+<div class="pro-info">
+<strong><i class="fa-solid fa-crown"></i> THARU PRO – Rs. 50 / Month</strong>
+<p>Advanced sensitivity generator is planned for Pro members.</p>
+</div>
+<button class="ff-btn pro" onclick="showProNotice()"><i class="fa-solid fa-lock"></i> ADVANCED PRO GENERATE</button>
+<div class="ff-status" id="ffStatus"></div>
+</div>
+</section>
 
 <section id="visitors"><h2><i class="fa-solid fa-users"></i> Visitor Counter</h2><div class="card"><div class="counter" id="visitorCount">0</div><p>Visits on this browser</p></div></section>
 
@@ -419,18 +462,141 @@ function smartSearch(){const query=document.getElementById("smartSearch").value.
 /* FEEDBACK */
 function sendFeedback(){const value=document.getElementById("feedbackText").value.trim();if(!value){alert("Please write your feedback first.");return}window.open("https://wa.me/94761188424?text="+encodeURIComponent("THARU HUB Feedback:\n"+value),"_blank","noopener")}
 
+/* FREE FIRE PHONE MODEL LIST */
+const phoneModels={
+"Samsung":["Galaxy A05","Galaxy A05s","Galaxy A14","Galaxy A15","Galaxy A24","Galaxy A25","Galaxy A34","Galaxy A35","Galaxy A54","Galaxy A55","Galaxy S21","Galaxy S22","Galaxy S23","Galaxy S24","Galaxy S25","Galaxy M14","Galaxy M15","Galaxy M34","Galaxy M35","Galaxy M55"],
+"Apple":["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16","iPhone 17","iPhone 13 Pro","iPhone 14 Pro","iPhone 15 Pro","iPhone 16 Pro"],
+"Xiaomi":["Xiaomi 12","Xiaomi 13","Xiaomi 14","Xiaomi 15","Xiaomi 14T","Xiaomi 15T"],
+"Redmi":["Redmi 9","Redmi 10","Redmi 12","Redmi 13","Redmi 13C","Redmi Note 10","Redmi Note 11","Redmi Note 12","Redmi Note 13","Redmi Note 14","Redmi Note 14 Pro"],
+"POCO":["POCO C65","POCO C75","POCO M5","POCO M6","POCO X3","POCO X4 Pro","POCO X5 Pro","POCO X6","POCO X6 Pro","POCO X7","POCO F5","POCO F6","POCO F7"],
+"OnePlus":["OnePlus 8","OnePlus 9","OnePlus 10","OnePlus 11","OnePlus 12","OnePlus 13","OnePlus Nord CE 3","OnePlus Nord CE 4","OnePlus Nord 4"],
+"OPPO":["OPPO A16","OPPO A17","OPPO A18","OPPO A38","OPPO A58","OPPO A60","OPPO A78","OPPO Reno 8","OPPO Reno 10","OPPO Reno 11","OPPO Reno 12","OPPO Find X"],
+"vivo":["vivo Y16","vivo Y17s","vivo Y20","vivo Y21","vivo Y22","vivo Y27","vivo Y28","vivo Y36","vivo Y series","vivo V23","vivo V25","vivo V27","vivo V29","vivo V30","vivo V40"],
+"realme":["realme C11","realme C21","realme C25","realme C30","realme C33","realme C35","realme C51","realme C53","realme C55","realme C61","realme C65","realme 8","realme 9","realme 10","realme 11","realme 12","realme GT"],
+"Huawei":["Huawei Y6","Huawei Y7","Huawei Y9","Huawei Nova 9","Huawei Nova 10","Huawei Nova 11","Huawei Nova 12","Huawei P30","Huawei P40","Huawei P50"],
+"Honor":["Honor X6","Honor X7","Honor X8","Honor X9","Honor X9b","Honor 90","Honor 200","Honor Magic 5","Honor Magic 6"],
+"Google Pixel":["Pixel 6","Pixel 6a","Pixel 7","Pixel 7a","Pixel 8","Pixel 8a","Pixel 9","Pixel 9 Pro"],
+"Motorola":["Moto G13","Moto G14","Moto G24","Moto G34","Moto G54","Moto G84","Edge 40","Edge 50"],
+"Nokia":["Nokia G10","Nokia G11","Nokia G20","Nokia G21","Nokia G22","Nokia G42","Nokia X10","Nokia X30"],
+"Sony":["Xperia 1","Xperia 5","Xperia 10"],
+"ASUS ROG":["ROG Phone 5","ROG Phone 6","ROG Phone 7","ROG Phone 8","ROG Phone 9"],
+"Lenovo":["Lenovo K series","Lenovo Legion Phone"],
+"Tecno":["Tecno Spark 8","Tecno Spark 10","Tecno Spark 20","Tecno Spark 30","Tecno Pova 4","Tecno Pova 5","Tecno Pova 6","Tecno Camon 20","Tecno Camon 30"],
+"Infinix":["Infinix Hot 10","Infinix Hot 11","Infinix Hot 12","Infinix Hot 30","Infinix Hot 40","Infinix Hot 50","Infinix Note 12","Infinix Note 30","Infinix Note 40","Infinix GT 10 Pro","Infinix GT 20 Pro"],
+"itel":["itel A series","itel P series","itel S series"],
+"ZTE":["ZTE Blade A series","ZTE Nubia series"],
+"Nothing":["Nothing Phone 1","Nothing Phone 2","Nothing Phone 2a","Nothing Phone 3"],
+"TCL":["TCL 20","TCL 30","TCL 40","TCL 50"],
+"Meizu":["Meizu 18","Meizu 20","Meizu 21"],
+"LG":["LG G8","LG V50","LG V60"],
+"HTC":["HTC U series"],
+"Black Shark":["Black Shark 4","Black Shark 5","Black Shark 6"],
+"RedMagic":["RedMagic 7","RedMagic 8","RedMagic 9","RedMagic 10"]
+};
+
+function updatePhoneModels(){
+const brand=document.getElementById("ffBrand").value;
+const list=document.getElementById("ffModelList");
+list.innerHTML="";
+(phoneModels[brand]||[]).forEach(model=>{
+const option=document.createElement("option");
+option.value=model;
+list.appendChild(option);
+});
+}
+
+/* FREE FIRE SENSITIVITY */
+let currentSensitivity="";
+function generateSensitivity(){
+const brand=document.getElementById("ffBrand").value;
+const model=document.getElementById("ffModel").value.trim();
+const fingers=Number(document.getElementById("ffFingers").value);
+const status=document.getElementById("ffStatus");
+const result=document.getElementById("ffResult");
+
+if(!brand){status.textContent="Please select your phone brand.";return}
+if(!model){status.textContent="Please enter your phone model.";return}
+
+let seed=0;
+for(const char of (brand+model)){seed=(seed+char.charCodeAt(0))%97}
+
+const base=fingers===2?180:fingers===3?170:160;
+const variation=(seed%9)-4;
+const values={
+"General":base+variation,
+"Red Dot":base-10+variation,
+"2x Scope":base-20+variation,
+"4x Scope":base-35+variation,
+"Sniper Scope":base-55+variation,
+"Free Look":base+5+variation
+};
+
+Object.keys(values).forEach(key=>{
+values[key]=Math.max(0,Math.min(200,values[key]));
+});
+
+currentSensitivity=
+"THARU FREE FIRE SENSITIVITY PRO\n"+
+"Phone: "+brand+" "+model+"\n"+
+"Finger Setup: "+fingers+" Fingers\n\n"+
+Object.entries(values).map(([key,value])=>key+": "+value).join("\n");
+
+document.getElementById("ffValues").innerHTML="";
+Object.entries(values).forEach(([key,value])=>{
+const row=document.createElement("div");
+row.className="ff-row";
+const name=document.createElement("span");
+name.textContent=key;
+const number=document.createElement("strong");
+number.textContent=value;
+row.append(name,number);
+document.getElementById("ffValues").appendChild(row);
+});
+
+result.style.display="block";
+status.textContent="Sensitivity generated! Try these starting values in your game.";
+result.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function copySensitivity(){
+const status=document.getElementById("ffStatus");
+if(!currentSensitivity){status.textContent="Generate sensitivity first.";return}
+status.textContent=await copyText(currentSensitivity)?"Sensitivity copied successfully!":"Copy unavailable.";
+}
+
+function showProNotice(){
+document.getElementById("ffStatus").textContent=
+"THARU PRO payment is not connected yet. Pro is not activated. Do not send money until an official payment method is set up.";
+}
+
 /* NOTIFICATIONS */
 const notificationPanel=document.getElementById("notificationPanel"),notificationList=document.getElementById("notificationList"),notificationBadge=document.getElementById("notificationBadge"),notificationBtn=document.getElementById("notificationBtn");
 const defaultNotifications=[
 {id:"welcome",icon:"fa-star",title:"Welcome to THARU HUB!",message:"Welcome to your personal digital world. Enjoy exploring the website!",time:"Welcome",read:false},
 {id:"loader",icon:"fa-spinner",title:"Loading Animation",message:"Your THARU HUB has an animated loading screen.",time:"Website update",read:false},
-{id:"tools",icon:"fa-screwdriver-wrench",title:"Online Tools",message:"Calculator, QR Generator, Password Generator and other tools are available.",time:"Website update",read:false}
+{id:"tools",icon:"fa-screwdriver-wrench",title:"Online Tools",message:"Calculator, QR Generator, Password Generator and other tools are available.",time:"Website update",read:false},
+{id:"gaming",icon:"fa-gamepad",title:"Free Fire Sensitivity",message:"The THARU Free Fire sensitivity generator is now available.",time:"Website update",read:false}
 ];
 function getNotifications(){try{const saved=localStorage.getItem("tharu-notifications");if(saved===null){localStorage.setItem("tharu-notifications",JSON.stringify(defaultNotifications));return defaultNotifications}const parsed=JSON.parse(saved);return Array.isArray(parsed)?parsed:defaultNotifications}catch(e){return defaultNotifications}}
 let notifications=getNotifications();
 function saveNotifications(){try{localStorage.setItem("tharu-notifications",JSON.stringify(notifications))}catch(e){}}
 function updateNotificationBadge(){const unread=notifications.filter(n=>!n.read).length;notificationBadge.textContent=unread?(unread>99?"99+":unread):""}
-function renderNotifications(){notificationList.innerHTML="";if(notifications.length===0){notificationList.innerHTML='<div class="empty-notifications"><i class="fa-regular fa-bell-slash"></i><p>No notifications yet.</p></div>';updateNotificationBadge();return}notifications.forEach(item=>{const notice=document.createElement("div");notice.className="notification-item"+(item.read?"":" unread");const icon=document.createElement("i");icon.className="fa-solid "+item.icon+" notice-icon";const content=document.createElement("div");content.className="notice-content";const title=document.createElement("h4");title.textContent=item.title;const message=document.createElement("p");message.textContent=item.message;const time=document.createElement("span");time.className="notice-time";time.textContent=item.time;content.append(title,message,time);notice.append(icon,content);notice.addEventListener("click",()=>{item.read=true;saveNotifications();renderNotifications()});notificationList.appendChild(notice)});updateNotificationBadge()}
+function renderNotifications(){
+notificationList.innerHTML="";
+if(notifications.length===0){notificationList.innerHTML='<div class="empty-notifications"><i class="fa-regular fa-bell-slash"></i><p>No notifications yet.</p></div>';updateNotificationBadge();return}
+notifications.forEach(item=>{
+const notice=document.createElement("div");notice.className="notification-item"+(item.read?"":" unread");
+const icon=document.createElement("i");icon.className="fa-solid "+item.icon+" notice-icon";
+const content=document.createElement("div");content.className="notice-content";
+const title=document.createElement("h4");title.textContent=item.title;
+const message=document.createElement("p");message.textContent=item.message;
+const time=document.createElement("span");time.className="notice-time";time.textContent=item.time;
+content.append(title,message,time);notice.append(icon,content);
+notice.addEventListener("click",()=>{item.read=true;saveNotifications();renderNotifications()});
+notificationList.appendChild(notice);
+});
+updateNotificationBadge();
+}
 function toggleNotifications(){const open=notificationPanel.classList.toggle("active");notificationBtn.setAttribute("aria-expanded",String(open))}
 function markAllRead(){notifications.forEach(n=>n.read=true);saveNotifications();renderNotifications()}
 function clearNotifications(){notifications=[];saveNotifications();renderNotifications()}
@@ -451,21 +617,20 @@ updateThemeButton();
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
- getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,
- sendPasswordResetEmail,updateProfile,signOut,
- RecaptchaVerifier,signInWithPhoneNumber
+getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,
+sendPasswordResetEmail,updateProfile,signOut,
+RecaptchaVerifier,signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-/* YOUR FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyCGfdmwTtRRsOHp3YAaeF6W0PJnlujAhzk",
- authDomain:"tharu-hub-cf043.firebaseapp.com",
- projectId:"tharu-hub-cf043",
- storageBucket:"tharu-hub-cf043.firebasestorage.app",
- messagingSenderId:"281921326054",
- appId:"1:281921326054:web:07dd47737070b8c6b5a427",
- measurementId:"G-TD77FZQ8SC"
+apiKey:"AIzaSyCGfdmwTtRRsOHp3YAaeF6W0PJnlujAhzk",
+authDomain:"tharu-hub-cf043.firebaseapp.com",
+projectId:"tharu-hub-cf043",
+storageBucket:"tharu-hub-cf043.firebasestorage.app",
+messagingSenderId:"281921326054",
+appId:"1:281921326054:web:07dd47737070b8c6b5a427",
+measurementId:"G-TD77FZQ8SC"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -479,88 +644,86 @@ const authMessage=document.getElementById("authMessage");
 const showMessage=(message)=>authMessage.textContent=message;
 
 window.showAuthMode=(mode)=>{
- authMode=mode;
- document.getElementById("loginTab").classList.toggle("active",mode==="login");
- document.getElementById("signupTab").classList.toggle("active",mode==="signup");
- document.getElementById("authName").style.display=mode==="signup"?"block":"none";
- document.getElementById("emailAuthBtn").textContent=mode==="signup"?"Create Account":"Login";
- document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
- showMessage("");
+authMode=mode;
+document.getElementById("loginTab").classList.toggle("active",mode==="login");
+document.getElementById("signupTab").classList.toggle("active",mode==="signup");
+document.getElementById("authName").style.display=mode==="signup"?"block":"none";
+document.getElementById("emailAuthBtn").textContent=mode==="signup"?"Create Account":"Login";
+document.getElementById("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
+showMessage("");
 };
 
 window.emailAuth=async()=>{
- const email=document.getElementById("authEmail").value.trim();
- const password=document.getElementById("authPassword").value;
- const name=document.getElementById("authName").value.trim();
- if(!email||!password){showMessage("Please enter email and password.");return}
- if(password.length<6){showMessage("Password must contain at least 6 characters.");return}
- try{
-  showMessage("Please wait...");
-  if(authMode==="signup"){
-   if(!name){showMessage("Please enter your name.");return}
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
-   showMessage("Account created successfully!");
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-   showMessage("Login successful!");
-  }
- }catch(error){showMessage(error.message)}
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+const name=document.getElementById("authName").value.trim();
+if(!email||!password){showMessage("Please enter email and password.");return}
+if(password.length<6){showMessage("Password must contain at least 6 characters.");return}
+try{
+showMessage("Please wait...");
+if(authMode==="signup"){
+if(!name){showMessage("Please enter your name.");return}
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+showMessage("Account created successfully!");
+}else{
+await signInWithEmailAndPassword(auth,email,password);
+showMessage("Login successful!");
+}
+}catch(error){showMessage(error.message)}
 };
 
 window.googleLogin=async()=>{
- try{
-  showMessage("Connecting to Google...");
-  await signInWithPopup(auth,googleProvider);
- }catch(error){showMessage(error.message)}
+try{showMessage("Connecting to Google...");await signInWithPopup(auth,googleProvider)}
+catch(error){showMessage(error.message)}
 };
 
 window.forgotPassword=async()=>{
- const email=document.getElementById("authEmail").value.trim();
- if(!email){showMessage("Enter your email address first.");return}
- try{await sendPasswordResetEmail(auth,email);showMessage("Password reset email sent. Check your inbox.")}catch(error){showMessage(error.message)}
+const email=document.getElementById("authEmail").value.trim();
+if(!email){showMessage("Enter your email address first.");return}
+try{await sendPasswordResetEmail(auth,email);showMessage("Password reset email sent. Check your inbox.")}
+catch(error){showMessage(error.message)}
 };
 
 window.sendPhoneOTP=async()=>{
- const phone=document.getElementById("phoneNumber").value.trim();
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){showMessage("Enter phone number with country code. Example: +947XXXXXXXX");return}
- try{
-  showMessage("Preparing phone verification...");
-  if(!recaptchaVerifier){
-   recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
-  }
-  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
-  showMessage("OTP sent. Check your phone.");
- }catch(error){
-  showMessage(error.message);
-  if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(e){}recaptchaVerifier=null}
- }
+const phone=document.getElementById("phoneNumber").value.trim();
+if(!/^\+[1-9]\d{7,14}$/.test(phone)){showMessage("Enter phone number with country code. Example: +947XXXXXXXX");return}
+try{
+showMessage("Preparing phone verification...");
+if(!recaptchaVerifier){recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"})}
+confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+showMessage("OTP sent. Check your phone.");
+}catch(error){
+showMessage(error.message);
+if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(e){}recaptchaVerifier=null}
+}
 };
 
 window.verifyPhoneOTP=async()=>{
- const code=document.getElementById("phoneOTP").value.trim();
- if(!confirmationResult){showMessage("Please request an OTP first.");return}
- if(!code){showMessage("Enter the OTP code.");return}
- try{await confirmationResult.confirm(code);showMessage("Phone login successful!")}catch(error){showMessage("OTP verification failed. Check the code and try again.")}
+const code=document.getElementById("phoneOTP").value.trim();
+if(!confirmationResult){showMessage("Please request an OTP first.");return}
+if(!code){showMessage("Enter the OTP code.");return}
+try{await confirmationResult.confirm(code);showMessage("Phone login successful!")}
+catch(error){showMessage("OTP verification failed. Check the code and try again.")}
 };
 
 window.logoutUser=async()=>{
- try{await signOut(auth)}catch(error){alert(error.message)}
+try{await signOut(auth)}catch(error){alert(error.message)}
 };
 
 onAuthStateChanged(auth,user=>{
- const authScreen=document.getElementById("authScreen");
- const siteApp=document.getElementById("siteApp");
- if(user){
-  authScreen.style.display="none";
-  siteApp.style.display="block";
-  document.getElementById("profileName").textContent=user.displayName||user.email||user.phoneNumber||"User";
-  document.getElementById("profilePhoto").src=user.photoURL||"https://www.gravatar.com/avatar/?d=mp";
-  document.getElementById("loader").classList.add("hide");
- }else{
-  siteApp.style.display="none";
-  authScreen.style.display="flex";
- }
+const authScreen=document.getElementById("authScreen");
+const siteApp=document.getElementById("siteApp");
+if(user){
+authScreen.style.display="none";
+siteApp.style.display="block";
+document.getElementById("profileName").textContent=user.displayName||user.email||user.phoneNumber||"User";
+document.getElementById("profilePhoto").src=user.photoURL||"https://www.gravatar.com/avatar/?d=mp";
+document.getElementById("loader").classList.add("hide");
+}else{
+siteApp.style.display="none";
+authScreen.style.display="flex";
+}
 });
 </script>
 </body>
