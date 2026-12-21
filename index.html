@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -519,9 +518,7 @@ p {line-height:1.7;}
   box-shadow:0 5px 15px rgba(56,189,248,.3);
 }
 
-.tool-btn:active {
-  transform:scale(.94);
-}
+.tool-btn:active {transform:scale(.94);}
 
 .tool-output {
   color:var(--accent);
@@ -580,9 +577,7 @@ p {line-height:1.7;}
   transform:scale(1.04);
 }
 
-.calc-grid button.operator {
-  color:var(--accent);
-}
+.calc-grid button.operator {color:var(--accent);}
 
 .calc-grid button.equal {
   background:var(--accent);
@@ -624,7 +619,153 @@ footer {
   margin-top:40px;
 }
 
-/* MOBILE */
+/* =================================
+   ANIMATED LEFT SIDE MENU
+================================= */
+
+.menu-open-btn {
+  position:fixed;
+  left:15px;
+  top:85px;
+  z-index:5000;
+  width:45px;
+  height:45px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--accent);
+  font-size:21px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(56,189,248,.2);
+  transition:.3s;
+}
+
+.menu-open-btn:hover {
+  transform:scale(1.08);
+  box-shadow:0 0 20px var(--accent);
+}
+
+.menu-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:5001;
+  opacity:0;
+  visibility:hidden;
+  transition:.35s;
+}
+
+.menu-overlay.active {
+  opacity:1;
+  visibility:visible;
+}
+
+.side-menu {
+  position:fixed;
+  top:0;
+  left:0;
+  width:280px;
+  max-width:85%;
+  height:100vh;
+  height:100dvh;
+  background:var(--card);
+  border-right:1px solid var(--accent);
+  z-index:5002;
+  padding:25px 18px;
+  transform:translateX(-105%);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto;
+  box-shadow:5px 0 30px rgba(0,0,0,.3);
+}
+
+.side-menu.active {
+  transform:translateX(0);
+}
+
+.menu-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--border);
+  color:var(--accent);
+  font-size:21px;
+  font-weight:bold;
+}
+
+.menu-close {
+  background:none;
+  border:none;
+  color:var(--text);
+  font-size:25px;
+  cursor:pointer;
+}
+
+.menu-caption {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.menu-link {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  padding:14px;
+  margin:7px 0;
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid transparent;
+  border-radius:10px;
+  transition:.25s;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.menu-link i {
+  width:22px;
+  color:var(--accent);
+  font-size:17px;
+  text-align:center;
+}
+
+.menu-link:hover,
+.menu-link:focus,
+.menu-link.active {
+  background:var(--bg);
+  border-color:var(--accent);
+  transform:translateX(5px);
+  box-shadow:0 0 12px rgba(56,189,248,.15);
+}
+
+.menu-footer {
+  border-top:1px solid var(--border);
+  margin-top:25px;
+  padding-top:18px;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+/* RIGHT SIDE CONTENT ANIMATION */
+
+@keyframes openFromRight {
+  from {
+    opacity:0;
+    transform:translateX(45px);
+  }
+  to {
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+section.menu-animate {
+  animation:openFromRight .55s ease both;
+}
 
 @media(max-width:600px) {
   .site-brand h1 {font-size:29px;}
@@ -633,6 +774,13 @@ footer {
   .logo {font-size:19px;}
   .theme-btn {font-size:12px;padding:8px 10px;}
   .hero {padding-top:35px;}
+
+  .menu-open-btn {
+    top:75px;
+    left:10px;
+  }
+
+  .side-menu {width:270px;}
 }
 
 /* ACCESSIBILITY */
@@ -644,6 +792,7 @@ footer {
     transition-duration:.01ms !important;
     scroll-behavior:auto !important;
   }
+
   .reveal {
     opacity:1;
     transform:none;
@@ -653,6 +802,78 @@ footer {
 </head>
 
 <body>
+
+<!-- ANIMATED SIDE MENU BUTTON -->
+
+<button class="menu-open-btn"
+onclick="openSideMenu()"
+aria-label="Open Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- MENU OVERLAY -->
+
+<div class="menu-overlay" id="menuOverlay"
+onclick="closeSideMenu()"></div>
+
+<!-- LEFT SIDE MENU -->
+
+<aside class="side-menu" id="sideMenu">
+
+  <div class="menu-heading">
+    <span><i class="fa-solid fa-star"></i> THARU MENU</span>
+    <button class="menu-close"
+    onclick="closeSideMenu()"
+    aria-label="Close Menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <p class="menu-caption">MAIN NAVIGATION</p>
+
+  <a class="menu-link" href="#home">
+    <i class="fa-solid fa-house"></i> Home
+  </a>
+
+  <a class="menu-link" href="#dashboard">
+    <i class="fa-solid fa-gauge"></i> Dashboard
+  </a>
+
+  <a class="menu-link" href="#tools">
+    <i class="fa-solid fa-screwdriver-wrench"></i> Online Tools
+  </a>
+
+  <a class="menu-link" href="#about">
+    <i class="fa-solid fa-user"></i> About Me
+  </a>
+
+  <a class="menu-link" href="#projects">
+    <i class="fa-solid fa-code"></i> My Projects
+  </a>
+
+  <a class="menu-link" href="#interests">
+    <i class="fa-solid fa-heart"></i> Interests
+  </a>
+
+  <a class="menu-link" href="#visitors">
+    <i class="fa-solid fa-users"></i> Visitors
+  </a>
+
+  <a class="menu-link" href="#social">
+    <i class="fa-solid fa-share-nodes"></i> Social Media
+  </a>
+
+  <a class="menu-link" href="#contact">
+    <i class="fa-solid fa-envelope"></i> Contact
+  </a>
+
+  <div class="menu-footer">
+    <i class="fa-solid fa-star"></i>
+    <p>THARU HUB</p>
+    <p>MY DIGITAL WORLD</p>
+  </div>
+
+</aside>
 
 <!-- LOADING SCREEN -->
 
@@ -1440,6 +1661,74 @@ function copyUnicode() {
   navigator.clipboard.writeText(text)
     .catch(() => alert("Copy is unavailable in this browser."));
 }
+
+/* =================================
+   ANIMATED SIDE MENU JAVASCRIPT
+================================= */
+
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+function openSideMenu() {
+  sideMenu.classList.add("active");
+  menuOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSideMenu() {
+  sideMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+/* MENU ITEM CLICK */
+
+document.querySelectorAll(".menu-link").forEach(link => {
+
+  link.addEventListener("click",function(event) {
+
+    event.preventDefault();
+
+    const target = document.querySelector(
+      this.getAttribute("href")
+    );
+
+    document.querySelectorAll(".menu-link").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    this.classList.add("active");
+
+    closeSideMenu();
+
+    if(target) {
+      setTimeout(() => {
+
+        target.scrollIntoView({
+          behavior:"smooth",
+          block:"start"
+        });
+
+        target.classList.remove("menu-animate");
+
+        void target.offsetWidth;
+
+        target.classList.add("menu-animate");
+
+      },180);
+    }
+
+  });
+
+});
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",function(event) {
+  if(event.key === "Escape") {
+    closeSideMenu();
+  }
+});
 
 </script>
 
