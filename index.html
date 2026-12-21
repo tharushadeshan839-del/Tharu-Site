@@ -5,2207 +5,807 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THARU HUB</title>
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-:root {
-  --bg:#07111f;
-  --card:#101f33;
-  --text:#f4f7ff;
-  --muted:#a8b5c8;
-  --accent:#38bdf8;
-  --border:#263b55;
-}
-
-body.light {
-  --bg:#eef5ff;
-  --card:#ffffff;
-  --text:#142238;
-  --muted:#52647c;
-  --accent:#087fc1;
-  --border:#d5e1ef;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  scroll-behavior:smooth;
-}
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  transition:background .3s,color .3s;
-  overflow-x:hidden;
-  background-image:
-    radial-gradient(circle at 15% 20%,rgba(56,189,248,.09),transparent 30%),
-    radial-gradient(circle at 85% 75%,rgba(14,165,233,.08),transparent 30%);
-  background-attachment:fixed;
-}
-
-/* ANIMATED LOADING SCREEN */
-
-#loader {
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:#07111f;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  transition:opacity .7s ease,visibility .7s ease;
-}
-
-#loader.hide {
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-}
-
-/* LOGO EMBLEM */
-
-.loader-emblem {
-  position:relative;
-  width:150px;
-  height:150px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:20px;
-  filter:drop-shadow(0 0 15px rgba(56,189,248,.35));
-}
-
-.loader-icon {
-  width:75px;
-  height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  z-index:5;
-  color:#7dd3fc;
-  font-size:47px;
-  animation:starPulse 1.8s ease-in-out infinite alternate;
-  filter:drop-shadow(0 0 10px #38bdf8)
-         drop-shadow(0 0 22px #0284c7);
-}
-
-.loader-ring {
-  position:absolute;
-  border:2px solid rgba(56,189,248,.55);
-  border-radius:50%;
-  box-shadow:
-    0 0 12px rgba(56,189,248,.25),
-    inset 0 0 12px rgba(56,189,248,.15);
-}
-
-.loader-ring.one {
-  width:100px;
-  height:100px;
-  border-top-color:#7dd3fc;
-  border-right-color:transparent;
-  animation:rotateRing 3s linear infinite;
-}
-
-.loader-ring.two {
-  width:125px;
-  height:125px;
-  border-bottom-color:#0ea5e9;
-  border-left-color:transparent;
-  animation:rotateRingReverse 4s linear infinite;
-}
-
-.loader-ring.three {
-  width:148px;
-  height:148px;
-  border-top-color:#38bdf8;
-  border-bottom-color:transparent;
-  border-right-color:rgba(56,189,248,.2);
-  border-left-color:rgba(56,189,248,.2);
-  animation:rotateRing 7s linear infinite;
-}
-
-/* ORBITING LIGHT DOTS */
-
-.orbit {
-  position:absolute;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  animation:rotateRing 3s linear infinite;
-}
-
-.orbit-dot {
-  position:absolute;
-  top:0;
-  left:50%;
-  width:9px;
-  height:9px;
-  margin-left:-4px;
-  border-radius:50%;
-  background:#7dd3fc;
-  box-shadow:0 0 10px #38bdf8,0 0 20px #0284c7;
-}
-
-.orbit-two {
-  width:125px;
-  height:125px;
-  animation:rotateRingReverse 4s linear infinite;
-}
-
-.orbit-two .orbit-dot {
-  background:#fff;
-  width:6px;
-  height:6px;
-}
-
-@keyframes rotateRing {
-  to {transform:rotate(360deg);}
-}
-
-@keyframes rotateRingReverse {
-  to {transform:rotate(-360deg);}
-}
-
-@keyframes starPulse {
-  from {
-    transform:scale(.88) rotate(-8deg);
-    opacity:.75;
-  }
-  to {
-    transform:scale(1.12) rotate(8deg);
-    opacity:1;
-  }
-}
-
-.loader-logo {
-  color:#38bdf8;
-  font-size:35px;
-  font-weight:bold;
-  letter-spacing:3px;
-  text-shadow:0 0 15px #38bdf8,0 0 30px #0284c7;
-  animation:loaderPulse 1.5s infinite alternate;
-}
-
-.loader-bar {
-  width:190px;
-  height:5px;
-  background:#19334d;
-  border-radius:10px;
-  margin-top:25px;
-  overflow:hidden;
-}
-
-.loader-progress {
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#0284c7,#7dd3fc,#38bdf8);
-  box-shadow:0 0 15px #38bdf8;
-  animation:loadProgress 2s ease forwards;
-}
-
-#loader p {
-  color:#a8b5c8;
-  margin-top:15px;
-  font-size:12px;
-  letter-spacing:3px;
-}
-
-#loader .loading-text {
-  animation:loadingBlink 1s infinite alternate;
-}
-
-@keyframes loadProgress {
-  to {width:100%;}
-}
-
-@keyframes loaderPulse {
-  from {opacity:.6;transform:scale(.96);}
-  to {opacity:1;transform:scale(1.04);}
-}
-
-@keyframes loadingBlink {
-  from {opacity:.45;}
-  to {opacity:1;}
-}
-
-/* PARTICLES */
-
-#particles {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  overflow:hidden;
-}
-
-.particle {
-  position:absolute;
-  bottom:-15px;
-  background:#38bdf8;
-  border-radius:50%;
-  opacity:.5;
-  box-shadow:0 0 12px #38bdf8;
-  animation:floatParticle linear infinite;
-}
-
-@keyframes floatParticle {
-  0% {transform:translateY(0) scale(.5);opacity:0;}
-  20% {opacity:.6;}
-  80% {opacity:.5;}
-  100% {transform:translateY(-110vh) scale(1.3);opacity:0;}
-}
-
-/* MAIN CONTENT */
-
-header,section,footer {
-  position:relative;
-  z-index:1;
-}
-
-header {
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-  padding:16px;
-  position:sticky;
-  top:0;
-  z-index:100;
-  backdrop-filter:blur(12px);
-}
-
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.logo {
-  color:var(--accent);
-  font-size:23px;
-  font-weight:bold;
-  text-shadow:0 0 12px rgba(56,189,248,.7);
-  animation:logoGlow 3s ease-in-out infinite alternate;
-}
-
-.logo i {font-size:19px;}
-
-@keyframes logoGlow {
-  to {text-shadow:0 0 20px #38bdf8,0 0 30px #0284c7;}
-}
-
-.header-actions {
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
-.theme-btn,.notification-btn {
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:9px 13px;
-  border-radius:20px;
-  cursor:pointer;
-}
-
-.notification-btn {
-  position:relative;
-  width:42px;
-  height:40px;
-  padding:8px;
-  font-size:17px;
-  color:var(--accent);
-  border-radius:12px;
-}
-
-.notification-btn:hover {
-  border-color:var(--accent);
-  box-shadow:0 0 12px rgba(56,189,248,.25);
-}
-
-.notification-badge {
-  position:absolute;
-  top:-6px;
-  right:-5px;
-  min-width:18px;
-  height:18px;
-  padding:0 4px;
-  background:#ef4444;
-  color:white;
-  font-size:10px;
-  font-weight:bold;
-  border-radius:20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:2px solid var(--card);
-}
-
-.notification-badge:empty {
-  display:none;
-}
-
-/* NOTIFICATION CENTER */
-
-.notification-panel {
-  position:fixed;
-  top:75px;
-  right:15px;
-  width:340px;
-  max-width:calc(100vw - 30px);
-  max-height:75vh;
-  overflow-y:auto;
-  background:var(--card);
-  border:1px solid var(--accent);
-  border-radius:16px;
-  padding:17px;
-  z-index:6000;
-  box-shadow:0 12px 40px rgba(0,0,0,.4);
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(-12px) scale(.97);
-  transform-origin:top right;
-  transition:.25s ease;
-}
-
-.notification-panel.active {
-  opacity:1;
-  visibility:visible;
-  transform:translateY(0) scale(1);
-}
-
-.notification-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding-bottom:13px;
-  border-bottom:1px solid var(--border);
-}
-
-.notification-header h3 {
-  color:var(--accent);
-  font-size:17px;
-}
-
-.notification-actions {
-  display:flex;
-  gap:10px;
-}
-
-.notification-actions button {
-  background:none;
-  border:none;
-  color:var(--accent);
-  font-size:12px;
-  cursor:pointer;
-}
-
-.notification-list {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  margin-top:13px;
-}
-
-.notification-item {
-  display:flex;
-  gap:12px;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:var(--bg);
-  cursor:pointer;
-  transition:.2s;
-}
-
-.notification-item:hover {
-  border-color:var(--accent);
-}
-
-.notification-item.unread {
-  border-left:3px solid var(--accent);
-  background:rgba(56,189,248,.07);
-}
-
-.notification-item .notice-icon {
-  color:var(--accent);
-  font-size:19px;
-  padding-top:3px;
-}
-
-.notice-content {
-  flex:1;
-  min-width:0;
-}
-
-.notice-content h4 {
-  font-size:13px;
-  margin-bottom:5px;
-}
-
-.notice-content p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.notice-time {
-  display:block;
-  margin-top:6px;
-  font-size:10px;
-  color:var(--muted);
-}
-
-.empty-notifications {
-  text-align:center;
-  padding:25px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.empty-notifications i {
-  font-size:28px;
-  color:var(--accent);
-  display:block;
-  margin-bottom:10px;
-}
-
-nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
-  margin-top:15px;
-}
-
-nav a {
-  color:var(--text);
-  text-decoration:none;
-  font-size:13px;
-  transition:color .3s,transform .3s;
-}
-
-nav a:hover {
-  color:var(--accent);
-  transform:translateY(-3px);
-}
-
-section {
-  max-width:1000px;
-  margin:35px auto;
-  padding:25px 18px;
-  scroll-margin-top:130px;
-}
-
-.hero {
-  text-align:center;
-  padding-top:50px;
-  animation:heroEnter 1s ease both;
-}
-
-@keyframes heroEnter {
-  from {opacity:0;transform:translateY(30px);}
-  to {opacity:1;transform:translateY(0);}
-}
-
-.site-brand {margin-bottom:25px;}
-
-.site-brand i {
-  color:var(--accent);
-  font-size:36px;
-  animation:starGlow 2s infinite alternate;
-}
-
-@keyframes starGlow {
-  to {text-shadow:0 0 20px #38bdf8;}
-}
-
-.site-brand h1 {
-  font-size:34px;
-  margin:10px 0 5px;
-  color:var(--text);
-  text-shadow:0 0 15px rgba(56,189,248,.3);
-}
-
-.site-brand p {
-  color:var(--muted);
-  letter-spacing:3px;
-  font-size:12px;
-}
-
-.welcome-title {
-  color:var(--accent);
-  font-size:25px;
-  margin-bottom:22px;
-  animation:welcomePulse 2s infinite alternate;
-}
-
-@keyframes welcomePulse {
-  to {text-shadow:0 0 15px #38bdf8;}
-}
-
-.avatar {
-  width:145px;
-  height:145px;
-  border-radius:50%;
-  border:4px solid var(--accent);
-  overflow:hidden;
-  margin:auto;
-  animation:avatarGlow 3s infinite alternate;
-}
-
-@keyframes avatarGlow {
-  to {box-shadow:0 0 25px #38bdf8,0 0 40px #0284c7;}
-}
-
-.avatar img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.hero > p {
-  color:var(--muted);
-  margin-top:18px;
-}
-
-#clock {
-  color:var(--accent);
-  margin-top:15px;
-  font-weight:bold;
-}
-
-h2 {
-  color:var(--accent);
-  margin-bottom:15px;
-}
-
-p {line-height:1.7;}
-
-/* CARDS */
-
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  margin-top:15px;
-  transition:.3s;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-}
-
-.item {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:20px;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-
-.item:hover {
-  transform:translateY(-7px) scale(1.02);
-  border-color:var(--accent);
-  box-shadow:0 8px 25px rgba(56,189,248,.18);
-}
-
-.item i {
-  color:var(--accent);
-  font-size:25px;
-  margin-bottom:12px;
-}
-
-.item h3 {margin-bottom:8px;}
-
-.item p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* SOCIAL */
-
-.social-links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.social-links a {
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:12px 18px;
-  border-radius:10px;
-  text-decoration:none;
-  transition:.3s;
-}
-
-.social-links a:hover {
-  border-color:var(--accent);
-  color:var(--accent);
-  transform:translateY(-4px);
-  box-shadow:0 5px 15px rgba(56,189,248,.15);
-}
-
-/* DASHBOARD */
-
-.dashboard-welcome {
-  background:linear-gradient(135deg,#102b47,#075985);
-  padding:25px;
-  border-radius:17px;
-  margin-bottom:18px;
-  color:white;
-  animation:heroEnter .8s ease;
-}
-
-.dashboard-welcome h3 {
-  font-size:23px;
-  margin-bottom:8px;
-}
-
-.dashboard-welcome p {color:#dbeafe;}
-
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:14px;
-}
-
-.dash-box {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:20px;
-  transition:.3s;
-}
-
-.dash-box:hover {
-  transform:translateY(-5px);
-  box-shadow:0 5px 20px rgba(56,189,248,.15);
-  border-color:var(--accent);
-}
-
-.dash-box i {
-  color:var(--accent);
-  font-size:24px;
-  margin-bottom:12px;
-}
-
-.dash-box h3 {
-  font-size:23px;
-  color:var(--accent);
-  margin-bottom:5px;
-}
-
-.dash-box p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.quick-links {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:10px;
-  margin-top:15px;
-}
-
-.quick-links a {
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:14px 8px;
-  text-align:center;
-  color:var(--text);
-  text-decoration:none;
-  font-size:13px;
-  transition:.3s;
-}
-
-.quick-links a:hover {
-  border-color:var(--accent);
-  transform:translateY(-4px);
-}
-
-.quick-links a i {
-  display:block;
-  color:var(--accent);
-  font-size:22px;
-  margin-bottom:8px;
-}
-
-/* ONLINE TOOLS */
-
-.tool-card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  margin-bottom:18px;
-  transition:.3s;
-}
-
-.tool-card:hover {
-  border-color:var(--accent);
-  box-shadow:0 5px 20px rgba(56,189,248,.1);
-}
-
-.tool-card h3 {
-  color:var(--accent);
-  margin-bottom:12px;
-}
-
-.tool-card h3 i {margin-right:8px;}
-
-.tool-input {
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  font-size:15px;
-  outline:none;
-}
-
-.tool-input:focus {
-  border-color:var(--accent);
-  box-shadow:0 0 10px rgba(56,189,248,.15);
-}
-
-.tool-btn {
-  background:var(--accent);
-  color:#061323;
-  border:none;
-  border-radius:9px;
-  padding:11px 16px;
-  margin:5px 3px 5px 0;
-  font-weight:bold;
-  cursor:pointer;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.tool-btn:hover {
-  transform:translateY(-3px);
-  box-shadow:0 5px 15px rgba(56,189,248,.3);
-}
-
-.tool-btn:active {transform:scale(.94);}
-
-.tool-output {
-  color:var(--accent);
-  margin-top:12px;
-  overflow-wrap:anywhere;
-}
-
-#qrImage {
-  display:block;
-  max-width:200px;
-  width:100%;
-  margin:15px auto;
-  border-radius:10px;
-  background:white;
-}
-
-.counter {
-  font-size:32px;
-  color:var(--accent);
-  font-weight:bold;
-}
-
-/* CALCULATOR */
-
-.calc-display {
-  width:100%;
-  padding:16px;
-  background:var(--bg);
-  color:var(--accent);
-  border:1px solid var(--border);
-  border-radius:10px;
-  font-size:24px;
-  text-align:right;
-  margin-bottom:12px;
-}
-
-.calc-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-
-.calc-grid button {
-  padding:15px 5px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:var(--bg);
-  color:var(--text);
-  font-size:18px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.calc-grid button:hover {
-  border-color:var(--accent);
-  transform:scale(1.04);
-}
-
-.calc-grid button.operator {color:var(--accent);}
-
-.calc-grid button.equal {
-  background:var(--accent);
-  color:#061323;
-}
-
-/* OUTPUT */
-
-#wordResult,#unicodeResult {
-  color:var(--accent);
-  margin-top:10px;
-}
-
-#unicodeResult {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-/* SCROLL REVEAL */
-
-.reveal {
-  opacity:0;
-  transform:translateY(30px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* FOOTER */
-
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
-  margin-top:40px;
-}
-
-/* SIDE MENU */
-
-.menu-open-btn {
-  position:fixed;
-  left:15px;
-  top:85px;
-  z-index:5000;
-  width:45px;
-  height:45px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--card);
-  color:var(--accent);
-  font-size:21px;
-  cursor:pointer;
-  box-shadow:0 0 15px rgba(56,189,248,.2);
-  transition:.3s;
-}
-
-.menu-open-btn:hover {
-  transform:scale(1.08);
-  box-shadow:0 0 20px var(--accent);
-}
-
-.menu-overlay {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  z-index:5001;
-  opacity:0;
-  visibility:hidden;
-  transition:.35s;
-}
-
-.menu-overlay.active {
-  opacity:1;
-  visibility:visible;
-}
-
-.side-menu {
-  position:fixed;
-  top:0;
-  left:0;
-  width:280px;
-  max-width:85%;
-  height:100vh;
-  height:100dvh;
-  background:var(--card);
-  border-right:1px solid var(--accent);
-  z-index:5002;
-  padding:25px 18px;
-  transform:translateX(-105%);
-  transition:transform .4s cubic-bezier(.2,.8,.2,1);
-  overflow-y:auto;
-  box-shadow:5px 0 30px rgba(0,0,0,.3);
-}
-
-.side-menu.active {
-  transform:translateX(0);
-}
-
-.menu-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:25px;
-  padding-bottom:18px;
-  border-bottom:1px solid var(--border);
-  color:var(--accent);
-  font-size:21px;
-  font-weight:bold;
-}
-
-.menu-close {
-  background:none;
-  border:none;
-  color:var(--text);
-  font-size:25px;
-  cursor:pointer;
-}
-
-.menu-caption {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
-  margin-bottom:12px;
-}
-
-.menu-link {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  width:100%;
-  padding:14px;
-  margin:7px 0;
-  color:var(--text);
-  text-decoration:none;
-  border:1px solid transparent;
-  border-radius:10px;
-  transition:.25s;
-  cursor:pointer;
-  font-size:14px;
-}
-
-.menu-link i {
-  width:22px;
-  color:var(--accent);
-  font-size:17px;
-  text-align:center;
-}
-
-.menu-link:hover,
-.menu-link:focus,
-.menu-link.active {
-  background:var(--bg);
-  border-color:var(--accent);
-  transform:translateX(5px);
-  box-shadow:0 0 12px rgba(56,189,248,.15);
-}
-
-.menu-footer {
-  border-top:1px solid var(--border);
-  margin-top:25px;
-  padding-top:18px;
-  color:var(--muted);
-  text-align:center;
-  font-size:12px;
-}
-
-@keyframes openFromRight {
-  from {opacity:0;transform:translateX(45px);}
-  to {opacity:1;transform:translateX(0);}
-}
-
-section.menu-animate {
-  animation:openFromRight .55s ease both;
-}
-
-@media(max-width:600px) {
-  .site-brand h1 {font-size:29px;}
-  nav {gap:12px;}
-  nav a {font-size:12px;}
-  .logo {font-size:19px;}
-  .theme-btn {font-size:12px;padding:8px 10px;}
-  .hero {padding-top:35px;}
-  .menu-open-btn {top:75px;left:10px;}
-  .side-menu {width:270px;}
-  .notification-panel {top:68px;right:10px;}
-  .loader-logo {font-size:29px;}
-  .loader-emblem {
-    width:135px;
-    height:135px;
-  }
-  .loader-ring.three {
-    width:135px;
-    height:135px;
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
+:root{
+--bg:#07111f;--card:#101f33;--text:#f4f7ff;
+--muted:#a8b5c8;--accent:#38bdf8;--border:#263b55
+}
+body.light{
+--bg:#eef5ff;--card:#fff;--text:#142238;
+--muted:#52647c;--accent:#087fc1;--border:#d5e1ef
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{
+background:var(--bg);color:var(--text);font-family:Arial,sans-serif;
+transition:.3s;overflow-x:hidden;
+background-image:radial-gradient(circle at 15% 20%,rgba(56,189,248,.09),transparent 30%),radial-gradient(circle at 85% 75%,rgba(14,165,233,.08),transparent 30%);
+background-attachment:fixed
+}
+header,section,footer{position:relative;z-index:1}
+header{
+background:var(--card);border-bottom:1px solid var(--border);
+padding:14px 16px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)
+}
+.header-inner{
+max-width:1100px;margin:auto;display:flex;
+justify-content:space-between;align-items:center;gap:10px
+}
+.logo{
+display:flex;align-items:center;gap:9px;color:var(--accent);
+font-size:21px;font-weight:bold;letter-spacing:1px;
+text-shadow:0 0 12px rgba(56,189,248,.7)
+}
+.brand-mark{
+width:34px;height:34px;display:inline-flex;align-items:center;
+justify-content:center;flex-shrink:0;
+filter:drop-shadow(0 0 7px #38bdf8)
+}
+.brand-mark svg{width:100%;height:100%}
+.header-actions{display:flex;align-items:center;gap:9px}
+.theme-btn,.notification-btn{
+background:var(--bg);color:var(--text);border:1px solid var(--border);
+padding:9px 13px;border-radius:20px;cursor:pointer
+}
+.notification-btn{
+position:relative;width:42px;height:40px;padding:8px;
+font-size:17px;color:var(--accent);border-radius:12px
+}
+.notification-badge{
+position:absolute;top:-6px;right:-5px;min-width:18px;height:18px;
+padding:0 4px;background:#ef4444;color:white;font-size:10px;
+font-weight:bold;border-radius:20px;display:flex;align-items:center;
+justify-content:center;border:2px solid var(--card)
+}
+.notification-badge:empty{display:none}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-top:15px}
+nav a{color:var(--text);text-decoration:none;font-size:13px;transition:.3s}
+nav a:hover{color:var(--accent);transform:translateY(-3px)}
+section{
+max-width:1000px;margin:35px auto;padding:25px 18px;
+scroll-margin-top:130px
+}
+.hero{text-align:center;padding-top:45px;animation:enter 1s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.site-brand{margin-bottom:25px}
+.hero-logo{width:85px;height:85px;margin:auto;display:block;filter:drop-shadow(0 0 15px #38bdf8);animation:pulse 2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);filter:drop-shadow(0 0 25px #0284c7)}}
+.site-brand h1{font-size:34px;margin:10px 0 5px;text-shadow:0 0 15px rgba(56,189,248,.3)}
+.site-brand p{color:var(--muted);letter-spacing:3px;font-size:12px}
+.welcome-title{color:var(--accent);font-size:25px;margin-bottom:22px;animation:pulse 2s infinite alternate}
+.avatar{
+width:145px;height:145px;border-radius:50%;border:4px solid var(--accent);
+overflow:hidden;margin:auto;animation:avatarGlow 3s infinite alternate
+}
+@keyframes avatarGlow{to{box-shadow:0 0 25px #38bdf8,0 0 40px #0284c7}}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hero>p{color:var(--muted);margin-top:18px}
+#clock{color:var(--accent);margin-top:15px;font-weight:bold}
+h2{color:var(--accent);margin-bottom:15px}
+p{line-height:1.7}
+.card,.item,.dash-box,.tool-card{
+background:var(--card);border:1px solid var(--border);
+border-radius:15px;padding:20px;margin-top:15px;transition:.3s
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.item:hover,.dash-box:hover,.tool-card:hover{
+transform:translateY(-5px);border-color:var(--accent);
+box-shadow:0 8px 25px rgba(56,189,248,.15)
+}
+.item i,.dash-box i{color:var(--accent);font-size:25px;margin-bottom:12px}
+.item h3{margin-bottom:8px}
+.item p,.dash-box p{color:var(--muted);font-size:14px}
+.social-links{display:flex;flex-wrap:wrap;gap:12px}
+.social-links a{
+background:var(--card);color:var(--text);border:1px solid var(--border);
+padding:12px 18px;border-radius:10px;text-decoration:none;transition:.3s
+}
+.social-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-4px)}
+.dashboard-welcome{
+background:linear-gradient(135deg,#102b47,#075985);
+padding:25px;border-radius:17px;margin-bottom:18px;color:white
+}
+.dashboard-welcome h3{font-size:23px;margin-bottom:8px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.dash-box h3{font-size:23px;color:var(--accent);margin-bottom:5px}
+.quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}
+.quick-links a{
+background:var(--bg);border:1px solid var(--border);border-radius:10px;
+padding:14px 8px;text-align:center;color:var(--text);
+text-decoration:none;font-size:13px;transition:.3s
+}
+.quick-links a:hover{border-color:var(--accent);transform:translateY(-4px)}
+.quick-links a i{display:block;color:var(--accent);font-size:22px;margin-bottom:8px}
+.tool-card h3{color:var(--accent);margin-bottom:12px}
+.tool-card h3 i{margin-right:8px}
+.tool-input{
+width:100%;padding:12px;margin:7px 0;border-radius:9px;
+border:1px solid var(--border);background:var(--bg);
+color:var(--text);font-size:15px;outline:none
+}
+.tool-input:focus{border-color:var(--accent);box-shadow:0 0 10px rgba(56,189,248,.15)}
+.tool-btn{
+background:var(--accent);color:#061323;border:0;border-radius:9px;
+padding:11px 16px;margin:5px 3px 5px 0;font-weight:bold;cursor:pointer;transition:.2s
+}
+.tool-btn:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(56,189,248,.3)}
+.tool-output,#wordResult,#unicodeResult{color:var(--accent);margin-top:12px;overflow-wrap:anywhere}
+#unicodeResult{white-space:pre-wrap}
+#qrImage{display:block;max-width:200px;width:100%;margin:15px auto;border-radius:10px;background:white}
+.calc-display{
+width:100%;padding:16px;background:var(--bg);color:var(--accent);
+border:1px solid var(--border);border-radius:10px;font-size:24px;
+text-align:right;margin-bottom:12px
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-grid button{
+padding:15px 5px;border:1px solid var(--border);border-radius:9px;
+background:var(--bg);color:var(--text);font-size:18px;cursor:pointer
+}
+.calc-grid button:hover{border-color:var(--accent);transform:scale(1.04)}
+.calc-grid button.operator{color:var(--accent)}
+.calc-grid button.equal{background:var(--accent);color:#061323}
+.counter{font-size:32px;color:var(--accent);font-weight:bold}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+footer{
+text-align:center;padding:25px;color:var(--muted);
+border-top:1px solid var(--border);margin-top:40px
+}
+.footer-logo{width:45px;height:45px;margin:0 auto 10px;display:block;filter:drop-shadow(0 0 10px #38bdf8)}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+position:absolute;bottom:-15px;background:#38bdf8;border-radius:50%;
+opacity:.5;box-shadow:0 0 12px #38bdf8;animation:floatParticle linear infinite
+}
+@keyframes floatParticle{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.6}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+#loader{
+position:fixed;inset:0;z-index:9999;background:#07111f;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+transition:opacity .7s,visibility .7s
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-emblem{
+position:relative;width:150px;height:150px;display:flex;
+align-items:center;justify-content:center;margin-bottom:20px
+}
+.loader-emblem .brand-mark{width:80px;height:80px;z-index:2}
+.loader-ring{position:absolute;border:2px solid rgba(56,189,248,.55);border-radius:50%}
+.loader-ring.one{width:100px;height:100px;border-top-color:#7dd3fc;border-right-color:transparent;animation:spin 3s linear infinite}
+.loader-ring.two{width:125px;height:125px;border-bottom-color:#0ea5e9;border-left-color:transparent;animation:reverseSpin 4s linear infinite}
+.loader-ring.three{width:148px;height:148px;border-top-color:#38bdf8;border-bottom-color:transparent;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes reverseSpin{to{transform:rotate(-360deg)}}
+.loader-logo{color:#38bdf8;font-size:32px;font-weight:bold;letter-spacing:3px;text-shadow:0 0 15px #38bdf8}
+.loader-bar{width:190px;height:5px;background:#19334d;border-radius:10px;margin-top:25px;overflow:hidden}
+.loader-progress{height:100%;width:0;background:linear-gradient(90deg,#0284c7,#7dd3fc,#38bdf8);animation:load 2s ease forwards}
+@keyframes load{to{width:100%}}
+#loader p{color:#a8b5c8;margin-top:15px;font-size:12px;letter-spacing:3px}
+.loading-text{animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.4}}
+.menu-open-btn{
+position:fixed;left:15px;top:85px;z-index:5000;width:45px;height:45px;
+border:1px solid var(--border);border-radius:12px;background:var(--card);
+color:var(--accent);font-size:21px;cursor:pointer;box-shadow:0 0 15px rgba(56,189,248,.2)
+}
+.menu-overlay{
+position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:5001;
+opacity:0;visibility:hidden;transition:.35s
+}
+.menu-overlay.active{opacity:1;visibility:visible}
+.side-menu{
+position:fixed;top:0;left:0;width:280px;max-width:85%;height:100vh;height:100dvh;
+background:var(--card);border-right:1px solid var(--accent);z-index:5002;
+padding:25px 18px;transform:translateX(-105%);transition:.4s;
+overflow-y:auto;box-shadow:5px 0 30px rgba(0,0,0,.3)
+}
+.side-menu.active{transform:translateX(0)}
+.menu-heading{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:25px;padding-bottom:18px;border-bottom:1px solid var(--border);
+color:var(--accent);font-size:21px;font-weight:bold
+}
+.menu-close{background:none;border:0;color:var(--text);font-size:25px;cursor:pointer}
+.menu-caption{color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:12px}
+.menu-link{
+display:flex;align-items:center;gap:14px;width:100%;padding:14px;
+margin:7px 0;color:var(--text);text-decoration:none;border:1px solid transparent;
+border-radius:10px;transition:.25s;cursor:pointer;font-size:14px
+}
+.menu-link i{width:22px;color:var(--accent);font-size:17px;text-align:center}
+.menu-link:hover,.menu-link.active{background:var(--bg);border-color:var(--accent);transform:translateX(5px)}
+.menu-footer{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;color:var(--muted);text-align:center;font-size:12px}
+.notification-panel{
+position:fixed;top:75px;right:15px;width:340px;max-width:calc(100vw - 30px);
+max-height:75vh;overflow-y:auto;background:var(--card);border:1px solid var(--accent);
+border-radius:16px;padding:17px;z-index:6000;box-shadow:0 12px 40px #0006;
+opacity:0;visibility:hidden;transform:translateY(-12px);transition:.25s
+}
+.notification-panel.active{opacity:1;visibility:visible;transform:translateY(0)}
+.notification-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:13px;border-bottom:1px solid var(--border)}
+.notification-header h3{color:var(--accent);font-size:17px}
+.notification-actions{display:flex;gap:10px}
+.notification-actions button{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer}
+.notification-list{display:flex;flex-direction:column;gap:10px;margin-top:13px}
+.notification-item{display:flex;gap:12px;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--bg);cursor:pointer}
+.notification-item.unread{border-left:3px solid var(--accent);background:rgba(56,189,248,.07)}
+.notice-icon{color:var(--accent);font-size:19px;padding-top:3px}
+.notice-content{flex:1;min-width:0}
+.notice-content h4{font-size:13px;margin-bottom:5px}
+.notice-content p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.notice-time{display:block;margin-top:6px;font-size:10px;color:var(--muted)}
+.empty-notifications{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.empty-notifications i{font-size:28px;color:var(--accent);display:block;margin-bottom:10px}
+@media(max-width:600px){
+.site-brand h1{font-size:29px}nav{gap:12px}nav a{font-size:12px}
+.logo{font-size:17px}.theme-btn{font-size:12px;padding:8px 10px}
+.hero{padding-top:35px}.menu-open-btn{top:75px;left:10px}
+.side-menu{width:270px}.notification-panel{top:68px;right:10px}
+.loader-logo{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- SIDE MENU BUTTON -->
+<!-- EMBEDDED THARU HUB LOGO -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="tharu-logo" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="tharuGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e0f7ff"/>
+<stop offset=".45" stop-color="#38bdf8"/>
+<stop offset="1" stop-color="#0369a1"/>
+</linearGradient>
+</defs>
+<path d="M50 4 L61 31 L90 20 L78 48 L98 64 L67 68 L63 97 L46 75 L20 91 L27 61 L3 45 L34 38 Z" fill="none" stroke="url(#tharuGradient)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 18 L59 42 L82 42 L64 57 L70 80 L50 66 L30 80 L36 57 L18 42 L41 42 Z" fill="url(#tharuGradient)"/>
+<circle cx="50" cy="51" r="9" fill="#07111f"/>
+<circle cx="50" cy="51" r="4" fill="#e0f7ff"/>
+</symbol>
+</svg>
 
-<button class="menu-open-btn"
-onclick="openSideMenu()"
-aria-label="Open Menu">
-  <i class="fa-solid fa-bars"></i>
-</button>
-
-<div class="menu-overlay" id="menuOverlay"
-onclick="closeSideMenu()"></div>
-
-<!-- SIDE MENU -->
+<button class="menu-open-btn" onclick="openSideMenu()" aria-label="Open Menu"><i class="fa-solid fa-bars"></i></button>
+<div class="menu-overlay" id="menuOverlay" onclick="closeSideMenu()"></div>
 
 <aside class="side-menu" id="sideMenu">
-
-  <div class="menu-heading">
-    <span><i class="fa-solid fa-star"></i> THARU MENU</span>
-    <button class="menu-close"
-    onclick="closeSideMenu()"
-    aria-label="Close Menu">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
-
-  <p class="menu-caption">MAIN NAVIGATION</p>
-
-  <a class="menu-link" href="#home"><i class="fa-solid fa-house"></i> Home</a>
-  <a class="menu-link" href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-  <a class="menu-link" href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Online Tools</a>
-  <a class="menu-link" href="#about"><i class="fa-solid fa-user"></i> About Me</a>
-  <a class="menu-link" href="#projects"><i class="fa-solid fa-code"></i> My Projects</a>
-  <a class="menu-link" href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
-  <a class="menu-link" href="#visitors"><i class="fa-solid fa-users"></i> Visitors</a>
-  <a class="menu-link" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
-  <a class="menu-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
-
-  <div class="menu-footer">
-    <i class="fa-solid fa-star"></i>
-    <p>THARU HUB</p>
-    <p>MY DIGITAL WORLD</p>
-  </div>
+<div class="menu-heading">
+<span><i class="fa-solid fa-compass"></i> THARU MENU</span>
+<button class="menu-close" onclick="closeSideMenu()" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<p class="menu-caption">MAIN NAVIGATION</p>
+<a class="menu-link" href="#home"><i class="fa-solid fa-house"></i> Home</a>
+<a class="menu-link" href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+<a class="menu-link" href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Online Tools</a>
+<a class="menu-link" href="#about"><i class="fa-solid fa-user"></i> About Me</a>
+<a class="menu-link" href="#projects"><i class="fa-solid fa-code"></i> My Projects</a>
+<a class="menu-link" href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
+<a class="menu-link" href="#visitors"><i class="fa-solid fa-users"></i> Visitors</a>
+<a class="menu-link" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+<a class="menu-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+<div class="menu-footer">
+<svg class="footer-logo"><use href="#tharu-logo"/></svg>
+<p>THARU HUB</p><p>MY DIGITAL WORLD</p>
+</div>
 </aside>
 
-<!-- ANIMATED LOADING SCREEN -->
-
 <div id="loader">
-
-  <div class="loader-emblem">
-
-    <div class="loader-ring one"></div>
-    <div class="loader-ring two"></div>
-    <div class="loader-ring three"></div>
-
-    <div class="orbit">
-      <span class="orbit-dot"></span>
-    </div>
-
-    <div class="orbit orbit-two">
-      <span class="orbit-dot"></span>
-    </div>
-
-    <div class="loader-icon">
-      <i class="fa-solid fa-star"></i>
-    </div>
-
-  </div>
-
-  <div class="loader-logo">THARU HUB</div>
-
-  <p>MY DIGITAL WORLD</p>
-
-  <div class="loader-bar">
-    <div class="loader-progress"></div>
-  </div>
-
-  <p class="loading-text">LOADING...</p>
-
+<div class="loader-emblem">
+<div class="loader-ring one"></div><div class="loader-ring two"></div><div class="loader-ring three"></div>
+<svg class="brand-mark"><use href="#tharu-logo"/></svg>
+</div>
+<div class="loader-logo">THARU HUB</div>
+<p>MY DIGITAL WORLD</p>
+<div class="loader-bar"><div class="loader-progress"></div></div>
+<p class="loading-text">LOADING...</p>
 </div>
 
 <div id="particles"></div>
 
-<!-- HEADER -->
-
 <header>
-  <div class="header-inner">
-
-    <div class="logo">
-      <i class="fa-solid fa-star"></i> THARU HUB
-    </div>
-
-    <div class="header-actions">
-
-      <button class="notification-btn"
-      id="notificationBtn"
-      onclick="toggleNotifications()"
-      aria-label="Open Notifications"
-      aria-expanded="false">
-
-        <i class="fa-solid fa-bell"></i>
-        <span class="notification-badge"
-        id="notificationBadge"></span>
-
-      </button>
-
-      <button class="theme-btn" id="themeBtn"
-      onclick="toggleTheme()">
-        🌙 Dark Mode
-      </button>
-
-    </div>
-  </div>
-
-  <nav>
-    <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
-    <a href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-    <a href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
-    <a href="#about"><i class="fa-solid fa-user"></i> About</a>
-    <a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
-    <a href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
-    <a href="#social"><i class="fa-solid fa-share-nodes"></i> Social</a>
-    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
-  </nav>
+<div class="header-inner">
+<div class="logo">
+<span class="brand-mark"><svg><use href="#tharu-logo"/></svg></span>
+THARU HUB
+</div>
+<div class="header-actions">
+<button class="notification-btn" id="notificationBtn" onclick="toggleNotifications()" aria-label="Open Notifications" aria-expanded="false">
+<i class="fa-solid fa-bell"></i><span class="notification-badge" id="notificationBadge"></span>
+</button>
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+</div>
+</div>
+<nav>
+<a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+<a href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+<a href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
+<a href="#about"><i class="fa-solid fa-user"></i> About</a>
+<a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
+<a href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
+<a href="#social"><i class="fa-solid fa-share-nodes"></i> Social</a>
+<a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+</nav>
 </header>
 
-<!-- NOTIFICATION CENTER PANEL -->
-
 <div class="notification-panel" id="notificationPanel">
-
-  <div class="notification-header">
-    <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
-
-    <div class="notification-actions">
-      <button onclick="markAllRead()">Mark all read</button>
-      <button onclick="clearNotifications()">Clear</button>
-    </div>
-  </div>
-
-  <div class="notification-list" id="notificationList"></div>
-
+<div class="notification-header">
+<h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+<div class="notification-actions">
+<button onclick="markAllRead()">Mark all read</button>
+<button onclick="clearNotifications()">Clear</button>
+</div>
+</div>
+<div class="notification-list" id="notificationList"></div>
 </div>
 
-<!-- HOME -->
-
 <section class="hero" id="home">
-
-  <div class="site-brand">
-    <i class="fa-solid fa-star"></i>
-    <h1>THARU HUB</h1>
-    <p>MY DIGITAL WORLD</p>
-  </div>
-
-  <h2 class="welcome-title">WELCOME!</h2>
-
-  <div class="avatar">
-    <img src="pic_20261214090329_0.jpg" alt="Profile Photo">
-  </div>
-
-  <p>Welcome to my personal website!</p>
-  <div id="clock">Loading...</div>
+<div class="site-brand">
+<svg class="hero-logo"><use href="#tharu-logo"/></svg>
+<h1>THARU HUB</h1>
+<p>MY DIGITAL WORLD</p>
+</div>
+<h2 class="welcome-title">WELCOME!</h2>
+<div class="avatar"><img src="pic_20261214090329_0.jpg" alt="Profile Photo"></div>
+<p>Welcome to my personal website!</p>
+<div id="clock">Loading...</div>
 </section>
-
-<!-- DASHBOARD -->
 
 <section id="dashboard">
-
-  <h2><i class="fa-solid fa-gauge"></i> THARU DASHBOARD</h2>
-
-  <div class="dashboard-welcome">
-    <h3 id="greeting">Welcome!</h3>
-    <p>Welcome to your personal digital dashboard.</p>
-    <p id="dashDate"></p>
-  </div>
-
-  <div class="dashboard-grid">
-
-    <div class="dash-box">
-      <i class="fa-solid fa-clock"></i>
-      <h3 id="dashTime">--:--</h3>
-      <p>Current Time</p>
-    </div>
-
-    <div class="dash-box">
-      <i class="fa-solid fa-calendar-days"></i>
-      <h3 id="dashDay">---</h3>
-      <p>Today</p>
-    </div>
-
-    <div class="dash-box">
-      <i class="fa-solid fa-eye"></i>
-      <h3 id="dashVisits">0</h3>
-      <p>Visits on this browser</p>
-    </div>
-
-    <div class="dash-box">
-      <i class="fa-solid fa-layer-group"></i>
-      <h3>6+</h3>
-      <p>Online Tools & Sections</p>
-    </div>
-
-  </div>
-
-  <div class="card">
-    <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
-
-    <div class="quick-links">
-      <a href="#home"><i class="fa-solid fa-house"></i>Home</a>
-      <a href="#projects"><i class="fa-solid fa-code"></i>Projects</a>
-      <a href="#tools"><i class="fa-solid fa-wrench"></i>Online Tools</a>
-      <a href="#social"><i class="fa-solid fa-share-nodes"></i>Social</a>
-      <a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
-    </div>
-  </div>
+<h2><i class="fa-solid fa-gauge"></i> THARU DASHBOARD</h2>
+<div class="dashboard-welcome">
+<h3 id="greeting">Welcome!</h3>
+<p>Welcome to your personal digital dashboard.</p>
+<p id="dashDate"></p>
+</div>
+<div class="dashboard-grid">
+<div class="dash-box"><i class="fa-solid fa-clock"></i><h3 id="dashTime">--:--</h3><p>Current Time</p></div>
+<div class="dash-box"><i class="fa-solid fa-calendar-days"></i><h3 id="dashDay">---</h3><p>Today</p></div>
+<div class="dash-box"><i class="fa-solid fa-eye"></i><h3 id="dashVisits">0</h3><p>Visits on this browser</p></div>
+<div class="dash-box"><i class="fa-solid fa-layer-group"></i><h3>6+</h3><p>Online Tools & Sections</p></div>
+</div>
+<div class="card">
+<h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+<div class="quick-links">
+<a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+<a href="#projects"><i class="fa-solid fa-code"></i>Projects</a>
+<a href="#tools"><i class="fa-solid fa-wrench"></i>Online Tools</a>
+<a href="#social"><i class="fa-solid fa-share-nodes"></i>Social</a>
+<a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+</div>
+</div>
 </section>
-
-<!-- ONLINE TOOLS -->
 
 <section id="tools">
+<h2><i class="fa-solid fa-screwdriver-wrench"></i> THARU ONLINE TOOLS</h2>
+<p style="color:var(--muted);margin-bottom:20px">Useful online tools in one place.</p>
 
-  <h2><i class="fa-solid fa-screwdriver-wrench"></i> THARU ONLINE TOOLS</h2>
+<div class="tool-card">
+<h3><i class="fa-solid fa-calculator"></i> Calculator</h3>
+<input class="calc-display" id="calcDisplay" type="text" value="0" readonly>
+<div class="calc-grid">
+<button onclick="calcClear()">AC</button><button onclick="calcBack()">⌫</button>
+<button class="operator" onclick="calcAdd('%')">%</button><button class="operator" onclick="calcAdd('/')">÷</button>
+<button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button class="operator" onclick="calcAdd('*')">×</button>
+<button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button class="operator" onclick="calcAdd('-')">−</button>
+<button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button class="operator" onclick="calcAdd('+')">+</button>
+<button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button class="equal" style="grid-column:span 2" onclick="calcResult()">=</button>
+</div>
+</div>
 
-  <p style="color:var(--muted);margin-bottom:20px;">
-    Useful online tools in one place.
-  </p>
+<div class="tool-card">
+<h3><i class="fa-solid fa-qrcode"></i> QR Code Generator</h3>
+<p>Enter text or a website link to create a QR code.</p>
+<input class="tool-input" id="qrText" placeholder="Enter text or URL">
+<button class="tool-btn" onclick="generateQR()">Generate QR</button>
+<img id="qrImage" alt="QR Code" hidden>
+<div id="qrStatus" class="tool-output"></div>
+</div>
 
-  <!-- CALCULATOR -->
+<div class="tool-card">
+<h3><i class="fa-solid fa-lock"></i> Password Generator</h3>
+<p>Generate a random password for your own accounts.</p>
+<input class="tool-input" id="passwordLength" type="number" min="8" max="32" value="12" placeholder="Password length">
+<button class="tool-btn" onclick="generatePassword()">Generate Password</button>
+<input class="tool-input" id="passwordResult" readonly placeholder="Generated password">
+<button class="tool-btn" onclick="copyPassword()"><i class="fa-solid fa-copy"></i> Copy</button>
+<div id="passwordStatus" class="tool-output"></div>
+</div>
 
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-calculator"></i> Calculator</h3>
+<div class="tool-card">
+<h3><i class="fa-solid fa-file-lines"></i> Word Counter</h3>
+<textarea class="tool-input" id="wordText" rows="5" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+<div id="wordResult">Words: 0 | Characters: 0</div>
+</div>
 
-    <input class="calc-display" id="calcDisplay"
-    type="text" value="0" readonly>
+<div class="tool-card">
+<h3><i class="fa-solid fa-font"></i> Text Case Converter</h3>
+<textarea class="tool-input" id="caseText" rows="4" placeholder="Enter your text"></textarea>
+<button class="tool-btn" onclick="convertCase('upper')">UPPERCASE</button>
+<button class="tool-btn" onclick="convertCase('lower')">lowercase</button>
+<button class="tool-btn" onclick="convertCase('title')">Title Case</button>
+<button class="tool-btn" onclick="convertCase('sentence')">Sentence case</button>
+<button class="tool-btn" onclick="copyCaseText()"><i class="fa-solid fa-copy"></i> Copy</button>
+</div>
 
-    <div class="calc-grid">
-      <button onclick="calcClear()">AC</button>
-      <button onclick="calcBack()">⌫</button>
-      <button class="operator" onclick="calcAdd('%')">%</button>
-      <button class="operator" onclick="calcAdd('/')">÷</button>
-
-      <button onclick="calcAdd('7')">7</button>
-      <button onclick="calcAdd('8')">8</button>
-      <button onclick="calcAdd('9')">9</button>
-      <button class="operator" onclick="calcAdd('*')">×</button>
-
-      <button onclick="calcAdd('4')">4</button>
-      <button onclick="calcAdd('5')">5</button>
-      <button onclick="calcAdd('6')">6</button>
-      <button class="operator" onclick="calcAdd('-')">−</button>
-
-      <button onclick="calcAdd('1')">1</button>
-      <button onclick="calcAdd('2')">2</button>
-      <button onclick="calcAdd('3')">3</button>
-      <button class="operator" onclick="calcAdd('+')">+</button>
-
-      <button onclick="calcAdd('0')">0</button>
-      <button onclick="calcAdd('.')">.</button>
-      <button class="equal" style="grid-column:span 2"
-      onclick="calcResult()">=</button>
-    </div>
-  </div>
-
-  <!-- QR GENERATOR -->
-
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-qrcode"></i> QR Code Generator</h3>
-    <p>Enter text or a website link to create a QR code.</p>
-
-    <input class="tool-input" id="qrText"
-    placeholder="Enter text or URL">
-
-    <button class="tool-btn" onclick="generateQR()">Generate QR</button>
-
-    <img id="qrImage" alt="QR Code" hidden>
-    <div id="qrStatus" class="tool-output"></div>
-  </div>
-
-  <!-- PASSWORD GENERATOR -->
-
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-lock"></i> Password Generator</h3>
-    <p>Generate a random password for your own accounts.</p>
-
-    <input class="tool-input" id="passwordLength"
-    type="number" min="8" max="32" value="12"
-    placeholder="Password length">
-
-    <button class="tool-btn" onclick="generatePassword()">Generate Password</button>
-
-    <input class="tool-input" id="passwordResult"
-    readonly placeholder="Generated password">
-
-    <button class="tool-btn" onclick="copyPassword()">
-      <i class="fa-solid fa-copy"></i> Copy
-    </button>
-
-    <div id="passwordStatus" class="tool-output"></div>
-  </div>
-
-  <!-- WORD COUNTER -->
-
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-file-lines"></i> Word Counter</h3>
-
-    <textarea class="tool-input" id="wordText"
-    rows="5" placeholder="Type or paste your text here..."
-    oninput="countWords()"></textarea>
-
-    <div id="wordResult">Words: 0 | Characters: 0</div>
-  </div>
-
-  <!-- TEXT CONVERTER -->
-
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-font"></i> Text Case Converter</h3>
-
-    <textarea class="tool-input" id="caseText"
-    rows="4" placeholder="Enter your text"></textarea>
-
-    <button class="tool-btn" onclick="convertCase('upper')">UPPERCASE</button>
-    <button class="tool-btn" onclick="convertCase('lower')">lowercase</button>
-    <button class="tool-btn" onclick="convertCase('title')">Title Case</button>
-    <button class="tool-btn" onclick="convertCase('sentence')">Sentence case</button>
-    <button class="tool-btn" onclick="copyCaseText()">
-      <i class="fa-solid fa-copy"></i> Copy
-    </button>
-  </div>
-
-  <!-- UNICODE CONVERTER -->
-
-  <div class="tool-card">
-    <h3><i class="fa-solid fa-language"></i> Unicode Converter</h3>
-
-    <p>Convert text into Unicode code points.</p>
-
-    <textarea class="tool-input" id="unicodeText"
-    rows="3" placeholder="Enter Sinhala or English text"></textarea>
-
-    <button class="tool-btn" onclick="convertUnicode()">Convert to Unicode</button>
-
-    <div id="unicodeResult" class="tool-output"></div>
-
-    <button class="tool-btn" onclick="copyUnicode()">
-      <i class="fa-solid fa-copy"></i> Copy
-    </button>
-  </div>
-
+<div class="tool-card">
+<h3><i class="fa-solid fa-language"></i> Unicode Converter</h3>
+<p>Convert text into Unicode code points.</p>
+<textarea class="tool-input" id="unicodeText" rows="3" placeholder="Enter Sinhala or English text"></textarea>
+<button class="tool-btn" onclick="convertUnicode()">Convert to Unicode</button>
+<div id="unicodeResult" class="tool-output"></div>
+<button class="tool-btn" onclick="copyUnicode()"><i class="fa-solid fa-copy"></i> Copy</button>
+</div>
 </section>
-
-<!-- ABOUT -->
 
 <section id="about">
-  <h2><i class="fa-solid fa-user"></i> About Me</h2>
-
-  <div class="card">
-    <p>
-      Hello! Welcome to THARU HUB.
-      This is my personal digital space.
-      I love technology, coding, app development
-      and creating new things.
-    </p>
-  </div>
+<h2><i class="fa-solid fa-user"></i> About Me</h2>
+<div class="card">
+<p>Hello! Welcome to THARU HUB. This is my personal digital space. I love technology, coding, app development and creating new things.</p>
+</div>
 </section>
-
-<!-- PROJECTS -->
 
 <section id="projects">
-  <h2><i class="fa-solid fa-code"></i> My Projects</h2>
-
-  <div class="grid">
-
-    <div class="item">
-      <i class="fa-solid fa-keyboard"></i>
-      <h3>THARU BOARD</h3>
-      <p>My personal keyboard application project.</p>
-    </div>
-
-    <div class="item">
-      <i class="fa-solid fa-globe"></i>
-      <h3>THARU HUB</h3>
-      <p>My personal website project.</p>
-    </div>
-
-    <div class="item">
-      <i class="fa-solid fa-robot"></i>
-      <h3>THARU BOT</h3>
-      <p>My AI chatbot project.</p>
-    </div>
-
-  </div>
+<h2><i class="fa-solid fa-code"></i> My Projects</h2>
+<div class="grid">
+<div class="item"><i class="fa-solid fa-keyboard"></i><h3>THARU BOARD</h3><p>My personal keyboard application project.</p></div>
+<div class="item"><i class="fa-solid fa-globe"></i><h3>THARU HUB</h3><p>My personal website project.</p></div>
+<div class="item"><i class="fa-solid fa-robot"></i><h3>THARU BOT</h3><p>My AI chatbot project.</p></div>
+</div>
 </section>
-
-<!-- INTERESTS -->
 
 <section id="interests">
-  <h2><i class="fa-solid fa-heart"></i> My Interests</h2>
-
-  <div class="grid">
-
-    <div class="item">
-      <i class="fa-solid fa-microchip"></i>
-      <h3>Technology</h3>
-      <p>Exploring new technology.</p>
-    </div>
-
-    <div class="item">
-      <i class="fa-solid fa-mobile-screen"></i>
-      <h3>App Development</h3>
-      <p>Creating useful applications.</p>
-    </div>
-
-    <div class="item">
-      <i class="fa-solid fa-laptop-code"></i>
-      <h3>Web Development</h3>
-      <p>Building websites and web apps.</p>
-    </div>
-
-    <div class="item">
-      <i class="fa-solid fa-gamepad"></i>
-      <h3>Gaming</h3>
-      <p>Enjoying games and digital entertainment.</p>
-    </div>
-
-  </div>
+<h2><i class="fa-solid fa-heart"></i> My Interests</h2>
+<div class="grid">
+<div class="item"><i class="fa-solid fa-microchip"></i><h3>Technology</h3><p>Exploring new technology.</p></div>
+<div class="item"><i class="fa-solid fa-mobile-screen"></i><h3>App Development</h3><p>Creating useful applications.</p></div>
+<div class="item"><i class="fa-solid fa-laptop-code"></i><h3>Web Development</h3><p>Building websites and web apps.</p></div>
+<div class="item"><i class="fa-solid fa-gamepad"></i><h3>Gaming</h3><p>Enjoying games and digital entertainment.</p></div>
+</div>
 </section>
-
-<!-- VISITOR COUNTER -->
 
 <section id="visitors">
-  <h2><i class="fa-solid fa-users"></i> Visitor Counter</h2>
-
-  <div class="card">
-    <div class="counter" id="visitorCount">0</div>
-    <p>Visits on this browser</p>
-  </div>
+<h2><i class="fa-solid fa-users"></i> Visitor Counter</h2>
+<div class="card"><div class="counter" id="visitorCount">0</div><p>Visits on this browser</p></div>
 </section>
-
-<!-- SOCIAL MEDIA -->
 
 <section id="social">
-  <h2><i class="fa-solid fa-share-nodes"></i> Social Media</h2>
-
-  <div class="social-links">
-
-    <a href="https://wa.me/94761188424"
-    target="_blank" rel="noopener">
-      <i class="fa-brands fa-whatsapp"></i> WhatsApp
-    </a>
-
-    <a href="https://www.facebook.com/share/151PPxuMedR/"
-    target="_blank" rel="noopener">
-      <i class="fa-brands fa-facebook"></i> Facebook
-    </a>
-
-    <a href="https://www.youtube.com/"
-    target="_blank" rel="noopener">
-      <i class="fa-brands fa-youtube"></i> YouTube
-    </a>
-
-  </div>
+<h2><i class="fa-solid fa-share-nodes"></i> Social Media</h2>
+<div class="social-links">
+<a href="https://wa.me/94761188424" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+<a href="https://www.facebook.com/share/151PPxuMedR/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+</div>
 </section>
-
-<!-- CONTACT -->
 
 <section id="contact">
-  <h2><i class="fa-solid fa-envelope"></i> Contact Me</h2>
-
-  <div class="card">
-    <p>Contact me through WhatsApp.</p>
-    <br>
-
-    <div class="social-links">
-      <a href="https://wa.me/94761188424"
-      target="_blank" rel="noopener">
-        <i class="fa-brands fa-whatsapp"></i>
-        Contact on WhatsApp
-      </a>
-    </div>
-  </div>
+<h2><i class="fa-solid fa-envelope"></i> Contact Me</h2>
+<div class="card">
+<p>Contact me through WhatsApp.</p><br>
+<div class="social-links">
+<a href="https://wa.me/94761188424" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Contact on WhatsApp</a>
+</div>
+</div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-  <p>© 2026 THARU HUB. All Rights Reserved.</p>
-  <p>MY DIGITAL WORLD ⭐</p>
+<svg class="footer-logo"><use href="#tharu-logo"/></svg>
+<p>© 2026 THARU HUB. All Rights Reserved.</p>
+<p>MY DIGITAL WORLD</p>
 </footer>
 
 <script>
-
-/* LOADING SCREEN */
-
-window.addEventListener("load",function() {
-  setTimeout(function() {
-    document.getElementById("loader").classList.add("hide");
-  },2100);
+/* LOADER */
+window.addEventListener("load",()=>{
+setTimeout(()=>document.getElementById("loader").classList.add("hide"),2100);
 });
 
 /* PARTICLES */
-
-const particleContainer = document.getElementById("particles");
-
-for(let i=0;i<22;i++) {
-  const particle = document.createElement("div");
-  particle.className = "particle";
-
-  const size = 3 + Math.random()*4;
-
-  particle.style.left = Math.random()*100 + "%";
-  particle.style.width = size + "px";
-  particle.style.height = size + "px";
-  particle.style.animationDuration = (8 + Math.random()*12) + "s";
-  particle.style.animationDelay = (Math.random()*10) + "s";
-
-  particleContainer.appendChild(particle);
+const particleContainer=document.getElementById("particles");
+for(let i=0;i<22;i++){
+const p=document.createElement("div");
+p.className="particle";
+const size=3+Math.random()*4;
+p.style.left=Math.random()*100+"%";
+p.style.width=size+"px";
+p.style.height=size+"px";
+p.style.animationDuration=(8+Math.random()*12)+"s";
+p.style.animationDelay=(Math.random()*10)+"s";
+particleContainer.appendChild(p);
 }
 
 /* SCROLL REVEAL */
-
-const revealElements = document.querySelectorAll(
-  "section,.item,.dash-box,.tool-card,.card"
-);
-
-revealElements.forEach(element => {
-  element.classList.add("reveal");
+const revealElements=document.querySelectorAll("section,.item,.dash-box,.tool-card,.card");
+revealElements.forEach(el=>el.classList.add("reveal"));
+if("IntersectionObserver" in window){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
 });
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-},{threshold:0.12});
-
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
+},{threshold:.12});
+revealElements.forEach(el=>observer.observe(el));
+}else{
+revealElements.forEach(el=>el.classList.add("visible"));
+}
 
 /* THEME */
-
-function toggleTheme() {
-  document.body.classList.toggle("light");
-
-  const light = document.body.classList.contains("light");
-
-  localStorage.setItem("tharu-theme",light ? "light" : "dark");
-
-  updateThemeButton();
+function updateThemeButton(){
+const light=document.body.classList.contains("light");
+document.getElementById("themeBtn").textContent=light?"☀️ Light Mode":"🌙 Dark Mode";
 }
-
-function updateThemeButton() {
-  const light = document.body.classList.contains("light");
-
-  document.getElementById("themeBtn").textContent =
-    light ? "☀️ Light Mode" : "🌙 Dark Mode";
+function toggleTheme(){
+document.body.classList.toggle("light");
+localStorage.setItem("tharu-theme",document.body.classList.contains("light")?"light":"dark");
+updateThemeButton();
 }
-
-if(localStorage.getItem("tharu-theme")==="light") {
-  document.body.classList.add("light");
-}
-
+if(localStorage.getItem("tharu-theme")==="light")document.body.classList.add("light");
 updateThemeButton();
 
 /* CLOCK */
-
-function updateClock() {
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    now.toLocaleDateString() + " | " + now.toLocaleTimeString();
-
-  document.getElementById("dashTime").textContent =
-    now.toLocaleTimeString();
-
-  document.getElementById("dashDate").textContent =
-    now.toLocaleDateString(undefined,{
-      weekday:"long",
-      year:"numeric",
-      month:"long",
-      day:"numeric"
-    });
-
-  document.getElementById("dashDay").textContent =
-    now.toLocaleDateString(undefined,{weekday:"long"});
-
-  const hour = now.getHours();
-
-  document.getElementById("greeting").textContent =
-    hour<12 ? "Good Morning! ☀️" :
-    hour<18 ? "Good Afternoon! 🌤️" :
-    "Good Evening! 🌙";
+function updateClock(){
+const now=new Date();
+document.getElementById("clock").textContent=now.toLocaleDateString()+" | "+now.toLocaleTimeString();
+document.getElementById("dashTime").textContent=now.toLocaleTimeString();
+document.getElementById("dashDate").textContent=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+document.getElementById("dashDay").textContent=now.toLocaleDateString(undefined,{weekday:"long"});
+const h=now.getHours();
+document.getElementById("greeting").textContent=h<12?"Good Morning! ☀️":h<18?"Good Afternoon! 🌤️":"Good Evening! 🌙";
 }
-
 updateClock();
 setInterval(updateClock,1000);
 
 /* VISITOR COUNTER */
-
-let visits = Number(localStorage.getItem("tharu-visits") || 0);
-visits++;
-
+let visits=Number(localStorage.getItem("tharu-visits")||0)+1;
 localStorage.setItem("tharu-visits",visits);
-
-document.getElementById("visitorCount").textContent = visits;
-document.getElementById("dashVisits").textContent = visits;
+document.getElementById("visitorCount").textContent=visits;
+document.getElementById("dashVisits").textContent=visits;
 
 /* CALCULATOR */
+let calcExpression="";
+const calcDisplay=document.getElementById("calcDisplay");
+function calcAdd(value){calcExpression+=value;calcDisplay.value=calcExpression;}
+function calcClear(){calcExpression="";calcDisplay.value="0";}
+function calcBack(){calcExpression=calcExpression.slice(0,-1);calcDisplay.value=calcExpression||"0";}
 
-let calcExpression = "";
-const calcDisplay = document.getElementById("calcDisplay");
-
-function calcAdd(value) {
-  calcExpression += value;
-  calcDisplay.value = calcExpression;
+function calculateExpression(expression){
+const tokens=expression.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/%])/g);
+if(!tokens||tokens.join("")!==expression)throw Error("Invalid expression");
+let pos=0;
+function expressionPart(){
+let value=term();
+while(tokens[pos]==="+"||tokens[pos]==="-"){
+const op=tokens[pos++],right=term();
+value=op==="+"?value+right:value-right;
 }
-
-function calcClear() {
-  calcExpression = "";
-  calcDisplay.value = "0";
+return value;
 }
-
-function calcBack() {
-  calcExpression = calcExpression.slice(0,-1);
-  calcDisplay.value = calcExpression || "0";
+function term(){
+let value=factor();
+while(["*","/","%"].includes(tokens[pos])){
+const op=tokens[pos++],right=factor();
+if((op==="/"||op==="%")&&right===0)throw Error("Divide by zero");
+if(op==="*")value*=right;
+if(op==="/")value/=right;
+if(op==="%")value%=right;
 }
-
-function calculateExpression(expression) {
-  const tokens = expression.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/%])/g);
-
-  if(!tokens || tokens.join("")!==expression) {
-    throw new Error("Invalid expression");
-  }
-
-  let position = 0;
-
-  function parseExpression() {
-    let value = parseTerm();
-
-    while(tokens[position]==="+" || tokens[position]==="-") {
-      const operator = tokens[position++];
-      const right = parseTerm();
-      value = operator==="+" ? value+right : value-right;
-    }
-
-    return value;
-  }
-
-  function parseTerm() {
-    let value = parseFactor();
-
-    while(["*","/","%"].includes(tokens[position])) {
-      const operator = tokens[position++];
-      const right = parseFactor();
-
-      if((operator==="/" || operator==="%") && right===0) {
-        throw new Error("Cannot divide by zero");
-      }
-
-      if(operator==="*") value *= right;
-      if(operator==="/") value /= right;
-      if(operator==="%") value %= right;
-    }
-
-    return value;
-  }
-
-  function parseFactor() {
-    if(tokens[position]==="+") {
-      position++;
-      return parseFactor();
-    }
-
-    if(tokens[position]==="-") {
-      position++;
-      return -parseFactor();
-    }
-
-    if(tokens[position]==="(") {
-      position++;
-      const value = parseExpression();
-
-      if(tokens[position]!==")") {
-        throw new Error("Missing bracket");
-      }
-
-      position++;
-      return value;
-    }
-
-    const token = tokens[position++];
-
-    if(!token || !/^(?:\d+\.?\d*|\.\d+)$/.test(token)) {
-      throw new Error("Invalid number");
-    }
-
-    return Number(token);
-  }
-
-  const result = parseExpression();
-
-  if(position!==tokens.length || !Number.isFinite(result)) {
-    throw new Error("Invalid calculation");
-  }
-
-  return result;
+return value;
 }
-
-function calcResult() {
-  try {
-    const result = calculateExpression(calcExpression);
-    calcExpression = String(Number(result.toFixed(8)));
-    calcDisplay.value = calcExpression;
-  } catch(error) {
-    calcDisplay.value = "Error";
-    calcExpression = "";
-  }
+function factor(){
+if(tokens[pos]==="+"){pos++;return factor();}
+if(tokens[pos]==="-"){pos++;return -factor();}
+if(tokens[pos]==="("){
+pos++;const value=expressionPart();
+if(tokens[pos]!==")")throw Error("Missing bracket");
+pos++;return value;
+}
+const token=tokens[pos++];
+if(!token||!/^(?:\d+\.?\d*|\.\d+)$/.test(token))throw Error("Invalid number");
+return Number(token);
+}
+const result=expressionPart();
+if(pos!==tokens.length||!Number.isFinite(result))throw Error("Invalid calculation");
+return result;
+}
+function calcResult(){
+try{
+const result=calculateExpression(calcExpression);
+calcExpression=String(Number(result.toFixed(8)));
+calcDisplay.value=calcExpression;
+}catch(e){calcDisplay.value="Error";calcExpression="";}
 }
 
 /* QR GENERATOR */
-
-function generateQR() {
-  const text = document.getElementById("qrText").value.trim();
-  const image = document.getElementById("qrImage");
-  const status = document.getElementById("qrStatus");
-
-  if(!text) {
-    status.textContent = "Please enter some text or a URL.";
-    image.hidden = true;
-    return;
-  }
-
-  image.src =
-    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
-    encodeURIComponent(text);
-
-  image.hidden = false;
-  status.textContent = "Your QR code is ready.";
+function generateQR(){
+const text=document.getElementById("qrText").value.trim();
+const image=document.getElementById("qrImage");
+const status=document.getElementById("qrStatus");
+if(!text){status.textContent="Please enter some text or a URL.";image.hidden=true;return;}
+image.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(text);
+image.hidden=false;
+status.textContent="Your QR code is ready.";
 }
 
 /* PASSWORD GENERATOR */
-
-function generatePassword() {
-  const length = Number(document.getElementById("passwordLength").value);
-  const output = document.getElementById("passwordResult");
-  const status = document.getElementById("passwordStatus");
-
-  if(!Number.isInteger(length) || length<8 || length>32) {
-    status.textContent = "Choose a length between 8 and 32.";
-    output.value = "";
-    return;
-  }
-
-  const chars =
-    "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
-
-  const randomValues = new Uint32Array(length);
-  crypto.getRandomValues(randomValues);
-
-  let password = "";
-
-  for(let i=0;i<length;i++) {
-    password += chars[randomValues[i]%chars.length];
-  }
-
-  output.value = password;
-  status.textContent = "Password generated. Save it securely.";
+function generatePassword(){
+const length=Number(document.getElementById("passwordLength").value);
+const output=document.getElementById("passwordResult");
+const status=document.getElementById("passwordStatus");
+if(!Number.isInteger(length)||length<8||length>32){
+status.textContent="Choose a length between 8 and 32.";
+output.value="";return;
 }
-
-function copyPassword() {
-  const output = document.getElementById("passwordResult");
-
-  if(!output.value) {
-    document.getElementById("passwordStatus").textContent =
-      "Generate a password first.";
-    return;
-  }
-
-  navigator.clipboard.writeText(output.value)
-    .then(() => {
-      document.getElementById("passwordStatus").textContent =
-        "Password copied!";
-    })
-    .catch(() => {
-      document.getElementById("passwordStatus").textContent =
-        "Copy is unavailable in this browser.";
-    });
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+const values=new Uint32Array(length);
+crypto.getRandomValues(values);
+let password="";
+for(let i=0;i<length;i++)password+=chars[values[i]%chars.length];
+output.value=password;
+status.textContent="Password generated. Save it securely.";
+}
+async function copyText(text){
+try{
+if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+else{
+const area=document.createElement("textarea");
+area.value=text;document.body.appendChild(area);
+area.select();document.execCommand("copy");area.remove();
+}
+return true;
+}catch(e){return false;}
+}
+async function copyPassword(){
+const output=document.getElementById("passwordResult");
+const status=document.getElementById("passwordStatus");
+if(!output.value){status.textContent="Generate a password first.";return;}
+status.textContent=await copyText(output.value)?"Password copied!":"Copy is unavailable.";
 }
 
 /* WORD COUNTER */
-
-function countWords() {
-  const text = document.getElementById("wordText").value;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const characters = text.length;
-
-  document.getElementById("wordResult").textContent =
-    "Words: " + words + " | Characters: " + characters;
+function countWords(){
+const text=document.getElementById("wordText").value;
+const words=text.trim()?text.trim().split(/\s+/).length:0;
+document.getElementById("wordResult").textContent="Words: "+words+" | Characters: "+text.length;
 }
 
 /* TEXT CASE CONVERTER */
-
-function convertCase(type) {
-  const input = document.getElementById("caseText");
-  let text = input.value;
-
-  if(type==="upper") text = text.toUpperCase();
-  if(type==="lower") text = text.toLowerCase();
-
-  if(type==="title") {
-    text = text.toLowerCase().replace(/\b\w/g,letter =>
-      letter.toUpperCase()
-    );
-  }
-
-  if(type==="sentence") {
-    text = text.toLowerCase().replace(
-      /(^\s*[a-z]|[.!?]\s+[a-z])/g,
-      letter => letter.toUpperCase()
-    );
-  }
-
-  input.value = text;
+function convertCase(type){
+const input=document.getElementById("caseText");
+let text=input.value;
+if(type==="upper")text=text.toUpperCase();
+if(type==="lower")text=text.toLowerCase();
+if(type==="title")text=text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+if(type==="sentence")text=text.toLowerCase().replace(/(^\s*[a-z]|[.!?]\s+[a-z])/g,c=>c.toUpperCase());
+input.value=text;
 }
-
-function copyCaseText() {
-  const text = document.getElementById("caseText").value;
-
-  navigator.clipboard.writeText(text)
-    .catch(() => alert("Copy is unavailable in this browser."));
+async function copyCaseText(){
+const ok=await copyText(document.getElementById("caseText").value);
+if(!ok)alert("Copy is unavailable in this browser.");
 }
 
 /* UNICODE CONVERTER */
-
-function convertUnicode() {
-  const text = document.getElementById("unicodeText").value;
-
-  if(!text) {
-    document.getElementById("unicodeResult").textContent =
-      "Please enter some text.";
-    return;
-  }
-
-  const result = Array.from(text).map(character =>
-    "U+" + character.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")
-  ).join(" ");
-
-  document.getElementById("unicodeResult").textContent = result;
+function convertUnicode(){
+const text=document.getElementById("unicodeText").value;
+document.getElementById("unicodeResult").textContent=text?
+Array.from(text).map(c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" "):
+"Please enter some text.";
+}
+async function copyUnicode(){
+const text=document.getElementById("unicodeResult").textContent;
+if(!text||text==="Please enter some text.")return;
+if(!await copyText(text))alert("Copy is unavailable in this browser.");
 }
 
-function copyUnicode() {
-  const text = document.getElementById("unicodeResult").textContent;
+/* NOTIFICATIONS */
+const notificationPanel=document.getElementById("notificationPanel");
+const notificationList=document.getElementById("notificationList");
+const notificationBadge=document.getElementById("notificationBadge");
+const notificationBtn=document.getElementById("notificationBtn");
 
-  if(!text || text==="Please enter some text.") return;
-
-  navigator.clipboard.writeText(text)
-    .catch(() => alert("Copy is unavailable in this browser."));
-}
-
-/* NOTIFICATION CENTER */
-
-const notificationPanel =
-  document.getElementById("notificationPanel");
-
-const notificationList =
-  document.getElementById("notificationList");
-
-const notificationBadge =
-  document.getElementById("notificationBadge");
-
-const notificationBtn =
-  document.getElementById("notificationBtn");
-
-/* Initial notifications */
-
-const defaultNotifications = [
-  {
-    id:"welcome",
-    icon:"fa-star",
-    title:"Welcome to THARU HUB!",
-    message:"Welcome to your personal digital world. Enjoy exploring the website!",
-    time:"Welcome",
-    read:false
-  },
-  {
-    id:"loader",
-    icon:"fa-spinner",
-    title:"Loading Animation",
-    message:"Your THARU HUB now has an animated loading screen.",
-    time:"Website update",
-    read:false
-  },
-  {
-    id:"tools",
-    icon:"fa-screwdriver-wrench",
-    title:"Online Tools",
-    message:"Calculator, QR Generator, Password Generator and other tools are available.",
-    time:"Website update",
-    read:false
-  }
+const defaultNotifications=[
+{id:"welcome",icon:"fa-star",title:"Welcome to THARU HUB!",message:"Welcome to your personal digital world. Enjoy exploring the website!",time:"Welcome",read:false},
+{id:"loader",icon:"fa-spinner",title:"Loading Animation",message:"Your THARU HUB has an animated loading screen.",time:"Website update",read:false},
+{id:"tools",icon:"fa-screwdriver-wrench",title:"Online Tools",message:"Calculator, QR Generator, Password Generator and other tools are available.",time:"Website update",read:false}
 ];
-
-function getNotifications() {
-  try {
-    const saved = localStorage.getItem("tharu-notifications");
-
-    if(saved === null) {
-      localStorage.setItem(
-        "tharu-notifications",
-        JSON.stringify(defaultNotifications)
-      );
-
-      return defaultNotifications;
-    }
-
-    const parsed = JSON.parse(saved);
-
-    return Array.isArray(parsed) ? parsed : defaultNotifications;
-
-  } catch(error) {
-    return defaultNotifications;
-  }
+function getNotifications(){
+try{
+const saved=localStorage.getItem("tharu-notifications");
+if(saved===null){localStorage.setItem("tharu-notifications",JSON.stringify(defaultNotifications));return defaultNotifications;}
+const parsed=JSON.parse(saved);
+return Array.isArray(parsed)?parsed:defaultNotifications;
+}catch(e){return defaultNotifications;}
 }
-
-let notifications = getNotifications();
-
-function saveNotifications() {
-  localStorage.setItem(
-    "tharu-notifications",
-    JSON.stringify(notifications)
-  );
+let notifications=getNotifications();
+function saveNotifications(){
+try{localStorage.setItem("tharu-notifications",JSON.stringify(notifications));}catch(e){}
 }
-
-function updateNotificationBadge() {
-  const unread = notifications.filter(item => !item.read).length;
-
-  notificationBadge.textContent =
-    unread > 0 ? (unread > 99 ? "99+" : unread) : "";
-
-  notificationBtn.setAttribute(
-    "aria-label",
-    unread + " unread notifications"
-  );
+function updateNotificationBadge(){
+const unread=notifications.filter(n=>!n.read).length;
+notificationBadge.textContent=unread?(unread>99?"99+":unread):"";
+notificationBtn.setAttribute("aria-label",unread+" unread notifications");
 }
-
-function renderNotifications() {
-  notificationList.innerHTML = "";
-
-  if(notifications.length === 0) {
-    notificationList.innerHTML = `
-      <div class="empty-notifications">
-        <i class="fa-regular fa-bell-slash"></i>
-        <p>No notifications yet.</p>
-      </div>
-    `;
-
-    updateNotificationBadge();
-    return;
-  }
-
-  notifications.forEach(item => {
-    const notice = document.createElement("div");
-
-    notice.className =
-      "notification-item" + (item.read ? "" : " unread");
-
-    const icon = document.createElement("i");
-    icon.className = "fa-solid " + item.icon + " notice-icon";
-
-    const content = document.createElement("div");
-    content.className = "notice-content";
-
-    const title = document.createElement("h4");
-    title.textContent = item.title;
-
-    const message = document.createElement("p");
-    message.textContent = item.message;
-
-    const time = document.createElement("span");
-    time.className = "notice-time";
-    time.textContent = item.time;
-
-    content.append(title,message,time);
-    notice.append(icon,content);
-
-    notice.addEventListener("click",function() {
-      item.read = true;
-      saveNotifications();
-      renderNotifications();
-    });
-
-    notificationList.appendChild(notice);
-  });
-
-  updateNotificationBadge();
+function renderNotifications(){
+notificationList.innerHTML="";
+if(notifications.length===0){
+notificationList.innerHTML='<div class="empty-notifications"><i class="fa-regular fa-bell-slash"></i><p>No notifications yet.</p></div>';
+updateNotificationBadge();return;
 }
-
-function toggleNotifications() {
-  const isOpen = notificationPanel.classList.toggle("active");
-
-  notificationBtn.setAttribute(
-    "aria-expanded",
-    String(isOpen)
-  );
+notifications.forEach(item=>{
+const notice=document.createElement("div");
+notice.className="notification-item"+(item.read?"":" unread");
+const icon=document.createElement("i");
+icon.className="fa-solid "+item.icon+" notice-icon";
+const content=document.createElement("div");
+content.className="notice-content";
+const title=document.createElement("h4");title.textContent=item.title;
+const message=document.createElement("p");message.textContent=item.message;
+const time=document.createElement("span");time.className="notice-time";time.textContent=item.time;
+content.append(title,message,time);notice.append(icon,content);
+notice.addEventListener("click",()=>{item.read=true;saveNotifications();renderNotifications();});
+notificationList.appendChild(notice);
+});
+updateNotificationBadge();
 }
-
-function markAllRead() {
-  notifications.forEach(item => {
-    item.read = true;
-  });
-
-  saveNotifications();
-  renderNotifications();
+function toggleNotifications(){
+const open=notificationPanel.classList.toggle("active");
+notificationBtn.setAttribute("aria-expanded",String(open));
 }
-
-function clearNotifications() {
-  notifications = [];
-  saveNotifications();
-  renderNotifications();
+function markAllRead(){notifications.forEach(n=>n.read=true);saveNotifications();renderNotifications();}
+function clearNotifications(){notifications=[];saveNotifications();renderNotifications();}
+function addNotification(title,message,icon="fa-bell"){
+notifications.unshift({id:"notice-"+Date.now(),icon,title,message,time:new Date().toLocaleString(),read:false});
+notifications=notifications.slice(0,30);saveNotifications();renderNotifications();
 }
-
-function addNotification(title,message,icon="fa-bell") {
-  notifications.unshift({
-    id:"notice-" + Date.now(),
-    icon:icon,
-    title:title,
-    message:message,
-    time:new Date().toLocaleString(),
-    read:false
-  });
-
-  notifications = notifications.slice(0,30);
-
-  saveNotifications();
-  renderNotifications();
-}
-
-/* Render saved notifications */
-
 renderNotifications();
 
-/* Close notification panel when clicking outside */
-
-document.addEventListener("click",function(event) {
-  if(
-    notificationPanel.classList.contains("active") &&
-    !notificationPanel.contains(event.target) &&
-    !notificationBtn.contains(event.target)
-  ) {
-    notificationPanel.classList.remove("active");
-    notificationBtn.setAttribute("aria-expanded","false");
-  }
-});
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown",function(event) {
-  if(event.key === "Escape") {
-    closeSideMenu();
-    notificationPanel.classList.remove("active");
-    notificationBtn.setAttribute("aria-expanded","false");
-  }
-});
-
-/* SIDE MENU JAVASCRIPT */
-
-const sideMenu = document.getElementById("sideMenu");
-const menuOverlay = document.getElementById("menuOverlay");
-
-function openSideMenu() {
-  sideMenu.classList.add("active");
-  menuOverlay.classList.add("active");
-  document.body.style.overflow = "hidden";
+document.addEventListener("click",event=>{
+if(notificationPanel.classList.contains("active")&&!notificationPanel.contains(event.target)&&!notificationBtn.contains(event.target)){
+notificationPanel.classList.remove("active");
+notificationBtn.setAttribute("aria-expanded","false");
 }
-
-function closeSideMenu() {
-  sideMenu.classList.remove("active");
-  menuOverlay.classList.remove("active");
-  document.body.style.overflow = "";
-}
-
-/* MENU ITEM CLICK */
-
-document.querySelectorAll(".menu-link").forEach(link => {
-
-  link.addEventListener("click",function(event) {
-
-    event.preventDefault();
-
-    const target = document.querySelector(
-      this.getAttribute("href")
-    );
-
-    document.querySelectorAll(".menu-link").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    this.classList.add("active");
-
-    closeSideMenu();
-
-    if(target) {
-      setTimeout(() => {
-
-        target.scrollIntoView({
-          behavior:"smooth",
-          block:"start"
-        });
-
-        target.classList.remove("menu-animate");
-
-        void target.offsetWidth;
-
-        target.classList.add("menu-animate");
-
-      },180);
-    }
-
-  });
-
 });
 
+/* SIDE MENU */
+const sideMenu=document.getElementById("sideMenu");
+const menuOverlay=document.getElementById("menuOverlay");
+function openSideMenu(){
+sideMenu.classList.add("active");
+menuOverlay.classList.add("active");
+document.body.style.overflow="hidden";
+}
+function closeSideMenu(){
+sideMenu.classList.remove("active");
+menuOverlay.classList.remove("active");
+document.body.style.overflow="";
+}
+document.querySelectorAll(".menu-link").forEach(link=>{
+link.addEventListener("click",event=>{
+event.preventDefault();
+const target=document.querySelector(link.getAttribute("href"));
+document.querySelectorAll(".menu-link").forEach(item=>item.classList.remove("active"));
+link.classList.add("active");
+closeSideMenu();
+if(target)setTimeout(()=>{
+target.scrollIntoView({behavior:"smooth",block:"start"});
+target.classList.remove("menu-animate");
+void target.offsetWidth;
+target.classList.add("menu-animate");
+},180);
+});
+});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){
+closeSideMenu();
+notificationPanel.classList.remove("active");
+notificationBtn.setAttribute("aria-expanded","false");
+}
+});
 </script>
-
 </body>
 </html>
