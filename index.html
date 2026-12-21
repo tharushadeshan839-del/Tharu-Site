@@ -46,7 +46,7 @@ body {
   background-attachment:fixed;
 }
 
-/* LOADING SCREEN */
+/* ANIMATED LOADING SCREEN */
 
 #loader {
   position:fixed;
@@ -66,25 +66,133 @@ body {
   pointer-events:none;
 }
 
+/* LOGO EMBLEM */
+
+.loader-emblem {
+  position:relative;
+  width:150px;
+  height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+  filter:drop-shadow(0 0 15px rgba(56,189,248,.35));
+}
+
+.loader-icon {
+  width:75px;
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:5;
+  color:#7dd3fc;
+  font-size:47px;
+  animation:starPulse 1.8s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 10px #38bdf8)
+         drop-shadow(0 0 22px #0284c7);
+}
+
+.loader-ring {
+  position:absolute;
+  border:2px solid rgba(56,189,248,.55);
+  border-radius:50%;
+  box-shadow:
+    0 0 12px rgba(56,189,248,.25),
+    inset 0 0 12px rgba(56,189,248,.15);
+}
+
+.loader-ring.one {
+  width:100px;
+  height:100px;
+  border-top-color:#7dd3fc;
+  border-right-color:transparent;
+  animation:rotateRing 3s linear infinite;
+}
+
+.loader-ring.two {
+  width:125px;
+  height:125px;
+  border-bottom-color:#0ea5e9;
+  border-left-color:transparent;
+  animation:rotateRingReverse 4s linear infinite;
+}
+
+.loader-ring.three {
+  width:148px;
+  height:148px;
+  border-top-color:#38bdf8;
+  border-bottom-color:transparent;
+  border-right-color:rgba(56,189,248,.2);
+  border-left-color:rgba(56,189,248,.2);
+  animation:rotateRing 7s linear infinite;
+}
+
+/* ORBITING LIGHT DOTS */
+
+.orbit {
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  animation:rotateRing 3s linear infinite;
+}
+
+.orbit-dot {
+  position:absolute;
+  top:0;
+  left:50%;
+  width:9px;
+  height:9px;
+  margin-left:-4px;
+  border-radius:50%;
+  background:#7dd3fc;
+  box-shadow:0 0 10px #38bdf8,0 0 20px #0284c7;
+}
+
+.orbit-two {
+  width:125px;
+  height:125px;
+  animation:rotateRingReverse 4s linear infinite;
+}
+
+.orbit-two .orbit-dot {
+  background:#fff;
+  width:6px;
+  height:6px;
+}
+
+@keyframes rotateRing {
+  to {transform:rotate(360deg);}
+}
+
+@keyframes rotateRingReverse {
+  to {transform:rotate(-360deg);}
+}
+
+@keyframes starPulse {
+  from {
+    transform:scale(.88) rotate(-8deg);
+    opacity:.75;
+  }
+  to {
+    transform:scale(1.12) rotate(8deg);
+    opacity:1;
+  }
+}
+
 .loader-logo {
   color:#38bdf8;
   font-size:35px;
   font-weight:bold;
   letter-spacing:3px;
-  text-shadow:0 0 15px #38bdf8;
+  text-shadow:0 0 15px #38bdf8,0 0 30px #0284c7;
   animation:loaderPulse 1.5s infinite alternate;
 }
 
-.loader-icon {
-  font-size:45px;
-  color:#38bdf8;
-  margin-bottom:18px;
-  animation:spinStar 3s linear infinite;
-  filter:drop-shadow(0 0 12px #38bdf8);
-}
-
 .loader-bar {
-  width:170px;
+  width:190px;
   height:5px;
   background:#19334d;
   border-radius:10px;
@@ -95,7 +203,7 @@ body {
 .loader-progress {
   height:100%;
   width:0;
-  background:#38bdf8;
+  background:linear-gradient(90deg,#0284c7,#7dd3fc,#38bdf8);
   box-shadow:0 0 15px #38bdf8;
   animation:loadProgress 2s ease forwards;
 }
@@ -107,6 +215,10 @@ body {
   letter-spacing:3px;
 }
 
+#loader .loading-text {
+  animation:loadingBlink 1s infinite alternate;
+}
+
 @keyframes loadProgress {
   to {width:100%;}
 }
@@ -116,8 +228,9 @@ body {
   to {opacity:1;transform:scale(1.04);}
 }
 
-@keyframes spinStar {
-  to {transform:rotate(360deg);}
+@keyframes loadingBlink {
+  from {opacity:.45;}
+  to {opacity:1;}
 }
 
 /* PARTICLES */
@@ -940,6 +1053,15 @@ section.menu-animate {
   .menu-open-btn {top:75px;left:10px;}
   .side-menu {width:270px;}
   .notification-panel {top:68px;right:10px;}
+  .loader-logo {font-size:29px;}
+  .loader-emblem {
+    width:135px;
+    height:135px;
+  }
+  .loader-ring.three {
+    width:135px;
+    height:135px;
+  }
 }
 
 /* ACCESSIBILITY */
@@ -1005,18 +1127,40 @@ onclick="closeSideMenu()"></div>
   </div>
 </aside>
 
-<!-- LOADING SCREEN -->
+<!-- ANIMATED LOADING SCREEN -->
 
 <div id="loader">
-  <div class="loader-icon">
-    <i class="fa-solid fa-star"></i>
+
+  <div class="loader-emblem">
+
+    <div class="loader-ring one"></div>
+    <div class="loader-ring two"></div>
+    <div class="loader-ring three"></div>
+
+    <div class="orbit">
+      <span class="orbit-dot"></span>
+    </div>
+
+    <div class="orbit orbit-two">
+      <span class="orbit-dot"></span>
+    </div>
+
+    <div class="loader-icon">
+      <i class="fa-solid fa-star"></i>
+    </div>
+
   </div>
+
   <div class="loader-logo">THARU HUB</div>
+
   <p>MY DIGITAL WORLD</p>
+
   <div class="loader-bar">
     <div class="loader-progress"></div>
   </div>
-  <p>LOADING...</p>
+
+  <p class="loading-text">LOADING...</p>
+
 </div>
 
 <div id="particles"></div>
@@ -1031,8 +1175,6 @@ onclick="closeSideMenu()"></div>
     </div>
 
     <div class="header-actions">
-
-      <!-- NOTIFICATION BUTTON -->
 
       <button class="notification-btn"
       id="notificationBtn"
