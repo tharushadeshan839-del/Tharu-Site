@@ -162,6 +162,12 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 .ff-note{font-size:12px;color:#a8b5c8;margin-top:12px}
 .ff-status{color:#7dd3fc;font-size:13px;margin-top:12px;min-height:20px}
 .pro-info{border:1px solid #8b6b20;background:#33280d55;padding:14px;border-radius:10px;margin-top:14px;color:#facc15;font-size:13px}
+
+/* GAMING PANEL */
+.gaming-interest{display:flex;flex-direction:column;align-items:flex-start}
+.gaming-interest .ff-btn{margin-top:auto}
+#gamingPanel{display:none;scroll-margin-top:130px}
+#gamingPanel .ff-card{margin-top:25px}
 @media(max-width:600px){
 .site-brand h1{font-size:29px}nav{gap:12px}nav a{font-size:12px}
 .logo{font-size:17px}.theme-btn{font-size:12px;padding:8px 10px}
@@ -225,7 +231,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <a class="menu-link" href="#about"><i class="fa-solid fa-user"></i> About Me</a>
 <a class="menu-link" href="#projects"><i class="fa-solid fa-code"></i> My Projects</a>
 <a class="menu-link" href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
-<a class="menu-link" href="#ff-generator"><i class="fa-solid fa-gamepad"></i> Free Fire Sensitivity</a>
+<a class="menu-link" href="#interests"><i class="fa-solid fa-gamepad"></i> Gaming</a>
 <a class="menu-link" href="#visitors"><i class="fa-solid fa-users"></i> Visitors</a>
 <a class="menu-link" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
 <a class="menu-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
@@ -252,7 +258,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 </div>
 </div>
 <nav>
-<a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#ff-generator">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#interests">Interests</a><a href="#interests">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
 </nav>
 </header>
 
@@ -278,7 +284,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="dash-box"><i class="fa-solid fa-layer-group"></i><h3>7+</h3><p>Online Tools & Sections</p></div>
 </div>
 <div class="card"><h3><i class="fa-solid fa-link"></i> Quick Links</h3><div class="quick-links">
-<a href="#home">Home</a><a href="#projects">Projects</a><a href="#tools">Online Tools</a><a href="#ff-generator">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#projects">Projects</a><a href="#tools">Online Tools</a><a href="#interests">Gaming</a><a href="#social">Social</a><a href="#contact">Contact</a>
 </div></div>
 </section>
 
@@ -319,20 +325,28 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="item"><i class="fa-solid fa-robot"></i><h3>THARU BOT</h3><p>My AI chatbot project.</p></div>
 </div></section>
 
-<section id="interests"><h2><i class="fa-solid fa-heart"></i> My Interests</h2><div class="grid">
+<!-- GAMING IS NOW INSIDE MY INTERESTS -->
+<section id="interests">
+<h2><i class="fa-solid fa-heart"></i> My Interests</h2>
+<div class="grid">
 <div class="item"><i class="fa-solid fa-microchip"></i><h3>Technology</h3><p>Exploring new technology.</p></div>
 <div class="item"><i class="fa-solid fa-mobile-screen"></i><h3>App Development</h3><p>Creating useful applications.</p></div>
 <div class="item"><i class="fa-solid fa-laptop-code"></i><h3>Web Development</h3><p>Building websites and web apps.</p></div>
-<div class="item"><i class="fa-solid fa-gamepad"></i><h3>Gaming</h3><p>Enjoying games and digital entertainment.</p></div>
-</div></section>
+<div class="item gaming-interest">
+<i class="fa-solid fa-gamepad"></i>
+<h3>Gaming</h3>
+<p>Enjoying games and digital entertainment.</p>
+<button class="ff-btn" type="button" onclick="openGaming()"><i class="fa-solid fa-gamepad"></i> OPEN GAMING</button>
+</div>
+</div>
 
-<!-- FREE FIRE SENSITIVITY GENERATOR -->
-<section id="ff-generator">
+<!-- FREE FIRE GENERATOR PANEL -->
+<div id="gamingPanel">
 <div class="ff-card">
 <div class="ff-heading">
 <i class="fa-solid fa-crosshairs"></i>
-<h2>THARU FREE FIRE SENSITIVITY PRO</h2>
-<p>Find a sensitivity starting setup for your phone and finger layout.</p>
+<h2>THARU FREE FIRE SENSITIVITY</h2>
+<p>Find suggested starting settings for your phone and finger setup.</p>
 </div>
 
 <label class="ff-label" for="ffBrand">Select Phone Brand</label>
@@ -363,16 +377,18 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 <div class="ff-result" id="ffResult">
 <h3><i class="fa-solid fa-sliders"></i> Your Sensitivity Setup</h3>
 <div id="ffValues"></div>
-<p class="ff-note">These are suggested starting values, not guaranteed perfect settings. Try them in-game and adjust gradually to your preference.</p>
+<p class="ff-note">These are suggested starting values, not guaranteed perfect settings. Phone model and finger setup are used to create a starting suggestion. Try them in-game and adjust gradually to your preference.</p>
 <button class="ff-btn" onclick="copySensitivity()"><i class="fa-solid fa-copy"></i> COPY SENSITIVITY</button>
 </div>
 
 <div class="pro-info">
 <strong><i class="fa-solid fa-crown"></i> THARU PRO – Rs. 50 / Month</strong>
-<p>Advanced sensitivity generator is planned for Pro members.</p>
+<p>Advanced sensitivity generator is planned for Pro members. Pro activation and payment are not available yet.</p>
 </div>
 <button class="ff-btn pro" onclick="showProNotice()"><i class="fa-solid fa-lock"></i> ADVANCED PRO GENERATE</button>
 <div class="ff-status" id="ffStatus"></div>
+<button class="ff-btn" type="button" onclick="closeGaming()" style="background:#263b55;color:#f4f7ff"><i class="fa-solid fa-arrow-left"></i> BACK TO INTERESTS</button>
+</div>
 </div>
 </section>
 
@@ -393,9 +409,7 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
 </section>
 
 <footer><svg class="footer-logo"><use href="#tharu-logo"/></svg><p>© 2026 THARU HUB. All Rights Reserved.</p><p>MY DIGITAL WORLD</p></footer>
-</div>
-
-<script>
+</div><script>
 /* THEME */
 function updateThemeButton(){const light=document.body.classList.contains("light");document.getElementById("themeBtn").textContent=light?"☀️ Light Mode":"🌙 Dark Mode"}
 function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("tharu-theme",document.body.classList.contains("light")?"light":"dark");updateThemeButton()}
@@ -461,6 +475,18 @@ function smartSearch(){const query=document.getElementById("smartSearch").value.
 
 /* FEEDBACK */
 function sendFeedback(){const value=document.getElementById("feedbackText").value.trim();if(!value){alert("Please write your feedback first.");return}window.open("https://wa.me/94761188424?text="+encodeURIComponent("THARU HUB Feedback:\n"+value),"_blank","noopener")}
+
+/* OPEN / CLOSE GAMING PANEL */
+function openGaming(){
+const panel=document.getElementById("gamingPanel");
+panel.style.display="block";
+panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeGaming(){
+const panel=document.getElementById("gamingPanel");
+panel.style.display="none";
+document.getElementById("interests").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 /* FREE FIRE PHONE MODEL LIST */
 const phoneModels={
@@ -536,7 +562,7 @@ values[key]=Math.max(0,Math.min(200,values[key]));
 });
 
 currentSensitivity=
-"THARU FREE FIRE SENSITIVITY PRO\n"+
+"THARU FREE FIRE SENSITIVITY\n"+
 "Phone: "+brand+" "+model+"\n"+
 "Finger Setup: "+fingers+" Fingers\n\n"+
 Object.entries(values).map(([key,value])=>key+": "+value).join("\n");
@@ -554,7 +580,7 @@ document.getElementById("ffValues").appendChild(row);
 });
 
 result.style.display="block";
-status.textContent="Sensitivity generated! Try these starting values in your game.";
+status.textContent="Sensitivity generated! Try these suggested starting values.";
 result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -575,7 +601,7 @@ const defaultNotifications=[
 {id:"welcome",icon:"fa-star",title:"Welcome to THARU HUB!",message:"Welcome to your personal digital world. Enjoy exploring the website!",time:"Welcome",read:false},
 {id:"loader",icon:"fa-spinner",title:"Loading Animation",message:"Your THARU HUB has an animated loading screen.",time:"Website update",read:false},
 {id:"tools",icon:"fa-screwdriver-wrench",title:"Online Tools",message:"Calculator, QR Generator, Password Generator and other tools are available.",time:"Website update",read:false},
-{id:"gaming",icon:"fa-gamepad",title:"Free Fire Sensitivity",message:"The THARU Free Fire sensitivity generator is now available.",time:"Website update",read:false}
+{id:"gaming",icon:"fa-gamepad",title:"Gaming Section",message:"Open My Interests and tap Gaming to use the Free Fire sensitivity generator.",time:"Website update",read:false}
 ];
 function getNotifications(){try{const saved=localStorage.getItem("tharu-notifications");if(saved===null){localStorage.setItem("tharu-notifications",JSON.stringify(defaultNotifications));return defaultNotifications}const parsed=JSON.parse(saved);return Array.isArray(parsed)?parsed:defaultNotifications}catch(e){return defaultNotifications}}
 let notifications=getNotifications();
