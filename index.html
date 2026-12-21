@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +63,7 @@ body {
 #loader.hide {
   opacity:0;
   visibility:hidden;
+  pointer-events:none;
 }
 
 .loader-logo {
@@ -78,6 +80,7 @@ body {
   color:#38bdf8;
   margin-bottom:18px;
   animation:spinStar 3s linear infinite;
+  filter:drop-shadow(0 0 12px #38bdf8);
 }
 
 .loader-bar {
@@ -184,13 +187,183 @@ header {
   to {text-shadow:0 0 20px #38bdf8,0 0 30px #0284c7;}
 }
 
-.theme-btn {
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.theme-btn,.notification-btn {
   background:var(--bg);
   color:var(--text);
   border:1px solid var(--border);
   padding:9px 13px;
   border-radius:20px;
   cursor:pointer;
+}
+
+.notification-btn {
+  position:relative;
+  width:42px;
+  height:40px;
+  padding:8px;
+  font-size:17px;
+  color:var(--accent);
+  border-radius:12px;
+}
+
+.notification-btn:hover {
+  border-color:var(--accent);
+  box-shadow:0 0 12px rgba(56,189,248,.25);
+}
+
+.notification-badge {
+  position:absolute;
+  top:-6px;
+  right:-5px;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  background:#ef4444;
+  color:white;
+  font-size:10px;
+  font-weight:bold;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--card);
+}
+
+.notification-badge:empty {
+  display:none;
+}
+
+/* NOTIFICATION CENTER */
+
+.notification-panel {
+  position:fixed;
+  top:75px;
+  right:15px;
+  width:340px;
+  max-width:calc(100vw - 30px);
+  max-height:75vh;
+  overflow-y:auto;
+  background:var(--card);
+  border:1px solid var(--accent);
+  border-radius:16px;
+  padding:17px;
+  z-index:6000;
+  box-shadow:0 12px 40px rgba(0,0,0,.4);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-12px) scale(.97);
+  transform-origin:top right;
+  transition:.25s ease;
+}
+
+.notification-panel.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+}
+
+.notification-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--border);
+}
+
+.notification-header h3 {
+  color:var(--accent);
+  font-size:17px;
+}
+
+.notification-actions {
+  display:flex;
+  gap:10px;
+}
+
+.notification-actions button {
+  background:none;
+  border:none;
+  color:var(--accent);
+  font-size:12px;
+  cursor:pointer;
+}
+
+.notification-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:13px;
+}
+
+.notification-item {
+  display:flex;
+  gap:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--bg);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.notification-item:hover {
+  border-color:var(--accent);
+}
+
+.notification-item.unread {
+  border-left:3px solid var(--accent);
+  background:rgba(56,189,248,.07);
+}
+
+.notification-item .notice-icon {
+  color:var(--accent);
+  font-size:19px;
+  padding-top:3px;
+}
+
+.notice-content {
+  flex:1;
+  min-width:0;
+}
+
+.notice-content h4 {
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.notice-content p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.notice-time {
+  display:block;
+  margin-top:6px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.empty-notifications {
+  text-align:center;
+  padding:25px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.empty-notifications i {
+  font-size:28px;
+  color:var(--accent);
+  display:block;
+  margin-bottom:10px;
 }
 
 nav {
@@ -619,9 +792,7 @@ footer {
   margin-top:40px;
 }
 
-/* =================================
-   ANIMATED LEFT SIDE MENU
-================================= */
+/* SIDE MENU */
 
 .menu-open-btn {
   position:fixed;
@@ -750,17 +921,9 @@ footer {
   font-size:12px;
 }
 
-/* RIGHT SIDE CONTENT ANIMATION */
-
 @keyframes openFromRight {
-  from {
-    opacity:0;
-    transform:translateX(45px);
-  }
-  to {
-    opacity:1;
-    transform:translateX(0);
-  }
+  from {opacity:0;transform:translateX(45px);}
+  to {opacity:1;transform:translateX(0);}
 }
 
 section.menu-animate {
@@ -774,13 +937,9 @@ section.menu-animate {
   .logo {font-size:19px;}
   .theme-btn {font-size:12px;padding:8px 10px;}
   .hero {padding-top:35px;}
-
-  .menu-open-btn {
-    top:75px;
-    left:10px;
-  }
-
+  .menu-open-btn {top:75px;left:10px;}
   .side-menu {width:270px;}
+  .notification-panel {top:68px;right:10px;}
 }
 
 /* ACCESSIBILITY */
@@ -803,7 +962,7 @@ section.menu-animate {
 
 <body>
 
-<!-- ANIMATED SIDE MENU BUTTON -->
+<!-- SIDE MENU BUTTON -->
 
 <button class="menu-open-btn"
 onclick="openSideMenu()"
@@ -811,12 +970,10 @@ aria-label="Open Menu">
   <i class="fa-solid fa-bars"></i>
 </button>
 
-<!-- MENU OVERLAY -->
-
 <div class="menu-overlay" id="menuOverlay"
 onclick="closeSideMenu()"></div>
 
-<!-- LEFT SIDE MENU -->
+<!-- SIDE MENU -->
 
 <aside class="side-menu" id="sideMenu">
 
@@ -831,48 +988,21 @@ onclick="closeSideMenu()"></div>
 
   <p class="menu-caption">MAIN NAVIGATION</p>
 
-  <a class="menu-link" href="#home">
-    <i class="fa-solid fa-house"></i> Home
-  </a>
-
-  <a class="menu-link" href="#dashboard">
-    <i class="fa-solid fa-gauge"></i> Dashboard
-  </a>
-
-  <a class="menu-link" href="#tools">
-    <i class="fa-solid fa-screwdriver-wrench"></i> Online Tools
-  </a>
-
-  <a class="menu-link" href="#about">
-    <i class="fa-solid fa-user"></i> About Me
-  </a>
-
-  <a class="menu-link" href="#projects">
-    <i class="fa-solid fa-code"></i> My Projects
-  </a>
-
-  <a class="menu-link" href="#interests">
-    <i class="fa-solid fa-heart"></i> Interests
-  </a>
-
-  <a class="menu-link" href="#visitors">
-    <i class="fa-solid fa-users"></i> Visitors
-  </a>
-
-  <a class="menu-link" href="#social">
-    <i class="fa-solid fa-share-nodes"></i> Social Media
-  </a>
-
-  <a class="menu-link" href="#contact">
-    <i class="fa-solid fa-envelope"></i> Contact
-  </a>
+  <a class="menu-link" href="#home"><i class="fa-solid fa-house"></i> Home</a>
+  <a class="menu-link" href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+  <a class="menu-link" href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Online Tools</a>
+  <a class="menu-link" href="#about"><i class="fa-solid fa-user"></i> About Me</a>
+  <a class="menu-link" href="#projects"><i class="fa-solid fa-code"></i> My Projects</a>
+  <a class="menu-link" href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
+  <a class="menu-link" href="#visitors"><i class="fa-solid fa-users"></i> Visitors</a>
+  <a class="menu-link" href="#social"><i class="fa-solid fa-share-nodes"></i> Social Media</a>
+  <a class="menu-link" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
 
   <div class="menu-footer">
     <i class="fa-solid fa-star"></i>
     <p>THARU HUB</p>
     <p>MY DIGITAL WORLD</p>
   </div>
-
 </aside>
 
 <!-- LOADING SCREEN -->
@@ -886,9 +1016,8 @@ onclick="closeSideMenu()"></div>
   <div class="loader-bar">
     <div class="loader-progress"></div>
   </div>
+  <p>LOADING...</p>
 </div>
-
-<!-- PARTICLES -->
 
 <div id="particles"></div>
 
@@ -896,13 +1025,33 @@ onclick="closeSideMenu()"></div>
 
 <header>
   <div class="header-inner">
+
     <div class="logo">
       <i class="fa-solid fa-star"></i> THARU HUB
     </div>
 
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
-      🌙 Dark Mode
-    </button>
+    <div class="header-actions">
+
+      <!-- NOTIFICATION BUTTON -->
+
+      <button class="notification-btn"
+      id="notificationBtn"
+      onclick="toggleNotifications()"
+      aria-label="Open Notifications"
+      aria-expanded="false">
+
+        <i class="fa-solid fa-bell"></i>
+        <span class="notification-badge"
+        id="notificationBadge"></span>
+
+      </button>
+
+      <button class="theme-btn" id="themeBtn"
+      onclick="toggleTheme()">
+        🌙 Dark Mode
+      </button>
+
+    </div>
   </div>
 
   <nav>
@@ -916,6 +1065,23 @@ onclick="closeSideMenu()"></div>
     <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
   </nav>
 </header>
+
+<!-- NOTIFICATION CENTER PANEL -->
+
+<div class="notification-panel" id="notificationPanel">
+
+  <div class="notification-header">
+    <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+
+    <div class="notification-actions">
+      <button onclick="markAllRead()">Mark all read</button>
+      <button onclick="clearNotifications()">Clear</button>
+    </div>
+  </div>
+
+  <div class="notification-list" id="notificationList"></div>
+
+</div>
 
 <!-- HOME -->
 
@@ -934,7 +1100,6 @@ onclick="closeSideMenu()"></div>
   </div>
 
   <p>Welcome to my personal website!</p>
-
   <div id="clock">Loading...</div>
 </section>
 
@@ -1041,18 +1206,14 @@ onclick="closeSideMenu()"></div>
 
   <div class="tool-card">
     <h3><i class="fa-solid fa-qrcode"></i> QR Code Generator</h3>
-
     <p>Enter text or a website link to create a QR code.</p>
 
     <input class="tool-input" id="qrText"
     placeholder="Enter text or URL">
 
-    <button class="tool-btn" onclick="generateQR()">
-      Generate QR
-    </button>
+    <button class="tool-btn" onclick="generateQR()">Generate QR</button>
 
     <img id="qrImage" alt="QR Code" hidden>
-
     <div id="qrStatus" class="tool-output"></div>
   </div>
 
@@ -1060,16 +1221,13 @@ onclick="closeSideMenu()"></div>
 
   <div class="tool-card">
     <h3><i class="fa-solid fa-lock"></i> Password Generator</h3>
-
     <p>Generate a random password for your own accounts.</p>
 
     <input class="tool-input" id="passwordLength"
     type="number" min="8" max="32" value="12"
     placeholder="Password length">
 
-    <button class="tool-btn" onclick="generatePassword()">
-      Generate Password
-    </button>
+    <button class="tool-btn" onclick="generatePassword()">Generate Password</button>
 
     <input class="tool-input" id="passwordResult"
     readonly placeholder="Generated password">
@@ -1090,9 +1248,7 @@ onclick="closeSideMenu()"></div>
     rows="5" placeholder="Type or paste your text here..."
     oninput="countWords()"></textarea>
 
-    <div id="wordResult">
-      Words: 0 | Characters: 0
-    </div>
+    <div id="wordResult">Words: 0 | Characters: 0</div>
   </div>
 
   <!-- TEXT CONVERTER -->
@@ -1103,22 +1259,10 @@ onclick="closeSideMenu()"></div>
     <textarea class="tool-input" id="caseText"
     rows="4" placeholder="Enter your text"></textarea>
 
-    <button class="tool-btn" onclick="convertCase('upper')">
-      UPPERCASE
-    </button>
-
-    <button class="tool-btn" onclick="convertCase('lower')">
-      lowercase
-    </button>
-
-    <button class="tool-btn" onclick="convertCase('title')">
-      Title Case
-    </button>
-
-    <button class="tool-btn" onclick="convertCase('sentence')">
-      Sentence case
-    </button>
-
+    <button class="tool-btn" onclick="convertCase('upper')">UPPERCASE</button>
+    <button class="tool-btn" onclick="convertCase('lower')">lowercase</button>
+    <button class="tool-btn" onclick="convertCase('title')">Title Case</button>
+    <button class="tool-btn" onclick="convertCase('sentence')">Sentence case</button>
     <button class="tool-btn" onclick="copyCaseText()">
       <i class="fa-solid fa-copy"></i> Copy
     </button>
@@ -1134,9 +1278,7 @@ onclick="closeSideMenu()"></div>
     <textarea class="tool-input" id="unicodeText"
     rows="3" placeholder="Enter Sinhala or English text"></textarea>
 
-    <button class="tool-btn" onclick="convertUnicode()">
-      Convert to Unicode
-    </button>
+    <button class="tool-btn" onclick="convertUnicode()">Convert to Unicode</button>
 
     <div id="unicodeResult" class="tool-output"></div>
 
@@ -1309,10 +1451,8 @@ for(let i=0;i<22;i++) {
   particle.style.left = Math.random()*100 + "%";
   particle.style.width = size + "px";
   particle.style.height = size + "px";
-  particle.style.animationDuration =
-    (8 + Math.random()*12) + "s";
-  particle.style.animationDelay =
-    (Math.random()*10) + "s";
+  particle.style.animationDuration = (8 + Math.random()*12) + "s";
+  particle.style.animationDelay = (Math.random()*10) + "s";
 
   particleContainer.appendChild(particle);
 }
@@ -1371,8 +1511,7 @@ function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleDateString() + " | " +
-    now.toLocaleTimeString();
+    now.toLocaleDateString() + " | " + now.toLocaleTimeString();
 
   document.getElementById("dashTime").textContent =
     now.toLocaleTimeString();
@@ -1599,8 +1738,7 @@ function countWords() {
   const characters = text.length;
 
   document.getElementById("wordResult").textContent =
-    "Words: " + words +
-    " | Characters: " + characters;
+    "Words: " + words + " | Characters: " + characters;
 }
 
 /* TEXT CASE CONVERTER */
@@ -1662,9 +1800,212 @@ function copyUnicode() {
     .catch(() => alert("Copy is unavailable in this browser."));
 }
 
-/* =================================
-   ANIMATED SIDE MENU JAVASCRIPT
-================================= */
+/* NOTIFICATION CENTER */
+
+const notificationPanel =
+  document.getElementById("notificationPanel");
+
+const notificationList =
+  document.getElementById("notificationList");
+
+const notificationBadge =
+  document.getElementById("notificationBadge");
+
+const notificationBtn =
+  document.getElementById("notificationBtn");
+
+/* Initial notifications */
+
+const defaultNotifications = [
+  {
+    id:"welcome",
+    icon:"fa-star",
+    title:"Welcome to THARU HUB!",
+    message:"Welcome to your personal digital world. Enjoy exploring the website!",
+    time:"Welcome",
+    read:false
+  },
+  {
+    id:"loader",
+    icon:"fa-spinner",
+    title:"Loading Animation",
+    message:"Your THARU HUB now has an animated loading screen.",
+    time:"Website update",
+    read:false
+  },
+  {
+    id:"tools",
+    icon:"fa-screwdriver-wrench",
+    title:"Online Tools",
+    message:"Calculator, QR Generator, Password Generator and other tools are available.",
+    time:"Website update",
+    read:false
+  }
+];
+
+function getNotifications() {
+  try {
+    const saved = localStorage.getItem("tharu-notifications");
+
+    if(saved === null) {
+      localStorage.setItem(
+        "tharu-notifications",
+        JSON.stringify(defaultNotifications)
+      );
+
+      return defaultNotifications;
+    }
+
+    const parsed = JSON.parse(saved);
+
+    return Array.isArray(parsed) ? parsed : defaultNotifications;
+
+  } catch(error) {
+    return defaultNotifications;
+  }
+}
+
+let notifications = getNotifications();
+
+function saveNotifications() {
+  localStorage.setItem(
+    "tharu-notifications",
+    JSON.stringify(notifications)
+  );
+}
+
+function updateNotificationBadge() {
+  const unread = notifications.filter(item => !item.read).length;
+
+  notificationBadge.textContent =
+    unread > 0 ? (unread > 99 ? "99+" : unread) : "";
+
+  notificationBtn.setAttribute(
+    "aria-label",
+    unread + " unread notifications"
+  );
+}
+
+function renderNotifications() {
+  notificationList.innerHTML = "";
+
+  if(notifications.length === 0) {
+    notificationList.innerHTML = `
+      <div class="empty-notifications">
+        <i class="fa-regular fa-bell-slash"></i>
+        <p>No notifications yet.</p>
+      </div>
+    `;
+
+    updateNotificationBadge();
+    return;
+  }
+
+  notifications.forEach(item => {
+    const notice = document.createElement("div");
+
+    notice.className =
+      "notification-item" + (item.read ? "" : " unread");
+
+    const icon = document.createElement("i");
+    icon.className = "fa-solid " + item.icon + " notice-icon";
+
+    const content = document.createElement("div");
+    content.className = "notice-content";
+
+    const title = document.createElement("h4");
+    title.textContent = item.title;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const time = document.createElement("span");
+    time.className = "notice-time";
+    time.textContent = item.time;
+
+    content.append(title,message,time);
+    notice.append(icon,content);
+
+    notice.addEventListener("click",function() {
+      item.read = true;
+      saveNotifications();
+      renderNotifications();
+    });
+
+    notificationList.appendChild(notice);
+  });
+
+  updateNotificationBadge();
+}
+
+function toggleNotifications() {
+  const isOpen = notificationPanel.classList.toggle("active");
+
+  notificationBtn.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+}
+
+function markAllRead() {
+  notifications.forEach(item => {
+    item.read = true;
+  });
+
+  saveNotifications();
+  renderNotifications();
+}
+
+function clearNotifications() {
+  notifications = [];
+  saveNotifications();
+  renderNotifications();
+}
+
+function addNotification(title,message,icon="fa-bell") {
+  notifications.unshift({
+    id:"notice-" + Date.now(),
+    icon:icon,
+    title:title,
+    message:message,
+    time:new Date().toLocaleString(),
+    read:false
+  });
+
+  notifications = notifications.slice(0,30);
+
+  saveNotifications();
+  renderNotifications();
+}
+
+/* Render saved notifications */
+
+renderNotifications();
+
+/* Close notification panel when clicking outside */
+
+document.addEventListener("click",function(event) {
+  if(
+    notificationPanel.classList.contains("active") &&
+    !notificationPanel.contains(event.target) &&
+    !notificationBtn.contains(event.target)
+  ) {
+    notificationPanel.classList.remove("active");
+    notificationBtn.setAttribute("aria-expanded","false");
+  }
+});
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",function(event) {
+  if(event.key === "Escape") {
+    closeSideMenu();
+    notificationPanel.classList.remove("active");
+    notificationBtn.setAttribute("aria-expanded","false");
+  }
+});
+
+/* SIDE MENU JAVASCRIPT */
 
 const sideMenu = document.getElementById("sideMenu");
 const menuOverlay = document.getElementById("menuOverlay");
@@ -1720,14 +2061,6 @@ document.querySelectorAll(".menu-link").forEach(link => {
 
   });
 
-});
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown",function(event) {
-  if(event.key === "Escape") {
-    closeSideMenu();
-  }
 });
 
 </script>
