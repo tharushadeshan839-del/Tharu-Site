@@ -15,7 +15,6 @@
   --muted:#a8b5c8;
   --accent:#38bdf8;
   --border:#263b55;
-  --header:#102b47;
 }
 
 body.light {
@@ -25,7 +24,6 @@ body.light {
   --muted:#52647c;
   --accent:#087fc1;
   --border:#d5e1ef;
-  --header:#dceeff;
 }
 
 * {
@@ -66,9 +64,7 @@ header {
   font-weight:bold;
 }
 
-.logo i {
-  font-size:19px;
-}
+.logo i {font-size:19px;}
 
 .theme-btn {
   background:var(--bg);
@@ -83,7 +79,7 @@ nav {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:17px;
+  gap:15px;
   margin-top:15px;
 }
 
@@ -93,9 +89,7 @@ nav a {
   font-size:13px;
 }
 
-nav a:hover {
-  color:var(--accent);
-}
+nav a:hover {color:var(--accent);}
 
 section {
   max-width:1000px;
@@ -109,9 +103,7 @@ section {
   padding-top:50px;
 }
 
-.site-brand {
-  margin-bottom:25px;
-}
+.site-brand {margin-bottom:25px;}
 
 .site-brand i {
   color:var(--accent);
@@ -167,9 +159,7 @@ h2 {
   margin-bottom:15px;
 }
 
-p {
-  line-height:1.7;
-}
+p {line-height:1.7;}
 
 .card {
   background:var(--card);
@@ -204,9 +194,7 @@ p {
   margin-bottom:12px;
 }
 
-.item h3 {
-  margin-bottom:8px;
-}
+.item h3 {margin-bottom:8px;}
 
 .item p {
   color:var(--muted);
@@ -233,207 +221,194 @@ p {
   color:var(--accent);
 }
 
+/* DASHBOARD */
+
+.dashboard-welcome {
+  background:linear-gradient(135deg,#102b47,#075985);
+  padding:25px;
+  border-radius:17px;
+  margin-bottom:18px;
+  color:white;
+}
+
+.dashboard-welcome h3 {
+  font-size:23px;
+  margin-bottom:8px;
+}
+
+.dashboard-welcome p {color:#dbeafe;}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+}
+
+.dash-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+
+.dash-box i {
+  color:var(--accent);
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.dash-box h3 {
+  font-size:23px;
+  color:var(--accent);
+  margin-bottom:5px;
+}
+
+.dash-box p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.quick-links {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;
+  margin-top:15px;
+}
+
+.quick-links a {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 8px;
+  text-align:center;
+  color:var(--text);
+  text-decoration:none;
+  font-size:13px;
+}
+
+.quick-links a i {
+  display:block;
+  color:var(--accent);
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+/* ONLINE TOOLS */
+
+.tool-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+.tool-card h3 {
+  color:var(--accent);
+  margin-bottom:12px;
+}
+
+.tool-card h3 i {margin-right:8px;}
+
+.tool-input {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+
+.tool-input:focus {
+  border-color:var(--accent);
+}
+
+.tool-btn {
+  background:var(--accent);
+  color:#061323;
+  border:none;
+  border-radius:9px;
+  padding:11px 16px;
+  margin:5px 3px 5px 0;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.tool-btn:hover {opacity:.85;}
+
+.tool-output {
+  color:var(--accent);
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+
+#qrImage {
+  display:block;
+  max-width:200px;
+  width:100%;
+  margin:15px auto;
+  border-radius:10px;
+  background:white;
+}
+
 .counter {
   font-size:32px;
   color:var(--accent);
   font-weight:bold;
 }
 
-/* GAME ZONE */
+/* CALCULATOR */
 
-.game-intro {
-  color:var(--muted);
-  margin-bottom:20px;
-}
-
-.game-card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:20px;
-}
-
-.game-card h3 {
+.calc-display {
+  width:100%;
+  padding:16px;
+  background:var(--bg);
   color:var(--accent);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:24px;
+  text-align:right;
   margin-bottom:12px;
-  font-size:19px;
 }
 
-.game-card h3 i {
-  margin-right:7px;
+.calc-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
 }
 
-.game-status {
-  color:var(--muted);
-  margin:12px 0;
-  min-height:24px;
-  font-size:14px;
+.calc-grid button {
+  padding:15px 5px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:18px;
+  cursor:pointer;
 }
 
-.game-btn {
+.calc-grid button.operator {
+  color:var(--accent);
+}
+
+.calc-grid button.equal {
   background:var(--accent);
   color:#061323;
-  border:none;
-  border-radius:9px;
-  padding:11px 17px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:5px 3px;
 }
 
-.game-btn:hover {
-  opacity:.85;
-}
+/* OUTPUT */
 
-.game-btn.secondary {
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-
-.game-btn:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-/* TIC TAC TOE */
-
-.ttt-board {
-  display:grid;
-  grid-template-columns:repeat(3,80px);
-  gap:7px;
-  justify-content:center;
-  margin:18px auto;
-}
-
-.ttt-cell {
-  height:80px;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:12px;
+#wordResult {
   color:var(--accent);
-  font-size:32px;
-  font-weight:bold;
-  cursor:pointer;
+  margin-top:10px;
 }
 
-.ttt-cell:disabled {
-  cursor:not-allowed;
-}
-
-/* MEMORY GAME */
-
-.memory-board {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(45px,65px));
-  gap:9px;
-  justify-content:center;
-  margin:18px auto;
-}
-
-.memory-card {
-  aspect-ratio:1;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:var(--accent);
-  font-size:25px;
-  cursor:pointer;
-}
-
-.memory-card.matched {
-  background:#164b42;
-  color:white;
-  cursor:default;
-}
-
-/* NUMBER GAME */
-
-.number-input {
-  width:100%;
-  max-width:260px;
-  padding:13px;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:var(--text);
-  outline:none;
-  font-size:16px;
-  margin:10px 0;
-}
-
-/* ROCK PAPER SCISSORS */
-
-.rps-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:center;
-}
-
-.rps-buttons button {
-  font-size:27px;
-  min-width:85px;
-  padding:15px;
-}
-
-.rps-result {
-  text-align:center;
-  font-size:17px;
-  margin:15px 0;
-  line-height:1.8;
-}
-
-/* SNAKE GAME */
-
-.snake-wrap {
-  text-align:center;
-}
-
-#snakeCanvas {
-  width:min(100%,300px);
-  height:auto;
-  background:#061323;
-  border:2px solid var(--accent);
-  border-radius:10px;
-  display:block;
-  margin:15px auto;
-  touch-action:none;
-}
-
-.snake-controls {
-  display:grid;
-  grid-template-columns:repeat(3,55px);
-  justify-content:center;
-  gap:6px;
-  margin-top:12px;
-}
-
-.snake-controls button {
-  height:45px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:var(--bg);
-  color:var(--accent);
-  font-size:20px;
-  cursor:pointer;
-}
-
-.snake-controls .up {
-  grid-column:2;
-}
-
-.snake-controls .left {
-  grid-column:1;
-}
-
-.snake-controls .down {
-  grid-column:2;
-}
-
-.snake-controls .right {
-  grid-column:3;
+#unicodeResult {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
 footer {
@@ -445,32 +420,14 @@ footer {
 }
 
 @media(max-width:600px) {
-  .site-brand h1 {
-    font-size:29px;
-  }
-
-  nav {
-    gap:12px;
-  }
-
-  nav a {
-    font-size:12px;
-  }
-
-  .ttt-board {
-    grid-template-columns:repeat(3,75px);
-  }
-
-  .ttt-cell {
-    height:75px;
-  }
+  .site-brand h1 {font-size:29px;}
+  nav {gap:12px;}
+  nav a {font-size:12px;}
 }
 </style>
 </head>
 
 <body>
-
-<!-- HEADER -->
 
 <header>
   <div class="header-inner">
@@ -478,16 +435,18 @@ footer {
       <i class="fa-solid fa-star"></i> THARU HUB
     </div>
 
-    <button class="theme-btn" id="themeBtn"
-    onclick="toggleTheme()">🌙 Dark Mode</button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+      🌙 Dark Mode
+    </button>
   </div>
 
   <nav>
     <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+    <a href="#tools"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</a>
     <a href="#about"><i class="fa-solid fa-user"></i> About</a>
     <a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
     <a href="#interests"><i class="fa-solid fa-heart"></i> Interests</a>
-    <a href="#games"><i class="fa-solid fa-gamepad"></i> Game Zone</a>
     <a href="#social"><i class="fa-solid fa-share-nodes"></i> Social</a>
     <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
   </nav>
@@ -506,13 +465,222 @@ footer {
   <h2 class="welcome-title">WELCOME!</h2>
 
   <div class="avatar">
-    <img src="pic_20261214090329_0.jpg"
-    alt="Profile Photo">
+    <img src="pic_20261214090329_0.jpg" alt="Profile Photo">
   </div>
 
   <p>Welcome to my personal website!</p>
 
   <div id="clock">Loading...</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+  <h2><i class="fa-solid fa-gauge"></i> THARU DASHBOARD</h2>
+
+  <div class="dashboard-welcome">
+    <h3 id="greeting">Welcome!</h3>
+    <p>Welcome to your personal digital dashboard.</p>
+    <p id="dashDate"></p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="dash-box">
+      <i class="fa-solid fa-clock"></i>
+      <h3 id="dashTime">--:--</h3>
+      <p>Current Time</p>
+    </div>
+
+    <div class="dash-box">
+      <i class="fa-solid fa-calendar-days"></i>
+      <h3 id="dashDay">---</h3>
+      <p>Today</p>
+    </div>
+
+    <div class="dash-box">
+      <i class="fa-solid fa-eye"></i>
+      <h3 id="dashVisits">0</h3>
+      <p>Visits on this browser</p>
+    </div>
+
+    <div class="dash-box">
+      <i class="fa-solid fa-layer-group"></i>
+      <h3>6+</h3>
+      <p>Online Tools & Sections</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+
+    <div class="quick-links">
+      <a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+      <a href="#projects"><i class="fa-solid fa-code"></i>Projects</a>
+      <a href="#tools"><i class="fa-solid fa-wrench"></i>Online Tools</a>
+      <a href="#social"><i class="fa-solid fa-share-nodes"></i>Social</a>
+      <a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ONLINE TOOLS -->
+
+<section id="tools">
+
+  <h2><i class="fa-solid fa-screwdriver-wrench"></i> THARU ONLINE TOOLS</h2>
+
+  <p style="color:var(--muted);margin-bottom:20px;">
+    Useful online tools in one place.
+  </p>
+
+  <!-- CALCULATOR -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-calculator"></i> Calculator</h3>
+
+    <input class="calc-display" id="calcDisplay"
+    type="text" value="0" readonly>
+
+    <div class="calc-grid">
+      <button onclick="calcClear()">AC</button>
+      <button onclick="calcBack()">⌫</button>
+      <button class="operator" onclick="calcAdd('%')">%</button>
+      <button class="operator" onclick="calcAdd('/')">÷</button>
+
+      <button onclick="calcAdd('7')">7</button>
+      <button onclick="calcAdd('8')">8</button>
+      <button onclick="calcAdd('9')">9</button>
+      <button class="operator" onclick="calcAdd('*')">×</button>
+
+      <button onclick="calcAdd('4')">4</button>
+      <button onclick="calcAdd('5')">5</button>
+      <button onclick="calcAdd('6')">6</button>
+      <button class="operator" onclick="calcAdd('-')">−</button>
+
+      <button onclick="calcAdd('1')">1</button>
+      <button onclick="calcAdd('2')">2</button>
+      <button onclick="calcAdd('3')">3</button>
+      <button class="operator" onclick="calcAdd('+')">+</button>
+
+      <button onclick="calcAdd('0')">0</button>
+      <button onclick="calcAdd('.')">.</button>
+      <button class="equal" style="grid-column:span 2"
+      onclick="calcResult()">=</button>
+    </div>
+  </div>
+
+  <!-- QR GENERATOR -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-qrcode"></i> QR Code Generator</h3>
+
+    <p>Enter text or a website link to create a QR code.</p>
+
+    <input class="tool-input" id="qrText"
+    placeholder="Enter text or URL">
+
+    <button class="tool-btn" onclick="generateQR()">
+      Generate QR
+    </button>
+
+    <img id="qrImage" alt="QR Code" hidden>
+
+    <div id="qrStatus" class="tool-output"></div>
+  </div>
+
+  <!-- PASSWORD GENERATOR -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-lock"></i> Password Generator</h3>
+
+    <p>Generate a random password for your own accounts.</p>
+
+    <input class="tool-input" id="passwordLength"
+    type="number" min="8" max="32" value="12"
+    placeholder="Password length">
+
+    <button class="tool-btn" onclick="generatePassword()">
+      Generate Password
+    </button>
+
+    <input class="tool-input" id="passwordResult"
+    readonly placeholder="Generated password">
+
+    <button class="tool-btn" onclick="copyPassword()">
+      <i class="fa-solid fa-copy"></i> Copy
+    </button>
+
+    <div id="passwordStatus" class="tool-output"></div>
+  </div>
+
+  <!-- WORD COUNTER -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-file-lines"></i> Word Counter</h3>
+
+    <textarea class="tool-input" id="wordText"
+    rows="5" placeholder="Type or paste your text here..."
+    oninput="countWords()"></textarea>
+
+    <div id="wordResult">
+      Words: 0 | Characters: 0
+    </div>
+  </div>
+
+  <!-- TEXT CONVERTER -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-font"></i> Text Case Converter</h3>
+
+    <textarea class="tool-input" id="caseText"
+    rows="4" placeholder="Enter your text"></textarea>
+
+    <button class="tool-btn" onclick="convertCase('upper')">
+      UPPERCASE
+    </button>
+
+    <button class="tool-btn" onclick="convertCase('lower')">
+      lowercase
+    </button>
+
+    <button class="tool-btn" onclick="convertCase('title')">
+      Title Case
+    </button>
+
+    <button class="tool-btn" onclick="convertCase('sentence')">
+      Sentence case
+    </button>
+
+    <button class="tool-btn" onclick="copyCaseText()">
+      <i class="fa-solid fa-copy"></i> Copy
+    </button>
+  </div>
+
+  <!-- UNICODE CONVERTER -->
+
+  <div class="tool-card">
+    <h3><i class="fa-solid fa-language"></i> Unicode Converter</h3>
+
+    <p>Convert text into Unicode code points.</p>
+
+    <textarea class="tool-input" id="unicodeText"
+    rows="3" placeholder="Enter Sinhala or English text"></textarea>
+
+    <button class="tool-btn" onclick="convertUnicode()">
+      Convert to Unicode
+    </button>
+
+    <div id="unicodeResult" class="tool-output"></div>
+
+    <button class="tool-btn" onclick="copyUnicode()">
+      <i class="fa-solid fa-copy"></i> Copy
+    </button>
+  </div>
+
 </section>
 
 <!-- ABOUT -->
@@ -592,180 +760,6 @@ footer {
   </div>
 </section>
 
-<!-- THARU GAME ZONE -->
-
-<section id="games">
-
-  <h2><i class="fa-solid fa-gamepad"></i> THARU GAME ZONE</h2>
-
-  <p class="game-intro">
-    Welcome to THARU GAME ZONE! Choose a game and enjoy.
-  </p>
-
-  <!-- SNAKE GAME -->
-
-  <div class="game-card">
-
-    <h3><i class="fa-solid fa-dragon"></i> Snake Game</h3>
-
-    <div class="snake-wrap">
-
-      <p>Score: <strong id="snakeScore">0</strong></p>
-
-      <canvas id="snakeCanvas"
-      width="300" height="300"></canvas>
-
-      <div class="game-status" id="snakeStatus">
-        Press Start to play!
-      </div>
-
-      <button class="game-btn" onclick="startSnake()">
-        <i class="fa-solid fa-play"></i> Start Game
-      </button>
-
-      <div class="snake-controls">
-        <button class="up" onclick="changeDirection('up')">↑</button>
-        <button class="left" onclick="changeDirection('left')">←</button>
-        <button class="down" onclick="changeDirection('down')">↓</button>
-        <button class="right" onclick="changeDirection('right')">→</button>
-      </div>
-
-      <p style="color:var(--muted);font-size:12px;margin-top:10px;">
-        Use arrow keys or the buttons to move.
-      </p>
-
-    </div>
-  </div>
-
-  <!-- TIC TAC TOE -->
-
-  <div class="game-card">
-
-    <h3><i class="fa-solid fa-table-cells"></i> Tic Tac Toe</h3>
-
-    <p>Play with a friend on the same device.</p>
-
-    <div class="game-status" id="tttStatus">
-      Player X's turn
-    </div>
-
-    <div class="ttt-board" id="tttBoard">
-      <button class="ttt-cell" data-index="0"></button>
-      <button class="ttt-cell" data-index="1"></button>
-      <button class="ttt-cell" data-index="2"></button>
-      <button class="ttt-cell" data-index="3"></button>
-      <button class="ttt-cell" data-index="4"></button>
-      <button class="ttt-cell" data-index="5"></button>
-      <button class="ttt-cell" data-index="6"></button>
-      <button class="ttt-cell" data-index="7"></button>
-      <button class="ttt-cell" data-index="8"></button>
-    </div>
-
-    <div style="text-align:center;">
-      <button class="game-btn" onclick="resetTicTacToe()">
-        <i class="fa-solid fa-rotate"></i> Restart
-      </button>
-    </div>
-
-  </div>
-
-  <!-- MEMORY GAME -->
-
-  <div class="game-card">
-
-    <h3><i class="fa-solid fa-brain"></i> Memory Card Game</h3>
-
-    <p>Find all matching emoji pairs.</p>
-
-    <div class="game-status" id="memoryStatus">
-      Moves: 0 | Matches: 0
-    </div>
-
-    <div class="memory-board" id="memoryBoard"></div>
-
-    <div style="text-align:center;">
-      <button class="game-btn" onclick="startMemory()">
-        <i class="fa-solid fa-rotate"></i> New Game
-      </button>
-    </div>
-
-  </div>
-
-  <!-- NUMBER GUESSING -->
-
-  <div class="game-card">
-
-    <h3><i class="fa-solid fa-dice"></i> Number Guessing Game</h3>
-
-    <p>Guess the secret number between 1 and 100.</p>
-
-    <input
-      type="number"
-      id="guessInput"
-      class="number-input"
-      min="1"
-      max="100"
-      placeholder="Enter a number"
-    >
-
-    <div>
-      <button class="game-btn" onclick="checkGuess()">
-        <i class="fa-solid fa-check"></i> Guess
-      </button>
-
-      <button class="game-btn secondary" onclick="resetGuess()">
-        <i class="fa-solid fa-rotate"></i> New Game
-      </button>
-    </div>
-
-    <div class="game-status" id="guessStatus">
-      Start guessing!
-    </div>
-
-  </div>
-
-  <!-- ROCK PAPER SCISSORS -->
-
-  <div class="game-card">
-
-    <h3><i class="fa-solid fa-hand"></i> Rock Paper Scissors</h3>
-
-    <p>Choose your move and play against the computer.</p>
-
-    <div class="rps-result" id="rpsResult">
-      Make your choice!
-    </div>
-
-    <div class="rps-buttons">
-
-      <button class="game-btn" onclick="playRPS('Rock')">
-        ✊<br>Rock
-      </button>
-
-      <button class="game-btn" onclick="playRPS('Paper')">
-        ✋<br>Paper
-      </button>
-
-      <button class="game-btn" onclick="playRPS('Scissors')">
-        ✌️<br>Scissors
-      </button>
-
-    </div>
-
-    <div class="game-status" id="rpsScore">
-      You: 0 | Computer: 0 | Draws: 0
-    </div>
-
-    <div style="text-align:center;">
-      <button class="game-btn secondary" onclick="resetRPS()">
-        <i class="fa-solid fa-rotate"></i> Reset Score
-      </button>
-    </div>
-
-  </div>
-
-</section>
-
 <!-- VISITOR COUNTER -->
 
 <section id="visitors">
@@ -821,8 +815,6 @@ footer {
   </div>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
   <p>© 2026 THARU HUB. All Rights Reserved.</p>
   <p>MY DIGITAL WORLD ⭐</p>
@@ -830,25 +822,20 @@ footer {
 
 <script>
 
-/* DARK / LIGHT MODE */
+/* THEME */
 
 function toggleTheme() {
   document.body.classList.toggle("light");
 
-  const light =
-    document.body.classList.contains("light");
+  const light = document.body.classList.contains("light");
 
-  localStorage.setItem(
-    "tharu-theme",
-    light ? "light" : "dark"
-  );
+  localStorage.setItem("tharu-theme", light ? "light" : "dark");
 
   updateThemeButton();
 }
 
 function updateThemeButton() {
-  const light =
-    document.body.classList.contains("light");
+  const light = document.body.classList.contains("light");
 
   document.getElementById("themeBtn").textContent =
     light ? "☀️ Light Mode" : "🌙 Dark Mode";
@@ -860,7 +847,7 @@ if (localStorage.getItem("tharu-theme") === "light") {
 
 updateThemeButton();
 
-/* LIVE CLOCK */
+/* CLOCK */
 
 function updateClock() {
   const now = new Date();
@@ -868,487 +855,299 @@ function updateClock() {
   document.getElementById("clock").textContent =
     now.toLocaleDateString() + " | " +
     now.toLocaleTimeString();
+
+  document.getElementById("dashTime").textContent =
+    now.toLocaleTimeString();
+
+  document.getElementById("dashDate").textContent =
+    now.toLocaleDateString(undefined, {
+      weekday:"long",
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    });
+
+  document.getElementById("dashDay").textContent =
+    now.toLocaleDateString(undefined, {weekday:"long"});
+
+  const hour = now.getHours();
+
+  document.getElementById("greeting").textContent =
+    hour < 12 ? "Good Morning! ☀️" :
+    hour < 18 ? "Good Afternoon! 🌤️" :
+    "Good Evening! 🌙";
 }
 
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 
 /* VISITOR COUNTER */
 
-let visits = Number(
-  localStorage.getItem("tharu-visits") || 0
-);
-
+let visits = Number(localStorage.getItem("tharu-visits") || 0);
 visits++;
 
-localStorage.setItem("tharu-visits", visits);
+localStorage.setItem("tharu-visits",visits);
 
-document.getElementById("visitorCount").textContent =
-  visits;
+document.getElementById("visitorCount").textContent = visits;
+document.getElementById("dashVisits").textContent = visits;
 
+/* CALCULATOR */
 
-/* ==========================
-   TIC TAC TOE
-========================== */
+let calcExpression = "";
+const calcDisplay = document.getElementById("calcDisplay");
 
-let tttBoard = Array(9).fill("");
-let tttPlayer = "X";
-let tttFinished = false;
+function calcAdd(value) {
+  calcExpression += value;
+  calcDisplay.value = calcExpression;
+}
 
-const tttCells =
-  document.querySelectorAll(".ttt-cell");
+function calcClear() {
+  calcExpression = "";
+  calcDisplay.value = "0";
+}
 
-const winPatterns = [
-  [0,1,2],
-  [3,4,5],
-  [6,7,8],
-  [0,3,6],
-  [1,4,7],
-  [2,5,8],
-  [0,4,8],
-  [2,4,6]
-];
+function calcBack() {
+  calcExpression = calcExpression.slice(0,-1);
+  calcDisplay.value = calcExpression || "0";
+}
 
-tttCells.forEach(cell => {
-  cell.addEventListener("click", () => {
-    const index = Number(cell.dataset.index);
+function calculateExpression(expression) {
+  const tokens = expression.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/%])/g);
 
-    if (tttBoard[index] || tttFinished) return;
+  if (!tokens || tokens.join("") !== expression) {
+    throw new Error("Invalid expression");
+  }
 
-    tttBoard[index] = tttPlayer;
-    cell.textContent = tttPlayer;
+  let position = 0;
 
-    if (checkTTTWinner()) {
-      document.getElementById("tttStatus").textContent =
-        "🎉 Player " + tttPlayer + " wins!";
-      tttFinished = true;
-      return;
+  function parseExpression() {
+    let value = parseTerm();
+
+    while (tokens[position] === "+" || tokens[position] === "-") {
+      const operator = tokens[position++];
+      const right = parseTerm();
+      value = operator === "+" ? value + right : value - right;
     }
 
-    if (tttBoard.every(value => value !== "")) {
-      document.getElementById("tttStatus").textContent =
-        "It's a draw!";
-      tttFinished = true;
-      return;
+    return value;
+  }
+
+  function parseTerm() {
+    let value = parseFactor();
+
+    while (["*","/","%"].includes(tokens[position])) {
+      const operator = tokens[position++];
+      const right = parseFactor();
+
+      if ((operator === "/" || operator === "%") && right === 0) {
+        throw new Error("Cannot divide by zero");
+      }
+
+      if (operator === "*") value *= right;
+      if (operator === "/") value /= right;
+      if (operator === "%") value %= right;
     }
 
-    tttPlayer = tttPlayer === "X" ? "O" : "X";
+    return value;
+  }
 
-    document.getElementById("tttStatus").textContent =
-      "Player " + tttPlayer + "'s turn";
-  });
-});
+  function parseFactor() {
+    if (tokens[position] === "+") {
+      position++;
+      return parseFactor();
+    }
 
-function checkTTTWinner() {
-  return winPatterns.some(pattern =>
-    pattern.every(index => tttBoard[index] === tttPlayer)
-  );
+    if (tokens[position] === "-") {
+      position++;
+      return -parseFactor();
+    }
+
+    if (tokens[position] === "(") {
+      position++;
+      const value = parseExpression();
+
+      if (tokens[position] !== ")") {
+        throw new Error("Missing bracket");
+      }
+
+      position++;
+      return value;
+    }
+
+    const token = tokens[position++];
+
+    if (!token || !/^(?:\d+\.?\d*|\.\d+)$/.test(token)) {
+      throw new Error("Invalid number");
+    }
+
+    return Number(token);
+  }
+
+  const result = parseExpression();
+
+  if (position !== tokens.length || !Number.isFinite(result)) {
+    throw new Error("Invalid calculation");
+  }
+
+  return result;
 }
 
-function resetTicTacToe() {
-  tttBoard = Array(9).fill("");
-  tttPlayer = "X";
-  tttFinished = false;
-
-  tttCells.forEach(cell => {
-    cell.textContent = "";
-  });
-
-  document.getElementById("tttStatus").textContent =
-    "Player X's turn";
+function calcResult() {
+  try {
+    const result = calculateExpression(calcExpression);
+    calcExpression = String(Number(result.toFixed(8)));
+    calcDisplay.value = calcExpression;
+  } catch (error) {
+    calcDisplay.value = "Error";
+    calcExpression = "";
+  }
 }
 
+/* QR GENERATOR */
 
-/* ==========================
-   MEMORY CARD GAME
-========================== */
+function generateQR() {
+  const text = document.getElementById("qrText").value.trim();
+  const image = document.getElementById("qrImage");
+  const status = document.getElementById("qrStatus");
 
-const memoryEmojis = [
-  "🍎","🍌","🍇","🍒",
-  "🚀","⚽","🎮","🐱"
-];
+  if (!text) {
+    status.textContent = "Please enter some text or a URL.";
+    image.hidden = true;
+    return;
+  }
 
-let memoryCards = [];
-let firstCard = null;
-let secondCard = null;
-let memoryLock = false;
-let memoryMoves = 0;
-let memoryMatches = 0;
+  image.src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+    encodeURIComponent(text);
 
-function startMemory() {
-  memoryCards = [...memoryEmojis, ...memoryEmojis]
-    .sort(() => Math.random() - 0.5);
-
-  firstCard = null;
-  secondCard = null;
-  memoryLock = false;
-  memoryMoves = 0;
-  memoryMatches = 0;
-
-  renderMemory();
-
-  updateMemoryStatus();
+  image.hidden = false;
+  status.textContent = "Your QR code is ready.";
 }
 
-function renderMemory() {
-  const board = document.getElementById("memoryBoard");
-  board.innerHTML = "";
+/* PASSWORD GENERATOR */
 
-  memoryCards.forEach((emoji, index) => {
-    const button = document.createElement("button");
+function generatePassword() {
+  const length = Number(document.getElementById("passwordLength").value);
+  const output = document.getElementById("passwordResult");
+  const status = document.getElementById("passwordStatus");
 
-    button.className = "memory-card";
-    button.textContent = "❔";
+  if (!Number.isInteger(length) || length < 8 || length > 32) {
+    status.textContent = "Choose a length between 8 and 32.";
+    output.value = "";
+    return;
+  }
 
-    button.addEventListener("click", () => {
-      flipMemoryCard(index, button);
+  const chars =
+    "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+
+  const randomValues = new Uint32Array(length);
+  crypto.getRandomValues(randomValues);
+
+  let password = "";
+
+  for (let i = 0; i < length; i++) {
+    password += chars[randomValues[i] % chars.length];
+  }
+
+  output.value = password;
+  status.textContent = "Password generated. Save it securely.";
+}
+
+function copyPassword() {
+  const output = document.getElementById("passwordResult");
+
+  if (!output.value) {
+    document.getElementById("passwordStatus").textContent =
+      "Generate a password first.";
+    return;
+  }
+
+  navigator.clipboard.writeText(output.value)
+    .then(() => {
+      document.getElementById("passwordStatus").textContent =
+        "Password copied!";
+    })
+    .catch(() => {
+      document.getElementById("passwordStatus").textContent =
+        "Copy is unavailable in this browser.";
     });
-
-    board.appendChild(button);
-  });
 }
 
-function updateMemoryStatus() {
-  document.getElementById("memoryStatus").textContent =
-    "Moves: " + memoryMoves +
-    " | Matches: " + memoryMatches + "/8";
+/* WORD COUNTER */
+
+function countWords() {
+  const text = document.getElementById("wordText").value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const characters = text.length;
+
+  document.getElementById("wordResult").textContent =
+    "Words: " + words +
+    " | Characters: " + characters;
 }
 
-function flipMemoryCard(index, button) {
-  if (
-    memoryLock ||
-    button.classList.contains("matched") ||
-    button === firstCard
-  ) return;
+/* TEXT CASE CONVERTER */
 
-  button.textContent = memoryCards[index];
+function convertCase(type) {
+  const input = document.getElementById("caseText");
+  let text = input.value;
 
-  if (!firstCard) {
-    firstCard = button;
-    return;
+  if (type === "upper") {
+    text = text.toUpperCase();
   }
 
-  secondCard = button;
-  memoryMoves++;
-
-  updateMemoryStatus();
-
-  if (firstCard.textContent === secondCard.textContent) {
-    firstCard.classList.add("matched");
-    secondCard.classList.add("matched");
-
-    firstCard = null;
-    secondCard = null;
-    memoryMatches++;
-
-    updateMemoryStatus();
-
-    if (memoryMatches === 8) {
-      document.getElementById("memoryStatus").textContent =
-        "🎉 You matched all cards in " + memoryMoves + " moves!";
-    }
-
-  } else {
-    memoryLock = true;
-
-    setTimeout(() => {
-      firstCard.textContent = "❔";
-      secondCard.textContent = "❔";
-
-      firstCard = null;
-      secondCard = null;
-      memoryLock = false;
-
-    }, 800);
-  }
-}
-
-startMemory();
-
-
-/* ==========================
-   NUMBER GUESSING GAME
-========================== */
-
-let secretNumber = Math.floor(Math.random() * 100) + 1;
-let guessAttempts = 0;
-let guessFinished = false;
-
-function checkGuess() {
-  const input = document.getElementById("guessInput");
-  const guess = Number(input.value);
-  const status = document.getElementById("guessStatus");
-
-  if (guessFinished) return;
-
-  if (
-    !input.value ||
-    !Number.isInteger(guess) ||
-    guess < 1 ||
-    guess > 100
-  ) {
-    status.textContent =
-      "Please enter a whole number between 1 and 100.";
-    return;
+  if (type === "lower") {
+    text = text.toLowerCase();
   }
 
-  guessAttempts++;
-
-  if (guess === secretNumber) {
-    status.textContent =
-      "🎉 Correct! You won in " + guessAttempts + " attempts!";
-    guessFinished = true;
-  } else if (guess < secretNumber) {
-    status.textContent = "📈 Too low! Try a bigger number.";
-  } else {
-    status.textContent = "📉 Too high! Try a smaller number.";
-  }
-
-  input.value = "";
-}
-
-function resetGuess() {
-  secretNumber = Math.floor(Math.random() * 100) + 1;
-  guessAttempts = 0;
-  guessFinished = false;
-
-  document.getElementById("guessInput").value = "";
-
-  document.getElementById("guessStatus").textContent =
-    "New game! Guess a number between 1 and 100.";
-}
-
-document.getElementById("guessInput").addEventListener(
-  "keydown",
-  function(event) {
-    if (event.key === "Enter") checkGuess();
-  }
-);
-
-
-/* ==========================
-   ROCK PAPER SCISSORS
-========================== */
-
-let playerScore = 0;
-let computerScore = 0;
-let draws = 0;
-
-function playRPS(player) {
-  const choices = ["Rock","Paper","Scissors"];
-
-  const computer =
-    choices[Math.floor(Math.random() * choices.length)];
-
-  let result = "";
-
-  if (player === computer) {
-    result = "It's a draw!";
-    draws++;
-  } else if (
-    (player === "Rock" && computer === "Scissors") ||
-    (player === "Paper" && computer === "Rock") ||
-    (player === "Scissors" && computer === "Paper")
-  ) {
-    result = "🎉 You win!";
-    playerScore++;
-  } else {
-    result = "Computer wins!";
-    computerScore++;
-  }
-
-  document.getElementById("rpsResult").textContent =
-    "You: " + player +
-    " | Computer: " + computer +
-    " | " + result;
-
-  updateRPSScore();
-}
-
-function updateRPSScore() {
-  document.getElementById("rpsScore").textContent =
-    "You: " + playerScore +
-    " | Computer: " + computerScore +
-    " | Draws: " + draws;
-}
-
-function resetRPS() {
-  playerScore = 0;
-  computerScore = 0;
-  draws = 0;
-
-  document.getElementById("rpsResult").textContent =
-    "Make your choice!";
-
-  updateRPSScore();
-}
-
-
-/* ==========================
-   SNAKE GAME
-========================== */
-
-const snakeCanvas = document.getElementById("snakeCanvas");
-const snakeCtx = snakeCanvas.getContext("2d");
-
-const tileSize = 15;
-const tileCount = 20;
-
-let snake = [];
-let food = {x:10,y:10};
-let snakeDirection = {x:1,y:0};
-let nextDirection = {x:1,y:0};
-let snakeScore = 0;
-let snakeTimer = null;
-let snakeRunning = false;
-
-function drawSnake() {
-  snakeCtx.fillStyle = "#061323";
-  snakeCtx.fillRect(0,0,300,300);
-
-  snakeCtx.fillStyle = "#ef4444";
-
-  snakeCtx.fillRect(
-    food.x * tileSize,
-    food.y * tileSize,
-    tileSize - 1,
-    tileSize - 1
-  );
-
-  snake.forEach((part,index) => {
-    snakeCtx.fillStyle =
-      index === 0 ? "#38bdf8" : "#16a085";
-
-    snakeCtx.fillRect(
-      part.x * tileSize,
-      part.y * tileSize,
-      tileSize - 1,
-      tileSize - 1
+  if (type === "title") {
+    text = text.toLowerCase().replace(/\b\w/g, letter =>
+      letter.toUpperCase()
     );
-  });
-}
-
-function startSnake() {
-  clearInterval(snakeTimer);
-
-  snake = [
-    {x:10,y:10},
-    {x:9,y:10},
-    {x:8,y:10}
-  ];
-
-  snakeDirection = {x:1,y:0};
-  nextDirection = {x:1,y:0};
-
-  snakeScore = 0;
-  snakeRunning = true;
-
-  document.getElementById("snakeScore").textContent = "0";
-  document.getElementById("snakeStatus").textContent = "Game started!";
-
-  placeFood();
-  drawSnake();
-
-  snakeTimer = setInterval(snakeStep,130);
-}
-
-function placeFood() {
-  do {
-    food = {
-      x:Math.floor(Math.random()*tileCount),
-      y:Math.floor(Math.random()*tileCount)
-    };
-  } while (
-    snake.some(part => part.x === food.x && part.y === food.y)
-  );
-}
-
-function changeDirection(direction) {
-  const directions = {
-    up:{x:0,y:-1},
-    down:{x:0,y:1},
-    left:{x:-1,y:0},
-    right:{x:1,y:0}
-  };
-
-  const newDirection = directions[direction];
-
-  if (
-    newDirection.x === -snakeDirection.x &&
-    newDirection.y === -snakeDirection.y
-  ) return;
-
-  nextDirection = newDirection;
-}
-
-document.addEventListener("keydown", function(event) {
-  const keys = {
-    ArrowUp:"up",
-    ArrowDown:"down",
-    ArrowLeft:"left",
-    ArrowRight:"right"
-  };
-
-  if (keys[event.key] && snakeRunning) {
-    event.preventDefault();
-    changeDirection(keys[event.key]);
   }
-});
 
-function snakeStep() {
-  snakeDirection = nextDirection;
+  if (type === "sentence") {
+    text = text.toLowerCase().replace(
+      /(^\s*[a-z]|[.!?]\s+[a-z])/g,
+      letter => letter.toUpperCase()
+    );
+  }
 
-  const head = {
-    x:snake[0].x + snakeDirection.x,
-    y:snake[0].y + snakeDirection.y
-  };
+  input.value = text;
+}
 
-  const hitWall =
-    head.x < 0 ||
-    head.y < 0 ||
-    head.x >= tileCount ||
-    head.y >= tileCount;
+function copyCaseText() {
+  const text = document.getElementById("caseText").value;
 
-  const eating =
-    head.x === food.x && head.y === food.y;
+  navigator.clipboard.writeText(text)
+    .catch(() => alert("Copy is unavailable in this browser."));
+}
 
-  const bodyToCheck =
-    eating ? snake : snake.slice(0,-1);
+/* UNICODE CONVERTER */
 
-  const hitSelf = bodyToCheck.some(part =>
-    part.x === head.x && part.y === head.y
-  );
+function convertUnicode() {
+  const text = document.getElementById("unicodeText").value;
 
-  if (hitWall || hitSelf) {
-    endSnake();
+  if (!text) {
+    document.getElementById("unicodeResult").textContent =
+      "Please enter some text.";
     return;
   }
 
-  snake.unshift(head);
+  const result = Array.from(text).map(character =>
+    "U+" + character.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")
+  ).join(" ");
 
-  if (eating) {
-    snakeScore++;
-    document.getElementById("snakeScore").textContent =
-      snakeScore;
-
-    placeFood();
-  } else {
-    snake.pop();
-  }
-
-  drawSnake();
+  document.getElementById("unicodeResult").textContent = result;
 }
 
-function endSnake() {
-  clearInterval(snakeTimer);
-  snakeRunning = false;
+function copyUnicode() {
+  const text = document.getElementById("unicodeResult").textContent;
 
-  document.getElementById("snakeStatus").textContent =
-    "Game Over! Your score: " + snakeScore +
-    ". Press Start to play again.";
+  if (!text || text === "Please enter some text.") return;
+
+  navigator.clipboard.writeText(text)
+    .catch(() => alert("Copy is unavailable in this browser."));
 }
-
-drawSnake();
 
 </script>
 
